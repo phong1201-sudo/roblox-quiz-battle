@@ -35,7 +35,7 @@ class RoomManager {
 
     // Normalize mode: 'team_vs_boss' (or 'pve') vs 'pvp_1v1' (or 'pvp')
     const normalizedMode = (mode === 'pvp_1v1' || mode === 'pvp') ? 'pvp_1v1' : 'team_vs_boss';
-    const normalizedStage = ['fire', 'frost', 'thunder'].includes(stage) ? stage : 'thunder';
+    const normalizedStage = ['fire', 'frost', 'thunder', 'mutant'].includes(stage) ? stage : 'thunder';
 
     const room = {
       code,
@@ -54,7 +54,7 @@ class RoomManager {
       bossHp: 30,
       bossHpMultiplier: 1,
       packIndex: 0,
-      bossIndex: ['thunder', 'fire', 'frost'].indexOf(normalizedStage),
+      bossIndex: ['thunder', 'fire', 'frost', 'mutant'].indexOf(normalizedStage),
     };
 
     const playerOutfit = equipped?.outfit || equippedSet || 'default';
@@ -333,11 +333,11 @@ class RoomManager {
       if (socketId && room.hostId !== socketId) {
         throw new Error('Cài đặt do Chủ phòng quyết định! Bạn không có quyền thay đổi màn chơi.');
       }
-      const clean = ['thunder', 'fire', 'frost'].includes(stage) ? stage : 'thunder';
+      const clean = ['thunder', 'fire', 'frost', 'mutant'].includes(stage) ? stage : 'thunder';
       room.stage = clean;
       room.element = clean;
       room.bossElement = clean;
-      room.bossIndex = ['thunder', 'fire', 'frost'].indexOf(clean);
+      room.bossIndex = ['thunder', 'fire', 'frost', 'mutant'].indexOf(clean);
     }
   }
 

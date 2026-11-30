@@ -10,6 +10,7 @@ import { initSplashScreen } from './splash.js';
 import { initBgmSelector } from './ui/bgmSelector.js';
 import * as Armory from './armory.js';
 import * as Notebook from './ui/notebook.js';
+import * as Cards from './ui/cards.js';
 
 // ─── Track whether Three.js scene has been initialised yet ───────────────────
 let sceneReady = false;
@@ -236,6 +237,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Bộ sưu tập lá bài trùm (cards won from Băng nhân đột biến)
+    ['btn-cards', 'btn-cards-results'].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.addEventListener('click', () => {
+            if (!Auth.getCurrentUser()) { Auth.showAuthModal(); return; }
+            Cards.openCardCollection();
+        });
+    });
+
     // Sổ ghi nhớ: from the main menu and from the results screen
     ['btn-notebook', 'btn-notebook-results'].forEach((id) => {
         const btn = document.getElementById(id);
@@ -393,6 +403,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             showScreen('results');
             if (results.init) results.init(data, window.gameState);
+            // Special boss: reveal the phone-time card this player won
+            const myCard = data.cardGrants?.find(g => g.playerId === socket.id);
+            if (myCard?.card) setTimeout(() => Cards.showCardReveal(myCard.card), 1600);
         };
 
         // Show results / rewards only after the last combat animation has finished
@@ -412,7 +425,7 @@ document.addEventListener('DOMContentLoaded', () => {
             window.gameState.bossMaxHp = data.bossMaxHp || data.totalHp;
             window.gameState.bossIndex = data.bossIndex ?? 0;
             // Derive bossElement from bossIndex so BGM can pick the right track
-            const BOSS_ELEMENTS = ['thunder', 'fire', 'frost'];
+            const BOSS_ELEMENTS = ['thunder', 'fire', 'frost', 'mutant'];
             window.gameState.bossElement = data.bossElement || data.element || BOSS_ELEMENTS[data.bossIndex] || 'thunder';
 
             window.gameState.testGear = data.testGear;

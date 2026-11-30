@@ -22,6 +22,11 @@ let lightningRods = [];
 let circuitLines = [];
 let runeCracks = [];
 let lavaCracks = [];
+// Mutant (bio-lab) arena
+let dnaHelices = [];
+let bubbleParticles = [];
+let floatingCells = [];
+let labGlowLines = [];
 
 // Arena Platform Dimensions
 const ARENA_WIDTH  = 16;
@@ -99,8 +104,14 @@ export function setArenaTheme(element) {
   circuitLines = [];
   runeCracks = [];
   lavaCracks = [];
+  dnaHelices = [];
+  bubbleParticles = [];
+  floatingCells = [];
+  labGlowLines = [];
 
-  if (currentElement === 'frost') {
+  if (currentElement === 'mutant') {
+    _applyMutantTheme();
+  } else if (currentElement === 'frost') {
     _applyFrostTheme();
   } else if (currentElement === 'fire') {
     _applyFireTheme();
@@ -481,6 +492,145 @@ function _applyFrostTheme() {
 }
 
 /**
+ * 🧬 MUTANT ARENA (Băng nhân đột biến) — a bioluminescent genetics lab
+ * - Sky: deep teal-black; fog: toxic green haze
+ * - Floor: dark glass with a glowing cell-membrane grid
+ * - Decor: specimen tubes holding floating cells, giant rotating DNA helices
+ * - Particles: rising green/violet bubbles
+ * Everything is built from code (no extra assets).
+ */
+function _applyMutantTheme() {
+  sceneRef.background = new THREE.Color(0x02120d);
+  sceneRef.fog = new THREE.FogExp2(0x03241a, 0.018);
+
+  if (lightsRef) {
+    if (lightsRef.ambient)   { lightsRef.ambient.color.setHex(0x9dffc8); lightsRef.ambient.intensity = 0.8; }
+    if (lightsRef.keyLight)  { lightsRef.keyLight.color.setHex(0xe6fff0); lightsRef.keyLight.intensity = 1.3; lightsRef.keyLight.position.set(4, 16, 8); }
+    if (lightsRef.fillLight) { lightsRef.fillLight.color.setHex(0xa855f7); lightsRef.fillLight.intensity = 0.6; }
+    if (lightsRef.rimLight)  { lightsRef.rimLight.color.setHex(0x39ff88); lightsRef.rimLight.intensity = 1.0; }
+  }
+
+  // 1. Floor: dark lab glass, glowing green trim
+  floorMesh.visible = true;
+  // (the trim box is what shows as the stage top; the floor box forms its sides)
+  floorMesh.material = new THREE.MeshStandardMaterial({
+    color: 0x16a34a, roughness: 0.3, metalness: 0.6, emissive: 0x15803d, emissiveIntensity: 0.5,
+  });
+  trimMesh.visible = true;
+  trimMesh.material = new THREE.MeshStandardMaterial({ color: 0x0c2e25, roughness: 0.12, metalness: 0.6 });
+  backWallMesh.visible = false;
+
+  // 2. Cell-membrane grid on the floor (hexagon outlines)
+  const gridMat = new THREE.MeshBasicMaterial({ color: 0x39ff88, transparent: true, opacity: 0.55 });
+  const HEX_R = 0.9;
+  for (let col = -5; col <= 5; col++) {
+    for (let row = -2; row <= 2; row++) {
+      const x = col * HEX_R * 1.5;
+      const z = row * HEX_R * 1.732 + (col % 2 ? HEX_R * 0.866 : 0);
+      if (Math.abs(x) > ARENA_WIDTH / 2 - 0.6 || Math.abs(z) > ARENA_DEPTH / 2 - 0.5) continue;
+      const ring = new THREE.Mesh(new THREE.RingGeometry(HEX_R * 0.8, HEX_R * 0.86, 6), gridMat);
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(x, 0.16, z);
+      sceneryGroup.add(ring);
+      labGlowLines.push(ring);
+    }
+  }
+
+  // 3. Specimen tubes with a floating cell inside
+  const glassMat = new THREE.MeshStandardMaterial({
+    color: 0xb9ffd9, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.22,
+  });
+  const liquidMat = new THREE.MeshStandardMaterial({
+    color: 0x22c55e, emissive: 0x16a34a, emissiveIntensity: 0.6, transparent: true, opacity: 0.45,
+  });
+  const capMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.4, metalness: 0.9 });
+  const tubes = [
+    { x: -7.4, z: -2.6, h: 4.6 }, { x: -4.4, z: -3.2, h: 3.8 }, { x: 4.4, z: -3.2, h: 3.8 },
+    { x:  7.4, z: -2.6, h: 4.6 }, { x: -7.6, z:  2.6, h: 3.4 }, { x: 7.6, z:  2.6, h: 3.4 },
+  ];
+  tubes.forEach((t, i) => {
+    const g = new THREE.Group();
+    g.position.set(t.x, 0, t.z);
+    const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, t.h, 20, 1, true), glassMat);
+    glass.position.y = t.h / 2;
+    g.add(glass);
+    const liquid = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, t.h * 0.82, 20), liquidMat);
+    liquid.position.y = t.h * 0.41 + 0.05;
+    g.add(liquid);
+    [0.08, t.h].forEach(y => {
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.22, 20), capMat);
+      cap.position.y = y;
+      g.add(cap);
+    });
+    // the cell: membrane + violet nucleus
+    const cell = new THREE.Group();
+    cell.add(new THREE.Mesh(new THREE.SphereGeometry(0.36, 16, 12), new THREE.MeshStandardMaterial({
+      color: 0xa7f3d0, emissive: 0x10b981, emissiveIntensity: 0.5, transparent: true, opacity: 0.7,
+    })));
+    const nucleus = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 10), new THREE.MeshStandardMaterial({
+      color: 0xc084fc, emissive: 0x9333ea, emissiveIntensity: 0.8,
+    }));
+    nucleus.position.set(0.06, 0.04, 0.05);
+    cell.add(nucleus);
+    const baseY = t.h * 0.5;
+    cell.position.y = baseY;
+    g.add(cell);
+    floatingCells.push({ mesh: cell, baseY, seed: i * 1.7 });
+    const light = new THREE.PointLight(0x39ff88, 0.7, 5);
+    light.position.y = t.h * 0.5;
+    g.add(light);
+    sceneryGroup.add(g);
+  });
+
+  // 4. Giant DNA double helices behind the arena
+  const strandA = new THREE.MeshStandardMaterial({ color: 0x4ade80, emissive: 0x22c55e, emissiveIntensity: 0.7 });
+  const strandB = new THREE.MeshStandardMaterial({ color: 0xc084fc, emissive: 0x9333ea, emissiveIntensity: 0.7 });
+  const rungCols = [0x60a5fa, 0xfacc15, 0xf87171, 0x34d399]; // A T G C
+  [{ x: -2.4, z: -5.2 }, { x: 2.4, z: -5.2 }].forEach((pos, hi) => {
+    const helix = new THREE.Group();
+    helix.position.set(pos.x, 0, pos.z);
+    const STEPS = 22, H = 10, R = 0.85;
+    for (let k = 0; k < STEPS; k++) {
+      const y = 0.4 + (k / STEPS) * H;
+      const a = k * 0.55;
+      const pa = new THREE.Vector3(Math.cos(a) * R, y, Math.sin(a) * R);
+      const pb = new THREE.Vector3(-pa.x, y, -pa.z);
+      const ba = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8), strandA); ba.position.copy(pa); helix.add(ba);
+      const bb = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8), strandB); bb.position.copy(pb); helix.add(bb);
+      const rung = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.04, 0.04, R * 2, 6),
+        new THREE.MeshBasicMaterial({ color: rungCols[(k + hi) % 4] }),
+      );
+      rung.position.set(0, y, 0);
+      rung.rotation.z = Math.PI / 2;
+      rung.rotation.y = -a;
+      helix.add(rung);
+    }
+    sceneryGroup.add(helix);
+    dnaHelices.push({ group: helix, speed: hi ? -0.35 : 0.35 });
+  });
+
+  // 5. Rising bubbles
+  for (let i = 0; i < 70; i++) {
+    const violet = Math.random() < 0.3;
+    const mat = new THREE.MeshBasicMaterial({ color: violet ? 0xd8b4fe : 0x86efac, transparent: true, opacity: 0.6 });
+    const r = 0.04 + Math.random() * 0.09;
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 6), mat);
+    const p = {
+      mesh,
+      x: (Math.random() - 0.5) * 22,
+      y: Math.random() * 12,
+      z: (Math.random() - 0.5) * 12,
+      vy: 0.5 + Math.random() * 0.9,
+      phase: Math.random() * Math.PI * 2,
+    };
+    mesh.position.set(p.x, p.y, p.z);
+    sceneryGroup.add(mesh);
+    bubbleParticles.push(p);
+  }
+}
+
+/**
  * 🔥 FIRE ARENA UPGRADE
  * - Skybox: Dark infernal volcanic abyss
  * - Floor: Dark jagged obsidian with glowing molten lava cracks
@@ -709,6 +859,24 @@ export function updateArena(dt) {
     lavaCracks.forEach(l => {
       if (l.material) l.material.opacity = lavaPulse;
     });
+  }
+
+  // 4. Mutant (bio-lab) Animations
+  if (currentElement === 'mutant') {
+    dnaHelices.forEach(h => { h.group.rotation.y += h.speed * dt; });
+    const t = Date.now() * 0.001;
+    floatingCells.forEach(c => {
+      c.mesh.position.y = c.baseY + Math.sin(t * 1.3 + c.seed) * 0.35;
+      c.mesh.rotation.y += dt * 0.8;
+    });
+    bubbleParticles.forEach(p => {
+      p.y += p.vy * dt;
+      p.phase += dt * 2;
+      p.mesh.position.set(p.x + Math.sin(p.phase) * 0.25, p.y, p.z);
+      if (p.y > 13) { p.y = -0.5; p.x = (Math.random() - 0.5) * 22; }
+    });
+    const glow = 0.4 + 0.25 * Math.sin(t * 2.2);
+    if (labGlowLines[0] && labGlowLines[0].material) labGlowLines[0].material.opacity = glow;
   }
 }
 

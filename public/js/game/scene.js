@@ -233,7 +233,7 @@ export async function startGame(gameState) {
   const stageBossSelection = gameState.bossElement || gameState.stage || gameState.element || ((gameState.bossIndex !== undefined) ? gameState.bossIndex : 0);
   const activeBossType = (typeof stageBossSelection === 'string')
     ? stageBossSelection
-    : (['thunder', 'fire', 'frost'][stageBossSelection] || 'thunder');
+    : (['thunder', 'fire', 'frost', 'mutant'][stageBossSelection] || 'thunder');
 
   console.log(`[BATTLE INIT] Mode: "${gameMode}" | P1: "${p1Outfit}" | P2: "${p2Outfit}" | Stage: "${activeBossType}"`);
 
@@ -309,10 +309,12 @@ export async function startGame(gameState) {
     const bossData = Boss.getCurrentBossData?.() || { name: 'Boss', stage: 1, element: activeBossType };
     const bossInfoEl = document.getElementById('boss-info');
     if (bossInfoEl) {
-      const elemEmoji = { thunder:'⚡', fire:'🔥', frost:'❄️' }[bossData.element || activeBossType] || '👾';
+      const elemEmoji = { thunder:'⚡', fire:'🔥', frost:'❄️', mutant:'🧬' }[activeBossType] || '👾';
+      const stageNo   = { thunder:1, fire:2, frost:3, mutant:4 }[activeBossType] || bossData.stage || 1;
+      const bossName  = { thunder:'Lôi Quái', fire:'Hỏa Ma Vương', frost:'Băng Tinh', mutant:'Băng nhân đột biến' }[activeBossType] || bossData.name;
       bossInfoEl.innerHTML =
-        `<span class="boss-stage">${elemEmoji} Stage ${bossData.stage || 1}</span>` +
-        `<span class="boss-name">${bossData.name}</span>`;
+        `<span class="boss-stage">${elemEmoji} Stage ${stageNo}</span>` +
+        `<span class="boss-name">${bossName}</span>`;
       bossInfoEl.style.display = 'flex';
     }
   } else {

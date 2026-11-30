@@ -3064,5 +3064,757 @@
       "batch": 1,
       "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
     }
+  ],
+  "mutant": [
+    {
+      "id": 1,
+      "question": "Bào quan nào là nơi tổng hợp prôtêin trong tế bào?",
+      "options": [
+        "Ti thể",
+        "Ribôxôm",
+        "Bộ máy Gôngi",
+        "Trung thể"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Ribôxôm tổng hợp prôtêin; ti thể giải phóng năng lượng, Gôngi hoàn thiện và phân phối sản phẩm, trung thể tham gia phân chia tế bào.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 2,
+      "question": "Axit nuclêic (ADN, ARN) được cấu tạo từ các nguyên tố nào?",
+      "options": [
+        "C, H, O",
+        "C, H, O, N",
+        "C, H, O, N, P",
+        "C, H, O, S"
+      ],
+      "answer": 2,
+      "subject": "Sinh học chuyên",
+      "explanation": "Prôtêin gồm C, H, O, N; gluxit và lipit gồm C, H, O; axit nuclêic có thêm P: C, H, O, N, P.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 3,
+      "question": "Đặc điểm nào là của tế bào động vật, KHÔNG có ở tế bào thực vật?",
+      "options": [
+        "Có vách xenlulôzơ",
+        "Có lục lạp",
+        "Có trung thể, chất dự trữ là glicôgen",
+        "Hệ không bào phát triển"
+      ],
+      "answer": 2,
+      "subject": "Sinh học chuyên",
+      "explanation": "Tế bào động vật có trung thể và dự trữ glicôgen; tế bào thực vật có vách xenlulôzơ, lục lạp, không bào lớn và dự trữ tinh bột.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 4,
+      "question": "Mô cơ vân có đặc điểm nào?",
+      "options": [
+        "Tế bào có 1 nhân ở giữa, không có vân ngang",
+        "Tế bào có nhiều nhân nằm sát màng, có vân ngang, hoạt động theo ý muốn",
+        "Tế bào có nhiều nhân ở giữa, hoạt động không theo ý muốn",
+        "Tế bào hình sao, có nhiều tua"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Cơ vân: nhiều nhân sát màng, có vân ngang, co theo ý muốn. Cơ trơn: 1 nhân, không vân. Cơ tim: nhiều nhân ở giữa, có vân, không theo ý muốn.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 5,
+      "question": "Nhỏ dung dịch muối (môi trường ưu trương) vào tiêu bản tế bào biểu bì lá, hiện tượng xảy ra là",
+      "options": [
+        "nước thấm vào tế bào, khí khổng mở",
+        "tế bào mất nước, màng sinh chất tách khỏi thành tế bào (co nguyên sinh), khí khổng đóng",
+        "tế bào vỡ ra",
+        "không có thay đổi gì"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Môi trường ngoài đặc hơn nên nước đi ra khỏi tế bào: tế bào co nguyên sinh và khí khổng đóng lại. Thêm nước cất thì phản co nguyên sinh.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 6,
+      "question": "Nhỏ H₂O₂ lên lát khoai tây đã luộc chín thì không thấy sủi bọt. Nguyên nhân là",
+      "options": [
+        "khoai chín không có nước",
+        "enzim catalaza đã bị biến tính, mất hoạt tính do nhiệt độ cao",
+        "H₂O₂ bị khoai chín hấp thụ hết",
+        "khoai chín có quá nhiều tinh bột"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Catalaza phân giải H₂O₂ thành O₂ và nước (sủi bọt). Đun sôi làm enzim biến tính nên không còn phản ứng.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 7,
+      "question": "Ở người trưởng thành, thành phần hóa học của xương gồm khoảng",
+      "options": [
+        "1/3 chất vô cơ, 2/3 chất hữu cơ",
+        "1/3 chất hữu cơ, 2/3 chất vô cơ",
+        "1/2 chất hữu cơ, 1/2 chất vô cơ",
+        "toàn bộ là chất vô cơ"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Xương người lớn có khoảng 1/3 chất hữu cơ (làm xương mềm dẻo) và 2/3 chất vô cơ (làm xương cứng chắc).",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 8,
+      "question": "Ngâm xương đùi ếch trong dung dịch HCl 10% một thời gian, xương trở nên mềm dẻo vì",
+      "options": [
+        "chất hữu cơ bị hòa tan",
+        "chất vô cơ (muối canxi) bị axit hòa tan, chỉ còn chất hữu cơ",
+        "xương hút nước",
+        "tủy xương bị phân hủy"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "HCl phản ứng với muối canxi sinh bọt khí CO₂; mất chất vô cơ nên phần còn lại (chất hữu cơ) làm xương mềm dẻo.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 9,
+      "question": "Xương dài ra là nhờ",
+      "options": [
+        "sự phân chia tế bào màng xương",
+        "sự phân chia tế bào sụn tăng trưởng",
+        "tủy đỏ sinh tế bào máu",
+        "mô xương xốp phình to"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Xương to ra nhờ màng xương, dài ra nhờ sụn tăng trưởng. Người trưởng thành sụn này không còn hóa xương nên không cao thêm.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 10,
+      "question": "Đặc điểm nào của bộ xương người thích nghi với tư thế đứng thẳng?",
+      "options": [
+        "Cột sống cong hình cung",
+        "Lồng ngực nở theo chiều lưng – bụng",
+        "Cột sống cong ở 4 chỗ, bàn chân hình vòm, xương gót phát triển về phía sau",
+        "Xương chậu hẹp"
+      ],
+      "answer": 2,
+      "subject": "Sinh học chuyên",
+      "explanation": "Cột sống cong 4 chỗ, lồng ngực nở sang hai bên, xương chậu rộng, bàn chân hình vòm và gót lớn giúp đứng thẳng, đi bằng hai chân.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 11,
+      "question": "Bệnh còi xương ở trẻ em chủ yếu do thiếu",
+      "options": [
+        "vitamin A",
+        "vitamin C",
+        "vitamin D",
+        "vitamin B1"
+      ],
+      "answer": 2,
+      "subject": "Sinh học chuyên",
+      "explanation": "Thiếu vitamin D thì cơ thể hấp thụ, chuyển hóa canxi và phôtpho kém. Tắm nắng sáng trước 9 giờ giúp tạo vitamin D.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 12,
+      "question": "Buổi sáng ngủ dậy, chiều cao cơ thể thường cao hơn buổi tối một chút vì",
+      "options": [
+        "xương dài ra trong đêm",
+        "ban ngày các đĩa đệm giữa đốt sống bị nén lại, ban đêm dãn ra",
+        "cơ bắp to ra khi ngủ",
+        "máu dồn xuống chân vào buổi tối"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Sau một ngày, các đốt sống ép sát làm dẹp đĩa đệm; qua đêm nghỉ ngơi đĩa đệm đàn hồi dãn ra nên cột sống dài hơn.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 13,
+      "question": "Người có nhóm máu A thì hồng cầu và huyết tương chứa",
+      "options": [
+        "kháng nguyên A; kháng thể β",
+        "kháng nguyên B; kháng thể α",
+        "kháng nguyên A và B; không có kháng thể",
+        "không có kháng nguyên; kháng thể α và β"
+      ],
+      "answer": 0,
+      "subject": "Sinh học chuyên",
+      "explanation": "Nhóm A: hồng cầu có kháng nguyên A, huyết tương có kháng thể β (không có α, nên không làm ngưng kết chính hồng cầu của mình).",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 14,
+      "question": "Nhóm máu AB được gọi là nhóm máu chuyên nhận vì",
+      "options": [
+        "hồng cầu không có kháng nguyên",
+        "huyết tương không có kháng thể α và β",
+        "có cả kháng thể α và β",
+        "hồng cầu rất nhiều"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Huyết tương nhóm AB không có kháng thể nên không làm kết dính hồng cầu của máu truyền vào.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 15,
+      "question": "Hoa nhận được máu của Trang và Minh mà không tai biến; truyền máu Minh cho Trang hoặc Nam cho Minh thì tai biến. Bốn bạn có 4 nhóm máu khác nhau. Trang có nhóm máu",
+      "options": [
+        "A",
+        "B",
+        "AB",
+        "O"
+      ],
+      "answer": 3,
+      "subject": "Sinh học chuyên",
+      "explanation": "Hoa nhận được cả hai nên Hoa là AB. Minh và Nam đều không thể là O (vì gây tai biến khi cho), nên người còn lại là Trang có nhóm O.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 16,
+      "question": "Vòng tuần hoàn nhỏ bắt đầu từ ngăn nào của tim và kết thúc ở đâu?",
+      "options": [
+        "Tâm thất trái → tâm nhĩ phải",
+        "Tâm thất phải → tâm nhĩ trái",
+        "Tâm nhĩ phải → tâm thất trái",
+        "Tâm thất trái → tâm nhĩ trái"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Vòng nhỏ: tâm thất phải → động mạch phổi → mao mạch phổi → tĩnh mạch phổi → tâm nhĩ trái.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 17,
+      "question": "Hồng cầu người không có nhân. Đặc điểm này có ý nghĩa",
+      "options": [
+        "giúp hồng cầu sinh sản nhanh",
+        "giảm bớt năng lượng tiêu tốn cho hồng cầu khi làm việc",
+        "giúp hồng cầu thực bào",
+        "giúp hồng cầu tiết kháng thể"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Không nhân giúp hồng cầu tiêu tốn ít năng lượng; hình đĩa lõm hai mặt tăng diện tích tiếp xúc với O₂ và CO₂.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 18,
+      "question": "Trong cơ chế đông máu, enzim do tiểu cầu giải phóng cùng ion nào biến chất sinh tơ máu thành tơ máu?",
+      "options": [
+        "Na⁺",
+        "K⁺",
+        "Ca²⁺",
+        "Cl⁻"
+      ],
+      "answer": 2,
+      "subject": "Sinh học chuyên",
+      "explanation": "Tiểu cầu vỡ giải phóng enzim; enzim cùng Ca²⁺ biến chất sinh tơ máu thành tơ máu ôm giữ tế bào máu tạo khối máu đông.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 19,
+      "question": "Một chu kì tim kéo dài 0,8 giây gồm co tâm nhĩ 0,1 s, co tâm thất 0,3 s, dãn chung 0,4 s. Trong mỗi chu kì, tâm thất được nghỉ",
+      "options": [
+        "0,3 s",
+        "0,4 s",
+        "0,5 s",
+        "0,7 s"
+      ],
+      "answer": 2,
+      "subject": "Sinh học chuyên",
+      "explanation": "Tâm thất co 0,3 s, còn lại 0,8 − 0,3 = 0,5 s được nghỉ; tâm nhĩ co 0,1 s và nghỉ 0,7 s. Nhờ đó tim làm việc suốt đời không mỏi.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 20,
+      "question": "Tâm thất trái mỗi lần co đẩy đi 70 ml máu, một ngày đêm đẩy được 7 560 lít. Số lần mạch đập trong một phút là",
+      "options": [
+        "70 lần",
+        "72 lần",
+        "75 lần",
+        "80 lần"
+      ],
+      "answer": 2,
+      "subject": "Sinh học chuyên",
+      "explanation": "Mỗi phút đẩy 7 560 : 1 440 = 5,25 lít = 5 250 ml; số lần co = 5 250 : 70 = 75 lần.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 21,
+      "question": "Một người có 5 lít máu, cứ 100 ml máu liên kết được 20 ml ôxi. Lượng ôxi máu người đó có thể chứa là",
+      "options": [
+        "100 ml",
+        "250 ml",
+        "1 000 ml",
+        "2 000 ml"
+      ],
+      "answer": 2,
+      "subject": "Sinh học chuyên",
+      "explanation": "5 000 ml × 20 : 100 = 1 000 ml ôxi.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 22,
+      "question": "Ba giai đoạn chủ yếu của quá trình hô hấp là",
+      "options": [
+        "hít vào, thở ra, nghỉ",
+        "sự thở, trao đổi khí ở phổi, trao đổi khí ở tế bào",
+        "lọc khí, làm ấm, làm ẩm",
+        "co cơ hoành, dãn cơ hoành, ho"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Sự thở làm thông khí phổi; trao đổi khí ở phổi và ở tế bào diễn ra theo cơ chế khuếch tán.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 23,
+      "question": "Bộ phận nào ngăn không cho thức ăn lọt vào khí quản khi nuốt?",
+      "options": [
+        "Lông mũi",
+        "Sụn thanh thiệt (nắp thanh quản)",
+        "Vòng sụn khí quản",
+        "Amidan"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Khi nuốt, nắp thanh quản đậy kín đường hô hấp. Vì vậy không nên vừa nhai vừa cười đùa, dễ bị sặc.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 24,
+      "question": "Dung tích sống là",
+      "options": [
+        "lượng khí còn lại trong phổi sau khi thở ra hết sức",
+        "thể tích không khí lớn nhất mà cơ thể có thể hít vào và thở ra",
+        "lượng khí hít vào bình thường",
+        "lượng khí trong khoảng chết"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Dung tích sống là thể tích khí lớn nhất hít vào và thở ra được; luyện tập thể thao đều đặn từ nhỏ giúp tăng dung tích sống.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 25,
+      "question": "Một người thở 18 nhịp/phút, mỗi nhịp 400 ml; khoảng chết 150 ml. Nếu thở sâu 12 nhịp/phút, mỗi nhịp 600 ml thì lượng khí hữu ích vào phế nang mỗi phút tăng thêm",
+      "options": [
+        "0 ml",
+        "600 ml",
+        "900 ml",
+        "1 800 ml"
+      ],
+      "answer": 2,
+      "subject": "Sinh học chuyên",
+      "explanation": "Thở thường: (400 − 150) × 18 = 4 500 ml. Thở sâu: (600 − 150) × 12 = 5 400 ml. Tăng thêm 900 ml.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 26,
+      "question": "Sau khi dừng chạy, ta vẫn thở gấp thêm một lúc vì",
+      "options": [
+        "phổi bị mỏi",
+        "CO₂ tích tụ nhiều trong máu kích thích trung khu hô hấp",
+        "thiếu nước",
+        "cơ hoành bị chuột rút"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Khi chạy, trao đổi chất mạnh tạo nhiều CO₂; CO₂ cao kích thích trung khu hô hấp ở hành não, đến khi CO₂ trở lại bình thường mới thở đều.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 27,
+      "question": "Ở khoang miệng, enzim amilaza biến đổi tinh bột chín thành",
+      "options": [
+        "glucôzơ",
+        "đường mantôzơ (đường đôi)",
+        "axit amin",
+        "axit béo"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Amilaza trong nước bọt (pH khoảng 7,2; 37 °C) biến một phần tinh bột chín thành đường mantôzơ.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 28,
+      "question": "Ở dạ dày, prôtêin chuỗi dài được biến đổi thành chuỗi ngắn nhờ",
+      "options": [
+        "amilaza",
+        "pepsin cùng axit HCl",
+        "lipaza",
+        "dịch mật"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Dịch vị có enzim pepsin hoạt động trong môi trường axit HCl, cắt prôtêin thành các chuỗi ngắn.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 29,
+      "question": "Niêm mạc dạ dày không bị pepsin phân hủy là nhờ",
+      "options": [
+        "dạ dày không có prôtêin",
+        "lớp chất nhầy phủ lên niêm mạc ngăn cách tế bào với pepsin",
+        "pepsin chỉ hoạt động ở ruột",
+        "HCl trung hòa pepsin"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Tế bào tiết chất nhầy ở cổ tuyến vị phủ một lớp bảo vệ lên niêm mạc dạ dày.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 30,
+      "question": "Thức ăn từ dạ dày xuống ruột non thành từng đợt nhỏ là nhờ",
+      "options": [
+        "thực quản co bóp",
+        "cơ vòng môn vị đóng mở theo phản xạ (axit ở tá tràng gây đóng, dịch kiềm trung hòa thì mở)",
+        "gan tiết mật liên tục",
+        "ruột già hút thức ăn"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Axit của thức ăn xuống tá tràng gây phản xạ đóng môn vị; dịch tụy, mật có tính kiềm trung hòa axit thì môn vị mở lại.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 31,
+      "question": "Các vitamin tan trong dầu (A, D, E, K) và lipit đã nhũ tương hóa được hấp thụ chủ yếu theo con đường",
+      "options": [
+        "máu",
+        "bạch huyết",
+        "dịch mật",
+        "nước tiểu"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Đường, axit amin, vitamin tan trong nước, muối khoáng đi theo đường máu; lipit và vitamin tan trong dầu đi theo đường bạch huyết.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 32,
+      "question": "Nhận định nào đúng về máu trong tĩnh mạch trên gan?",
+      "options": [
+        "Đỏ tươi, rất ít chất dinh dưỡng",
+        "Đỏ thẫm vì nhiều CO₂, nhưng chứa nhiều chất dinh dưỡng vừa hấp thụ từ ruột",
+        "Đỏ thẫm và hầu như không còn chất dinh dưỡng",
+        "Đỏ tươi vì giàu ôxi"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Máu từ các cơ quan tiêu hóa qua gan mang nhiều CO₂ (đỏ thẫm) và cả nhiều chất dinh dưỡng mới hấp thụ.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 33,
+      "question": "Ở trẻ em đang lớn, mối quan hệ giữa đồng hóa và dị hóa là",
+      "options": [
+        "dị hóa lớn hơn đồng hóa",
+        "đồng hóa lớn hơn dị hóa",
+        "đồng hóa bằng dị hóa",
+        "chỉ có đồng hóa"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Cơ thể đang lớn tổng hợp chất mạnh nên đồng hóa lớn hơn dị hóa; người già thì ngược lại.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 34,
+      "question": "Chuyển hóa cơ bản là",
+      "options": [
+        "năng lượng tiêu dùng khi lao động nặng",
+        "năng lượng tiêu dùng khi cơ thể hoàn toàn nghỉ ngơi, tính bằng kJ trong 1 giờ cho 1 kg khối lượng cơ thể",
+        "năng lượng lấy từ thức ăn trong một ngày",
+        "năng lượng tỏa ra khi sốt"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Chuyển hóa cơ bản là năng lượng duy trì sự sống lúc nghỉ hoàn toàn; đây là một chỉ số sức khỏe.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 35,
+      "question": "Hoocmôn ADH giúp giữ nước cho cơ thể được tiết ra từ",
+      "options": [
+        "tuyến giáp",
+        "thùy sau tuyến yên",
+        "tuyến trên thận",
+        "tuyến tụy"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "ADH do thùy sau tuyến yên tiết ra, tăng tái hấp thu nước ở ống thận khi áp suất thẩm thấu máu tăng.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 36,
+      "question": "Khi trời rét, cơ thể KHÔNG có phản ứng nào sau đây?",
+      "options": [
+        "Mao mạch dưới da co lại",
+        "Cơ chân lông co",
+        "Run để sinh nhiệt",
+        "Mao mạch dưới da dãn ra, tiết nhiều mồ hôi"
+      ],
+      "answer": 3,
+      "subject": "Sinh học chuyên",
+      "explanation": "Dãn mao mạch và tiết mồ hôi là phản ứng chống nóng; trời rét cơ thể giảm tỏa nhiệt và tăng sinh nhiệt.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 37,
+      "question": "Nước tiểu đầu có thành phần gần giống huyết tương nhưng KHÔNG có",
+      "options": [
+        "nước",
+        "glucôzơ",
+        "prôtêin và tế bào máu",
+        "urê"
+      ],
+      "answer": 2,
+      "subject": "Sinh học chuyên",
+      "explanation": "Lỗ lọc ở vách mao mạch cầu thận chỉ 30–40 Å; tế bào máu và prôtêin lớn hơn nên ở lại trong máu.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 38,
+      "question": "Quá trình nào trong sự tạo thành nước tiểu KHÔNG cần năng lượng ATP?",
+      "options": [
+        "Lọc máu ở cầu thận",
+        "Hấp thụ lại ở ống thận",
+        "Bài tiết tiếp ở ống thận",
+        "Cả ba đều cần ATP"
+      ],
+      "answer": 0,
+      "subject": "Sinh học chuyên",
+      "explanation": "Lọc máu xảy ra nhờ chênh lệch áp suất; hấp thụ lại và bài tiết tiếp ngược chiều nồng độ nên cần ATP.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 39,
+      "question": "Ở người bình thường, chất nào được hấp thụ lại toàn bộ ở ống thận?",
+      "options": [
+        "Urê",
+        "Glucôzơ",
+        "Axit uric",
+        "Ion H⁺"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Toàn bộ glucôzơ được hấp thụ lại; urê, thuốc, ion thừa được thải. Người tiểu đường có glucôzơ trong nước tiểu.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 40,
+      "question": "Bệnh gút xảy ra khi",
+      "options": [
+        "urê tích tụ ở thận",
+        "tinh thể axit uric kết tủa, lắng ở các khớp",
+        "thiếu insulin",
+        "canxi kết tủa ở mật"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Axit uric khó tan, kết tủa ở khớp gây viêm, đau; bệnh liên quan đến khẩu phần quá nhiều prôtêin.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 41,
+      "question": "Trẻ nhỏ hay tè dầm khi ngủ vì",
+      "options": [
+        "thận làm việc quá mạnh",
+        "cơ vân thắt ống đái phát triển chưa hoàn chỉnh",
+        "bóng đái quá lớn",
+        "uống quá ít nước"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Người lớn có cơ vân thắt co rút theo ý muốn; ở trẻ nhỏ cơ này chưa hoàn chỉnh nên bóng đái căng là thải nước tiểu.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 42,
+      "question": "Trên sợi thần kinh có bao miêlin, xung thần kinh lan truyền",
+      "options": [
+        "liên tục từng vùng nên chậm hơn",
+        "nhảy cóc qua các eo Ranvie nên nhanh hơn",
+        "theo hai chiều",
+        "không lan truyền được"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Bao miêlin cách điện, xung nhảy từ eo Ranvie này sang eo khác nên nhanh hơn sợi không có miêlin.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 43,
+      "question": "Dây thần kinh tủy được gọi là dây pha vì",
+      "options": [
+        "chỉ có sợi vận động",
+        "chỉ có sợi cảm giác",
+        "gồm cả sợi cảm giác (rễ sau) và sợi vận động (rễ trước)",
+        "nối não với tủy"
+      ],
+      "answer": 2,
+      "subject": "Sinh học chuyên",
+      "explanation": "Rễ trước gồm sợi vận động, rễ sau gồm sợi cảm giác; hai rễ nhập lại tại lỗ gian đốt thành dây pha.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 44,
+      "question": "Trên ếch tủy, cắt rễ trước chi sau bên trái và rễ sau chi sau bên phải. Kích thích HCl vào chi sau bên phải thì",
+      "options": [
+        "chỉ chi phải co",
+        "các chi khác co, chi phải không co",
+        "không chi nào co",
+        "chỉ chi trái co"
+      ],
+      "answer": 2,
+      "subject": "Sinh học chuyên",
+      "explanation": "Rễ sau bên phải bị cắt nên xung cảm giác từ chi phải không về được tủy sống; không có phản xạ, không chi nào co.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 45,
+      "question": "Người say rượu đi \"chân nam đá chân chiêu\" vì bộ phận nào của não bị ảnh hưởng?",
+      "options": [
+        "Hành tủy",
+        "Tiểu não",
+        "Đại não",
+        "Não trung gian"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Tiểu não điều hòa, phối hợp cử động và giữ thăng bằng; rượu ức chế dẫn truyền liên quan đến tiểu não nên đi không vững.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 46,
+      "question": "Bệnh quáng gà (không nhìn rõ lúc hoàng hôn) là do thiếu vitamin A, làm ảnh hưởng tới",
+      "options": [
+        "tế bào hình nón",
+        "tế bào hình que",
+        "thể thủy tinh",
+        "màng giác"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Tế bào hình que tiếp nhận ánh sáng yếu; thiếu vitamin A thì tế bào que không kịp hoạt động khi trời tối dần.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 47,
+      "question": "Người cận thị nhìn rõ vật ở khoảng cách bình thường khi đeo",
+      "options": [
+        "kính hội tụ (mặt lồi)",
+        "kính phân kì (mặt lõm)",
+        "kính râm",
+        "kính lúp"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Mắt cận thị cho ảnh ở trước màng lưới; kính phân kì đẩy ảnh lùi về đúng màng lưới. Viễn thị đeo kính hội tụ.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 48,
+      "question": "Tuyến nào được gọi là tuyến pha (vừa nội tiết vừa ngoại tiết)?",
+      "options": [
+        "Tuyến giáp",
+        "Tuyến yên",
+        "Tuyến tụy",
+        "Tuyến trên thận"
+      ],
+      "answer": 2,
+      "subject": "Sinh học chuyên",
+      "explanation": "Tuyến tụy tiết dịch tụy vào tá tràng (ngoại tiết) và tiết insulin, glucagôn vào máu (nội tiết); tuyến sinh dục cũng là tuyến pha.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 49,
+      "question": "Khi đường huyết tăng cao, tế bào đảo tụy tiết hoocmôn nào để đưa đường huyết về bình thường?",
+      "options": [
+        "Glucagôn",
+        "Insulin",
+        "Ađrênalin",
+        "Tirôxin"
+      ],
+      "answer": 1,
+      "subject": "Sinh học chuyên",
+      "explanation": "Insulin chuyển glucôzơ thành glicôgen làm giảm đường huyết; glucagôn làm tăng đường huyết khi đường huyết giảm.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    },
+    {
+      "id": 50,
+      "question": "Bác sĩ dùng insulin của bò để chữa bệnh tiểu đường cho người được, vì hoocmôn có tính chất",
+      "options": [
+        "đặc hiệu với cơ quan đích",
+        "hoạt tính sinh học rất cao",
+        "không mang tính đặc trưng cho loài",
+        "chỉ tác động lên gan"
+      ],
+      "answer": 2,
+      "subject": "Sinh học chuyên",
+      "explanation": "Hoocmôn không đặc trưng cho loài nên có thể dùng hoocmôn của loài này cho loài khác.",
+      "batch": 1,
+      "batchLabel": "Ôn tập HSG Sinh 8"
+    }
   ]
 }

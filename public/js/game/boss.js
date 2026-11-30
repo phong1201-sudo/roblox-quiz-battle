@@ -2,6 +2,7 @@ const THREE = (typeof window !== 'undefined' && window.THREE) ? window.THREE : n
 import * as Effects from './effects.js';
 import { bossActionPosesToLoad } from './deviceProfile.js';
 import * as Audio from '../audio.js';
+import { getVariant } from './bossVariants.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Boss Roster — 3 elemental stages + 1 bonus
@@ -732,6 +733,24 @@ export function createFallbackBlockBoss(bossType = 'thunder') {
   return group;
 }
 
+// Recolour a mesh of a variant boss (works on single and multi-material meshes)
+function _tintMaterial(mesh, variant, T) {
+  const tint = new T.Color(variant.tint);
+  const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+  mesh.material = mats.map(m => {
+    const mat = m.clone();
+    if (mat.color) mat.color.lerp(tint, variant.tintAmount ?? 0.5);
+    if (mat.emissive) {
+      mat.emissive.setHex(variant.emissive);
+      if ('emissiveIntensity' in mat) mat.emissiveIntensity = 1;
+    }
+    return mat;
+  });
+  if (mesh.material.length === 1) mesh.material = mesh.material[0];
+}
+
+export function getCurrentBossData() { return currentBossData; }
+
 export async function loadBossPoses(scene, element = 'thunder') {
   let el = element;
   if (typeof element === 'number') {
@@ -740,6 +759,12 @@ export async function loadBossPoses(scene, element = 'thunder') {
     el = 'thunder';
   }
   el = String(el).toLowerCase();
+
+  // A variant boss (e.g. 'mutant') loads its base boss's models, recoloured
+  const variant = getVariant(el);
+  if (variant) el = variant.base;
+  currentBossData = BOSS_ROSTER.find(b => b.element === el) || currentBossData;
+  if (variant) currentBossData = { ...currentBossData, name: variant.name, variant: true };
 
   const currentTHREE = (typeof window !== 'undefined' && window.THREE) ? window.THREE : THREE;
   if (!currentTHREE) {
@@ -817,6 +842,7 @@ export async function loadBossPoses(scene, element = 'thunder') {
           if (c.material) {
             c.material.transparent = false;
             c.material.opacity = 1.0;
+            if (variant) _tintMaterial(c, variant, currentTHREE);
           }
         }
       });
