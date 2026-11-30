@@ -623,6 +623,28 @@ export function init(gameState) {
 // ─────────────────────────────────────────────────────────────────────────────
 // SINGLE PLAYER MATCH CONTROLLER
 // ─────────────────────────────────────────────────────────────────────────────
+// Fisher-Yates shuffle, returns a new array
+function shuffleArray(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Same question with its 4 options in a random order; `answer` follows the right one
+function shuffleOptions(q) {
+  const LETTERS = ['A', 'B', 'C', 'D'];
+  const opts = Array.isArray(q.options) ? q.options : LETTERS.map(k => (q.options && q.options[k]) || '');
+  let correct = Number.isInteger(q.correctIndex) ? q.correctIndex
+    : (typeof q.answer === 'number' ? q.answer : LETTERS.indexOf(String(q.answer || 'A').trim().toUpperCase()));
+  if (correct < 0 || correct > 3) correct = 0;
+  const order = shuffleArray(opts.map((text, i) => ({ text, right: i === correct })));
+  const newCorrect = order.findIndex(o => o.right);
+  return { ...q, options: order.map(o => o.text), answer: newCorrect, correctIndex: newCorrect };
+}
+
 export async function startSinglePlayerMatch({ bossElement = 'thunder', difficulty = 'medium', outfit = 'default' } = {}) {
   try {
     const user = Auth.getCurrentUser ? Auth.getCurrentUser() : null;
@@ -651,10 +673,11 @@ export async function startSinglePlayerMatch({ bossElement = 'thunder', difficul
       ];
     }
 
-    // Shuffle questions
-    questions = questions.slice().sort(() => Math.random() - 0.5);
+    // Shuffle the question order AND the order of each question's options
+    // (multiplayer does the same on the server), so the right answer is never
+    // in a fixed place.
     const limit = difficulty === 'easy' ? 20 : (difficulty === 'medium' ? 30 : 50);
-    questions = questions.slice(0, Math.min(limit, questions.length));
+    questions = shuffleArray(questions).slice(0, Math.min(limit, questions.length)).map(shuffleOptions);
 
     // 2. Build explicit single-player gameState
     window.gameState = {
