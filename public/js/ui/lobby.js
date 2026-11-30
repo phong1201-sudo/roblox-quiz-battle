@@ -8,6 +8,7 @@ import * as results from './results.js';
 import * as Auth from '../auth.js';
 import * as Armory from '../armory.js';
 import * as Notebook from './notebook.js';
+import * as Cards from './cards.js';
 // THREE is available as a global from the CDN script tag
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -797,7 +798,18 @@ export function finishSinglePlayerMatch() {
     if (isVictory) Audio.playBGM('victory');
   } catch(e) {}
 
-  if (verdict === 'PERFECT') savePerfectReward(window.gameState);
+  if (verdict === 'PERFECT') {
+    if (window.gameState.bossElement === 'mutant') {
+      // The special boss gives a phone-time card instead of outfit pieces
+      const gs = window.gameState;
+      const cardPromise = Cards.grantSoloCard(gs);
+      setTimeout(() => {
+        cardPromise.then(card => { if (card) Cards.showCardReveal(card); });
+      }, 1600);
+    } else {
+      savePerfectReward(window.gameState);
+    }
+  }
 
   setTimeout(() => {
     showScreen('results');
@@ -871,6 +883,8 @@ function _buildStudentLobby(container, gameState) {
     { id: 'thunder', label: '⚡ Sét', boss: 'Lôi Quái', color: '#00cfff', glow: 'rgba(0, 207, 255, 0.35)' },
     { id: 'fire',    label: '🔥 Lửa', boss: 'Hỏa Ma Vương', color: '#ff6b00', glow: 'rgba(255, 107, 0, 0.35)' },
     { id: 'frost',   label: '❄️ Băng', boss: 'Băng Tinh', color: '#88ddff', glow: 'rgba(136, 221, 255, 0.35)' },
+    // Special boss (Sinh chuyên): open to everyone, rewards phone-time cards
+    { id: 'mutant',  label: '🧬 Chuyên', boss: 'Băng nhân đột biến', color: '#4ade80', glow: 'rgba(74, 222, 128, 0.35)', special: true },
   ];
 
   const DIFFICULTIES = [
@@ -915,7 +929,7 @@ function _buildStudentLobby(container, gameState) {
     const elemSection = document.createElement('div');
     elemSection.appendChild(mkHead('🎯 Chọn Ải Boss & Nguyên Tố'));
     const elemGrid = document.createElement('div');
-    elemGrid.style.cssText = 'display:flex;gap:8px;margin-top:8px;';
+    elemGrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-top:8px;';
     ELEMENTS.forEach(el => {
       const btn = document.createElement('button');
       btn.className = 'btn';
@@ -926,7 +940,8 @@ function _buildStudentLobby(container, gameState) {
         btn.style.background = active ? el.glow : 'rgba(255,255,255,0.04)';
         btn.style.boxShadow = active ? `0 0 16px ${el.glow}` : 'none';
       };
-      btn.innerHTML = `<span style="font-size:16px;">${el.label.split(' ')[0]}</span><span style="font-size:11px;font-weight:800;color:${el.color};">${el.label}</span><span style="font-size:9px;color:#aaa;">Boss ${el.boss}</span>`;
+      btn.innerHTML = `<span style="font-size:16px;">${el.label.split(' ')[0]}</span><span style="font-size:11px;font-weight:800;color:${el.color};">${el.label}</span><span style="font-size:9px;color:#aaa;">Boss ${el.boss}</span>`
+        + (el.special ? `<span style="font-size:8.5px;color:#fde047;font-weight:800;">🃏 PERFECT → Lá bài trùm</span>` : '');
       btn.onclick = () => {
         selectedBoss = el.id;
         if (window.gameState) {
@@ -1056,7 +1071,8 @@ function _buildStudentLobby(container, gameState) {
       const btn = document.createElement('button');
       btn.className = 'btn';
       btn.style.cssText = `flex:1;min-width:85px;padding:8px 6px;font-size:9px;border-radius:6px;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:2px;`;
-      btn.innerHTML = `<span style="font-size:13px;">${el.label}</span><span style="font-size:8px;color:#cbd5e1;">Boss ${el.boss}</span>`;
+      btn.innerHTML = `<span style="font-size:13px;">${el.label}</span><span style="font-size:8px;color:#cbd5e1;">Boss ${el.boss}</span>`
+        + (el.special ? `<span style="font-size:7.5px;color:#fde047;font-weight:800;">🃏 Lá bài trùm</span>` : '');
       const updateVisual = () => {
         const active = (curStage === el.id);
         btn.style.background = active ? el.color : 'rgba(255,255,255,0.05)';
@@ -1152,7 +1168,7 @@ function _buildStudentLobby(container, gameState) {
 
     const getHostName = () => (window.gameState?.players?.find(p => p.id === (window.gameState?.hostId || gameState.hostId))?.name) || 'Chủ phòng';
     const getModeName = (m) => (m === 'pvp_1v1' ? '⚔️ Đấu Đơn 1v1 (PvP)' : '👥 Đồng Đội vs Boss (Team)');
-    const getStageName = (s) => (s === 'fire' ? '🔥 Hỏa (Hỏa Ma Vương)' : (s === 'frost' ? '❄️ Băng (Băng Tinh)' : '⚡ Sét (Lôi Quái)'));
+    const getStageName = (s) => ({ fire: '🔥 Hỏa (Hỏa Ma Vương)', frost: '❄️ Băng (Băng Tinh)', mutant: '🧬 Chuyên (Băng nhân đột biến)' }[s] || '⚡ Sét (Lôi Quái)');
     const getDiffName = (d) => (d === 'easy' ? 'Dễ (20 câu)' : (d === 'hard' ? 'Khó (50 câu)' : 'Trung bình (30 câu)'));
 
     const updateGuestBanner = () => {
@@ -1465,6 +1481,13 @@ function _buildAdminDashboard(container, gameState) {
   nbBtn.onclick = () => Notebook.openAdminOverview();
   wrap.appendChild(nbBtn);
 
+  const cardBtn = document.createElement('button');
+  cardBtn.type = 'button';
+  cardBtn.textContent = '🃏 Lá bài trùm của các con (phút điện thoại)';
+  cardBtn.style.cssText = 'padding:10px;border-radius:8px;border:1.5px solid #fde047;background:rgba(253,224,71,0.1);color:#fde047;font-family:"Be Vietnam Pro",sans-serif;font-weight:800;font-size:12px;cursor:pointer;';
+  cardBtn.onclick = () => Cards.openAdminCards();
+  wrap.appendChild(cardBtn);
+
   // ── Question Bank Management ──────────────────────────────────────────────
   wrap.appendChild(mkHead('📚 Ngân hàng câu hỏi'));
 
@@ -1472,6 +1495,7 @@ function _buildAdminDashboard(container, gameState) {
     { id:'thunder', label:'⚡ Kho Sét',  labelFull:'Kho Sét (Thunder)',  color:'#00cfff', rgb:'0,207,255' },
     { id:'fire',    label:'🔥 Kho Lửa', labelFull:'Kho Lửa (Fire)',    color:'#ff8c42', rgb:'255,140,66' },
     { id:'frost',   label:'❄️ Kho Băng', labelFull:'Kho Băng (Frost)',  color:'#88ddff', rgb:'136,221,255' },
+    { id:'mutant',  label:'🧬 Kho Chuyên', labelFull:'Kho Chuyên (Băng nhân đột biến)', color:'#4ade80', rgb:'74,222,128' },
   ];
 
   const bankGrid = document.createElement('div');
@@ -1753,6 +1777,7 @@ function _buildAdminDashboard(container, gameState) {
     { id:'thunder', label:'⚡ Sét', color:'#00cfff', rgb:'0,207,255' },
     { id:'fire',    label:'🔥 Lửa', color:'#ff8c42', rgb:'255,140,66' },
     { id:'frost',   label:'❄️ Băng', color:'#88ddff', rgb:'136,221,255' },
+    { id:'mutant',  label:'🧬 Chuyên', color:'#4ade80', rgb:'74,222,128' },
   ];
   const DIFFS = [
     { id:'easy',   label:'Dễ (20)',  color:'#06d6a0' },

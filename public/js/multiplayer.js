@@ -299,6 +299,7 @@ export function triggerCountdownOverlay(seconds = 3, { mode, stage, players } = 
     thunder: '⚡ ĐẤU TRƯỜNG LÔI QUÁI',
     fire: '🔥 ĐẤU TRƯỜNG HỎA MA VƯƠNG',
     frost: '❄️ ĐẤU TRƯỜNG BĂNG TINH',
+    mutant: '🧬 PHÒNG THÍ NGHIỆM BĂNG NHÂN ĐỘT BIẾN',
   }[stage] || '⚡ ĐẤU TRƯỜNG LÔI QUÁI';
 
   let remaining = seconds;

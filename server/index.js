@@ -10,6 +10,7 @@ const questionParser = require('./questionParser');
 const db             = require('./db');
 const questionBank   = require('./questionBank');
 const notebook       = require('./notebook');
+const cards          = require('./cards');
 
 const app    = express();
 const server = http.createServer(app);
@@ -40,6 +41,7 @@ app.use(express.static(publicDir, staticOptions));
 // The question banks uploaded by the admin are restored from MongoDB as well.
 const appReady = db.ready
   .then(() => notebook.init(db))
+  .then(() => cards.init(db))
   .then(() => questionBank.hydrate(db))
   .catch(err => console.error('[boot] startup restore failed:', err));
 app.use('/api', (req, res, next) => { appReady.then(() => next()); });
@@ -922,9 +924,73 @@ app.get('/api/admin/notebooks', async (req, res) => {
   }
 });
 
+// ── Lá bài trùm (reward cards of the special boss Băng nhân đột biến) ─────────
+
+/**
+ * POST /api/cards/grant { userId, difficulty, questions }
+ * Single player: called by the client after a PERFECT run against the special
+ * boss. (Multiplayer cards are granted by the server at game over.)
+ */
+app.post('/api/cards/grant', async (req, res) => {
+  try {
+    const b = req.body || {};
+    if (!knownUser(b.userId)) return res.status(400).json({ ok: false, error: 'unknown user' });
+    const result = await cards.grant(Number(b.userId), b.difficulty, { questions: b.questions, mode: 'solo' });
+    res.status(result.ok ? 200 : 400).json(result);
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+/** POST /api/cards/use { userId, cardId } → { ok, card } */
+app.post('/api/cards/use', async (req, res) => {
+  try {
+    const b = req.body || {};
+    if (!knownUser(b.userId)) return res.status(400).json({ ok: false, error: 'unknown user' });
+    const result = await cards.use(Number(b.userId), b.cardId);
+    res.status(result.ok ? 200 : 400).json(result);
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+/** GET /api/cards/:userId → { ok, cards } (unused first) */
+app.get('/api/cards/:userId', async (req, res) => {
+  if (!knownUser(req.params.userId)) return res.status(400).json({ ok: false, error: 'unknown user' });
+  try {
+    res.json({ ok: true, cards: await cards.list(Number(req.params.userId)) });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+/** GET /api/admin/cards → per player: the cards won, unused and used */
+app.get('/api/admin/cards', async (req, res) => {
+  try {
+    const rows = [];
+    for (const [id, list] of await cards.allCards()) {
+      if (!list.length) continue;
+      const user = db.getUser(Number(id));
+      const unused = list.filter(c => !c.usedAt);
+      rows.push({
+        userId: Number(id),
+        username: user ? user.username : `#${id}`,
+        unused: unused.length,
+        unusedMinutes: unused.reduce((m, c) => m + (c.minutes || 0), 0),
+        used: list.length - unused.length,
+        cards: list.slice().sort((a, b) => String(b.wonAt).localeCompare(String(a.wonAt))).slice(0, 30),
+      });
+    }
+    rows.sort((a, b) => b.unusedMinutes - a.unusedMinutes);
+    res.json({ ok: true, players: rows });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
 // ── Admin Question Bank Endpoints ─────────────────────────────────────────────
 
-const VALID_ELEMENTS = ['thunder', 'fire', 'frost'];
+const VALID_ELEMENTS = ['thunder', 'fire', 'frost', 'mutant'];
 
 /** GET /api/admin/questions/stats  — question counts per element */
 app.get('/api/admin/questions/stats', (req, res) => {
@@ -932,6 +998,7 @@ app.get('/api/admin/questions/stats', (req, res) => {
     thunder: questionBank.getBankSize('thunder'),
     fire:    questionBank.getBankSize('fire'),
     frost:   questionBank.getBankSize('frost'),
+    mutant:  questionBank.getBankSize('mutant'),
   });
 });
 
@@ -942,7 +1009,7 @@ app.get('/api/admin/questions/stats', (req, res) => {
 app.get('/api/questions/:element', (req, res) => {
   const element = (req.params.element || '').toLowerCase();
   if (!VALID_ELEMENTS.includes(element)) {
-    return res.status(400).json({ ok: false, error: 'element must be thunder | fire | frost' });
+    return res.status(400).json({ ok: false, error: 'element must be thunder | fire | frost | mutant' });
   }
   // Battles only see what the admin enabled (newest batch or whole bank);
   // the admin explorer asks for everything with ?all=1.
@@ -1026,6 +1093,7 @@ app.get('/api/bank-info', (req, res) => {
     thunder: questionBank.getBankSize('thunder'),
     fire:    questionBank.getBankSize('fire'),
     frost:   questionBank.getBankSize('frost'),
+    mutant:  questionBank.getBankSize('mutant'),
   });
 });
 
@@ -1033,13 +1101,13 @@ app.get('/api/bank-info', (req, res) => {
  * POST /api/admin/questions/upload
  * Multipart form fields:
  *   file    – .docx question file
- *   element – 'thunder' | 'fire' | 'frost'
+ *   element – 'thunder' | 'fire' | 'frost' | 'mutant'
  *   mode    – 'replace' (default) | 'append'
  */
 app.post('/api/admin/questions/upload', docxUpload.single('file'), async (req, res) => {
   const { element, mode = 'replace' } = req.body || {};
   if (!VALID_ELEMENTS.includes(element))
-    return res.status(400).json({ ok: false, error: 'element phải là thunder | fire | frost' });
+    return res.status(400).json({ ok: false, error: 'element phải là thunder | fire | frost | mutant' });
   if (!['replace', 'append'].includes(mode))
     return res.status(400).json({ ok: false, error: 'mode phải là replace | append' });
   if (!req.file)
@@ -1124,7 +1192,7 @@ app.post('/api/admin/questions/upload-permanent', (req, res) => {
     try {
       const element = (req.body?.element || req.query?.element || '').toLowerCase();
       if (!VALID_ELEMENTS.includes(element)) {
-        return res.status(400).json({ ok: false, error: 'element phải là thunder | fire | frost' });
+        return res.status(400).json({ ok: false, error: 'element phải là thunder | fire | frost | mutant' });
       }
 
       let parsed = [];
@@ -1203,7 +1271,7 @@ app.post('/api/admin/questions/upload-permanent', (req, res) => {
 app.delete('/api/admin/questions/clear', (req, res) => {
   const { element } = req.query;
   if (!VALID_ELEMENTS.includes(element))
-    return res.status(400).json({ ok: false, error: 'element phải là thunder | fire | frost' });
+    return res.status(400).json({ ok: false, error: 'element phải là thunder | fire | frost | mutant' });
   questionBank.clearBank(element);
   res.json({ ok: true, element, total: 0 });
 });
@@ -1247,7 +1315,7 @@ app.post('/upload', docxUpload.single('file'), async (req, res) => {
     fs.unlinkSync(req.file.path);
 
     // Map bossIndex → element name for client-side awareness
-    const BOSS_ELEMENTS = ['thunder', 'fire', 'frost', null];
+    const BOSS_ELEMENTS = ['thunder', 'fire', 'frost', 'mutant'];
     const bossIdx = room2 ? room2.bossIndex : 0;
     const bossElement = BOSS_ELEMENTS[bossIdx] || null;
 
@@ -1420,7 +1488,17 @@ const resolveQuestion = (code) => {
 
       // ── PERFECT loot grants ────────────────────────────────────────────────
       const lootGrants = [];
-      if (verdict === 'PERFECT' && room.bossElement) {
+      const cardGrants = [];
+      if (verdict === 'PERFECT' && room.bossElement === 'mutant') {
+        // The special boss gives phone-time cards instead of outfit pieces
+        for (const p of room.players.values()) {
+          if (!p.userId) continue;
+          if ((p.correctAnswerCount || 0) < room.questions.length) continue;
+          cardGrants.push(cards.grant(p.userId, room.matchDifficulty || 'hard', {
+            questions: room.questions.length, mode: room.mode,
+          }).then(r => (r.ok ? { playerId: p.id, card: r.card } : null)).catch(() => null));
+        }
+      } else if (verdict === 'PERFECT' && room.bossElement) {
         const elem = room.bossElement;
         for (const p of room.players.values()) {
           if (!p.userId) continue;
@@ -1442,7 +1520,7 @@ const resolveQuestion = (code) => {
         }
       }
 
-      io.to(code).emit('game_over', {
+      const gameOver = {
         hp: finalHp,
         bossHp: room.bossHp,
         bossMaxHp: room.bossMaxHp || room.totalHp,
@@ -1456,8 +1534,18 @@ const resolveQuestion = (code) => {
         stage: room.stage || room.bossElement || 'thunder',
         element: room.bossElement || room.stage || 'thunder',
         lootGrants,
-      });
+        cardGrants: [],
+      };
       room.phase = 'GAME_OVER';
+      if (cardGrants.length === 0) {
+        io.to(code).emit('game_over', gameOver);
+      } else {
+        // Card saves are async (MongoDB); wait for them so every winner sees their card
+        Promise.all(cardGrants).then(granted => {
+          gameOver.cardGrants = granted.filter(Boolean);
+          io.to(code).emit('game_over', gameOver);
+        });
+      }
     }
   }, reviewMs);
 };
@@ -1477,7 +1565,7 @@ function startMatchForRoom(code, options = {}) {
   roomManager.startGame(code, room.hostId);
   room.matchDifficulty = options.difficulty || 'hard';
 
-  const BOSS_ELEMENTS = ['thunder', 'fire', 'frost'];
+  const BOSS_ELEMENTS = ['thunder', 'fire', 'frost', 'mutant'];
   const stage = options.element || room.stage || room.bossElement || 'thunder';
   const bossIdx = BOSS_ELEMENTS.indexOf(stage);
 
@@ -1859,5 +1947,6 @@ server.listen(PORT, HOST, () => {
   const fireQ = questionBank.getActiveQuestionBank('fire');
   const frostQ = questionBank.getActiveQuestionBank('frost');
   const thunderQ = questionBank.getActiveQuestionBank('thunder');
-  console.log(`[VERIFY QUESTIONS] Fire: ${fireQ.length}, Frost: ${frostQ.length}, Thunder: ${thunderQ.length}`);
+  const mutantQ = questionBank.getActiveQuestionBank('mutant');
+  console.log(`[VERIFY QUESTIONS] Fire: ${fireQ.length}, Frost: ${frostQ.length}, Thunder: ${thunderQ.length}, Mutant: ${mutantQ.length}`);
 });

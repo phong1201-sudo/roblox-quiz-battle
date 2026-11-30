@@ -5,6 +5,7 @@ node_modules/
 data/users.json
 data/users.json.tmp
 data/notebooks.json
+data/cards.json
 
 # Uploaded temp files
 uploads/

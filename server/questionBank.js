@@ -17,7 +17,8 @@ const BANK_DIR = path.join(__dirname, '../data/question');
 const UNIFIED_BANK_FILE = path.join(__dirname, '../data/question_bank.json');
 const SETTINGS_FILE = path.join(__dirname, '../data/question_settings.json');
 
-const ELEMENTS = ['thunder', 'fire', 'frost'];
+// 'mutant' = Băng nhân đột biến, the 4th boss (advanced biology); it reuses the frost boss model
+const ELEMENTS = ['thunder', 'fire', 'frost', 'mutant'];
 const SCOPES = ['all', 'latest'];
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -168,7 +169,7 @@ function getScope(element) {
 
 function setScope(element, scope) {
   const el = (element || '').toLowerCase();
-  if (!ELEMENTS.includes(el)) throw new Error('element phải là thunder | fire | frost');
+  if (!ELEMENTS.includes(el)) throw new Error('element phải là thunder | fire | frost | mutant');
   if (!SCOPES.includes(scope)) throw new Error('scope phải là all | latest');
   const settings = _loadSettings();
   settings[el] = { ...(settings[el] || {}), scope };
@@ -332,6 +333,7 @@ function getActiveQuestionBank(element) {
     thunder: _loadBank('thunder'),
     fire: _loadBank('fire'),
     frost: _loadBank('frost'),
+    mutant: _loadBank('mutant'),
   };
 }
 

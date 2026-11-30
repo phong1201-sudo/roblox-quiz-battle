@@ -22,7 +22,16 @@ export function init(data, gameState) {
         verdictBanner.style.display = 'none';
     }
 
-    if (data.verdict === 'PERFECT') {
+    // Special boss (Băng nhân đột biến): its reward is a card, revealed separately
+    const isMutant = (data.element || data.stage || gameState?.bossElement) === 'mutant';
+    const cardsBtn = document.getElementById('btn-cards-results');
+    if (cardsBtn) cardsBtn.style.display = isMutant ? '' : 'none';
+
+    if (data.verdict === 'PERFECT' && isMutant) {
+        for (let i = 0; i < 5; i++) {
+            setTimeout(() => effects.celebrateCorrect && effects.celebrateCorrect(), i * 300);
+        }
+    } else if (data.verdict === 'PERFECT') {
         const modal = document.getElementById('reward-modal');
         if (modal) modal.style.display = 'flex';
         const closeBtn = document.getElementById('reward-modal-close');

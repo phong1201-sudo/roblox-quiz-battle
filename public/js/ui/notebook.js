@@ -9,7 +9,7 @@
 
 import * as Auth from '../auth.js';
 
-const ELEMENT_NAMES = { fire: 'Lửa', thunder: 'Sét', frost: 'Băng' };
+const ELEMENT_NAMES = { fire: 'Lửa', thunder: 'Sét', frost: 'Băng', mutant: 'Chuyên' };
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 const el = (tag, cls, text) => {

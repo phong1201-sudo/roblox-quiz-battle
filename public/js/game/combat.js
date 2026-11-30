@@ -1,4 +1,5 @@
 // THREE is available as a global from the CDN script tag
+import { visualElement } from './bossVariants.js';
 import * as Player  from './player.js';
 import * as Boss    from './boss.js';
 import * as Effects from './effects.js';
@@ -488,7 +489,7 @@ export function triggerNormalSlashVFX(bossPosition) {
  * Step 4: Turn finishes and loads next question
  */
 export function handleCorrectAnswer(selectedElement, isFullSet, onTurnFinished, context = {}) {
-  const bossElement = context.bossElement || Boss.getBossElement() || 'thunder';
+  const bossElement = visualElement(context.bossElement || Boss.getBossElement() || 'thunder');
 
   let finished = false;
   const finishOnce = () => {
@@ -824,7 +825,7 @@ export function executeCombatTurn(ev, onDone) {
       return;
     } else if (ev.type === 'dodge') {
       const victim = getFighterInstance(ev.targetId || ev.victimId);
-      const bElem = ev.element || ev.bossElement || Boss.getBossElement() || 'thunder';
+      const bElem = visualElement(ev.element || ev.bossElement || Boss.getBossElement() || 'thunder');
       triggerCinematicShot();
 
       Boss.setBossPose('angry');
@@ -849,7 +850,7 @@ export function executeCombatTurn(ev, onDone) {
       return;
     } else if (ev.attackerId === 'boss' || ev.victimId) {
       const victim = getFighterInstance(ev.victimId || ev.targetId);
-      const bElem = ev.element || ev.bossElement || Boss.getBossElement() || 'thunder';
+      const bElem = visualElement(ev.element || ev.bossElement || Boss.getBossElement() || 'thunder');
       triggerCinematicShot();
 
       Boss.setBossPose('angry');
@@ -891,7 +892,7 @@ export function executeCombatTurn(ev, onDone) {
   const isFireSet = (playerOutfit === 'fire');
   const isFullSet = (playerOutfit !== 'default' && ['thunder', 'fire', 'frost'].includes(playerOutfit));
   const selectedElement = isFullSet ? playerOutfit : null;
-  const bossElement = ev.element || Boss.getBossElement() || 'thunder';
+  const bossElement = visualElement(ev.element || Boss.getBossElement() || 'thunder');
 
   // Combat status determination
   const isCorrect = (ev.isCorrect !== undefined)
