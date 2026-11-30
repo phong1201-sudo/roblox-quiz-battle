@@ -1,742 +1,817 @@
 [
   {
     "id": 1,
-    "question": "Bản vẽ kĩ thuật trình bày thông tin kĩ thuật của sản phẩm dưới dạng hình vẽ và kí hiệu theo",
+    "question": "Hệ hô hấp bao gồm",
     "options": [
-      "các quy tắc chung, vẽ theo đúng kích thước",
-      "các quy tắc chung, vẽ theo tỉ lệ",
-      "các quy tắc thống nhất, vẽ theo đúng kích thước",
-      "các quy tắc thống nhất, vẽ theo tỉ lệ"
+      "đường dẫn khí và phổi",
+      "mũi và phổi",
+      "đường dẫn khí và cơ hoành",
+      "miệng và đường dẫn khí"
     ],
-    "answer": 3,
-    "subject": "Công nghệ",
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Hệ hô hấp gồm đường dẫn khí (mũi, họng, thanh quản, khí quản, phế quản) và hai lá phổi.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Bản vẽ kĩ thuật vẽ theo quy tắc thống nhất (tiêu chuẩn) và theo tỉ lệ để ai đọc cũng hiểu giống nhau."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 2,
-    "question": "Tại sao mỗi máy hoặc thiết bị đều đi kèm bản hướng dẫn sử dụng?",
+    "question": "Quá trình trao đổi khí ở phổi được thực hiện tại",
     "options": [
-      "Tăng hiệu quả sử dụng sản phẩm",
-      "Giúp sử dụng sản phẩm an toàn",
-      "Giúp sử dụng sản phẩm an toàn và hiệu quả",
-      "Giúp sử dụng sản phẩm an toàn hoặc hiệu quả"
+      "xoang mũi",
+      "thanh quản",
+      "khí quản",
+      "phế nang"
     ],
-    "answer": 2,
-    "subject": "Công nghệ",
+    "answer": 3,
+    "subject": "Sinh học",
+    "explanation": "Phế nang có thành mỏng, bao quanh bởi mao mạch dày đặc, là nơi O₂ và CO₂ trao đổi với máu.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Bản hướng dẫn giúp người dùng vừa an toàn vừa dùng đúng cách, đạt hiệu quả."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 3,
-    "question": "Khổ giấy A3 có kích thước gấp khổ giấy A4",
+    "question": "Xoang mũi có chức năng gì trong hệ hô hấp?",
     "options": [
-      "2 lần",
-      "4 lần",
-      "8 lần",
-      "16 lần"
+      "làm sạch, làm ấm, làm ẩm không khí",
+      "chỉ dẫn khí",
+      "phát âm",
+      "trao đổi khí"
     ],
     "answer": 0,
-    "subject": "Công nghệ",
+    "subject": "Sinh học",
+    "explanation": "Lông mũi và lớp niêm mạc tiết chất nhầy, có nhiều mao mạch giúp làm sạch, làm ấm và làm ẩm không khí.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Mỗi khổ giấy gấp đôi khổ nhỏ hơn liền sau: A3 = 2 lần A4."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 4,
-    "question": "Khổ giấy A0 có kích thước gấp khổ giấy A4",
+    "question": "Hầu (họng) có chức năng gì trong hệ hô hấp?",
     "options": [
-      "2 lần",
-      "4 lần",
-      "8 lần",
-      "16 lần"
+      "làm sạch, làm ấm, làm ẩm không khí",
+      "dẫn khí",
+      "phát âm",
+      "trao đổi khí"
     ],
-    "answer": 3,
-    "subject": "Công nghệ",
+    "answer": 1,
+    "subject": "Sinh học",
+    "explanation": "Họng là đoạn dẫn khí từ mũi xuống thanh quản (đồng thời là đường đi chung với thức ăn).",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "A0 → A1 → A2 → A3 → A4, mỗi bước chia đôi 4 lần: 2 × 2 × 2 × 2 = 16."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 5,
-    "question": "Theo tiêu chuẩn, tỉ lệ 1:2 được gọi là",
+    "question": "Thanh quản có chức năng gì đặc trưng trong hệ hô hấp?",
     "options": [
-      "tỉ lệ thu nhỏ",
-      "tỉ lệ giữ nguyên",
-      "tỉ lệ phóng to",
-      "tỉ lệ thức"
+      "làm sạch, làm ấm, làm ẩm không khí",
+      "chỉ dẫn khí",
+      "phát âm",
+      "trao đổi khí"
     ],
-    "answer": 0,
-    "subject": "Công nghệ",
+    "answer": 2,
+    "subject": "Sinh học",
+    "explanation": "Thanh quản có dây thanh âm rung lên khi luồng khí đi qua, tạo ra tiếng nói.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Tỉ lệ 1:2 nghĩa là hình vẽ bằng một nửa vật thật, tức là thu nhỏ."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 6,
-    "question": "Theo tiêu chuẩn, tỉ lệ 2:1 được gọi là",
+    "question": "Khí quản có chức năng gì trong hệ hô hấp?",
     "options": [
-      "tỉ lệ thu nhỏ",
-      "tỉ lệ giữ nguyên",
-      "tỉ lệ phóng to",
-      "tỉ lệ thức"
+      "làm sạch, làm ấm, làm ẩm không khí",
+      "dẫn khí, làm sạch không khí, điều hòa lượng khí vào phổi",
+      "phát âm",
+      "trao đổi khí"
     ],
-    "answer": 2,
-    "subject": "Công nghệ",
+    "answer": 1,
+    "subject": "Sinh học",
+    "explanation": "Khí quản dẫn khí xuống phế quản; lớp lông rung và chất nhầy giữ bụi, làm sạch không khí.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Tỉ lệ 2:1 nghĩa là hình vẽ to gấp đôi vật thật, tức là phóng to."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 7,
-    "question": "Trong bản vẽ kĩ thuật, nét liền đậm thể hiện",
+    "question": "Phế quản có chức năng gì trong hệ hô hấp?",
     "options": [
-      "đường bao thấy, cạnh thấy",
-      "đường kích thước, đường gióng",
-      "đường bao khuất, cạnh khuất",
-      "đường tâm, đường trục"
+      "làm sạch, làm ấm, làm ẩm không khí",
+      "dẫn khí, làm sạch không khí, điều hòa lượng khí vào phổi",
+      "phát âm",
+      "trao đổi khí"
     ],
-    "answer": 0,
-    "subject": "Công nghệ",
+    "answer": 1,
+    "subject": "Sinh học",
+    "explanation": "Phế quản phân nhánh nhiều lần, dẫn khí tới từng phế nang và tiếp tục làm sạch không khí.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Nét liền đậm vẽ đường bao thấy và cạnh thấy của vật thể."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 8,
-    "question": "Trong bản vẽ kĩ thuật, nét đứt mảnh thể hiện",
+    "question": "Cho các cơ quan: xoang mũi; phổi; miệng; cơ hoành; xoang màng phổi; khí quản. Số cơ quan thuộc hệ hô hấp là",
     "options": [
-      "đường bao thấy, cạnh thấy",
-      "đường kích thước, đường gióng",
-      "đường bao khuất, cạnh khuất",
-      "đường tâm, đường trục"
+      "3",
+      "4",
+      "5",
+      "6"
     ],
-    "answer": 2,
-    "subject": "Công nghệ",
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Thuộc hệ hô hấp: xoang mũi, khí quản (đường dẫn khí) và phổi. Cơ hoành là cơ giúp hô hấp, miệng thuộc hệ tiêu hóa.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Nét đứt mảnh vẽ đường bao khuất và cạnh khuất (phần bị che)."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 9,
-    "question": "Đơn vị dùng để đo kích thước dài trên bản vẽ kĩ thuật là",
+    "question": "Điền vào chỗ trống: Quá trình hít vào đưa không khí giàu …… đi qua đường dẫn khí vào phổi.",
     "options": [
-      "mm",
-      "cm",
-      "dm",
-      "m"
+      "CO₂",
+      "O₂",
+      "NO",
+      "CO"
     ],
-    "answer": 0,
-    "subject": "Công nghệ",
+    "answer": 1,
+    "subject": "Sinh học",
+    "explanation": "Hít vào đưa không khí giàu oxygen từ môi trường vào phổi.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Kích thước dài trên bản vẽ ghi theo milimét (mm) và không ghi đơn vị."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 10,
-    "question": "Vị trí các hình chiếu trên bản vẽ kĩ thuật được quy định thế nào?",
+    "question": "Điền vào chỗ trống: Quá trình thở ra đưa không khí giàu …… từ phổi qua đường dẫn khí ra ngoài môi trường.",
     "options": [
-      "Hình chiếu bằng ở trên hình chiếu đứng",
-      "Hình chiếu cạnh ở bên trái hình chiếu đứng",
-      "Hình chiếu cạnh ở dưới hình chiếu đứng",
-      "Hình chiếu bằng ở dưới, hình chiếu cạnh ở bên phải hình chiếu đứng"
+      "CO₂",
+      "O₂",
+      "NO",
+      "CO"
     ],
-    "answer": 3,
-    "subject": "Công nghệ",
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Thở ra đẩy không khí giàu carbon dioxide (sản phẩm của hô hấp tế bào) ra ngoài.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Hình chiếu bằng đặt dưới hình chiếu đứng, hình chiếu cạnh đặt bên phải hình chiếu đứng."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 11,
-    "question": "Ba hình chiếu đứng, bằng, cạnh đều là hình chữ nhật. Đó là khối đa diện nào?",
+    "question": "Bộ phận nào thuộc đường dẫn khí?",
     "options": [
-      "Hình hộp chữ nhật",
-      "Hình lập phương",
-      "Hình chóp đều",
-      "Hình lăng trụ đều"
+      "phế quản",
+      "cơ hoành",
+      "xoang màng phổi",
+      "dạ dày"
     ],
     "answer": 0,
-    "subject": "Công nghệ",
+    "subject": "Sinh học",
+    "explanation": "Phế quản là đoạn cuối của đường dẫn khí, nối khí quản với phổi.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Mọi mặt của hình hộp chữ nhật đều là hình chữ nhật nên cả ba hình chiếu đều là hình chữ nhật."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 12,
-    "question": "Hình chiếu đứng và cạnh là hình chữ nhật, hình chiếu bằng là tam giác. Đó là khối đa diện nào?",
+    "question": "Bộ phận nào KHÔNG thuộc đường dẫn khí?",
     "options": [
-      "Hình hộp chữ nhật",
-      "Hình lập phương",
-      "Hình chóp đều",
-      "Hình lăng trụ đều"
+      "xoang mũi",
+      "hầu (họng)",
+      "xoang màng phổi",
+      "khí quản"
     ],
-    "answer": 3,
-    "subject": "Công nghệ",
+    "answer": 2,
+    "subject": "Sinh học",
+    "explanation": "Xoang màng phổi là khoang giữa hai lớp màng bao phổi, không phải đường dẫn khí.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Lăng trụ tam giác đều có đáy là tam giác: nhìn từ trên thấy tam giác, nhìn ngang thấy hình chữ nhật."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 13,
-    "question": "Hình chiếu đứng và cạnh là tam giác, hình chiếu bằng là hình vuông có hai đường chéo. Đó là khối đa diện nào?",
+    "question": "Hệ tuần hoàn giúp vận chuyển",
     "options": [
-      "Hình hộp chữ nhật",
-      "Hình lập phương",
-      "Hình chóp đều",
-      "Hình lăng trụ đều"
+      "O₂ từ phế nang vào mao mạch phổi và CO₂ từ mao mạch phổi ra phế nang",
+      "O₂ từ phế nang đến tế bào và CO₂ từ tế bào đến phế nang",
+      "CO₂ từ phế nang vào mao mạch phổi và O₂ từ mao mạch phổi ra phế nang",
+      "CO₂ từ phế nang đến tế bào và O₂ từ tế bào ra phế nang"
     ],
-    "answer": 2,
-    "subject": "Công nghệ",
+    "answer": 1,
+    "subject": "Sinh học",
+    "explanation": "Máu nhận O₂ ở phổi chở đến các tế bào, rồi nhận CO₂ từ tế bào chở về phổi để thải ra.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Chóp đều đáy vuông: nhìn ngang thấy tam giác, nhìn từ trên thấy hình vuông có hai đường chéo (các cạnh bên)."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 14,
-    "question": "Hình chiếu đứng và cạnh là hình chữ nhật, hình chiếu bằng là hình tròn. Đó là khối tròn xoay nào?",
+    "question": "Đưa không khí giàu CO₂ từ phổi qua đường dẫn khí ra ngoài môi trường thuộc quá trình nào?",
     "options": [
-      "Hình cầu",
-      "Hình nón",
-      "Hình trụ",
-      "Hình chóp"
+      "hít vào",
+      "thở ra",
+      "trao đổi chất",
+      "cả hít vào và thở ra"
     ],
-    "answer": 2,
-    "subject": "Công nghệ",
+    "answer": 1,
+    "subject": "Sinh học",
+    "explanation": "Đây là quá trình thở ra: lồng ngực thu nhỏ, đẩy khí từ phổi ra ngoài.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Hình trụ nhìn ngang là hình chữ nhật, nhìn từ trên là hình tròn."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 15,
-    "question": "Hình chiếu đứng và cạnh là tam giác cân, hình chiếu bằng là hình tròn. Đó là khối tròn xoay nào?",
+    "question": "Các bệnh thường gặp ở hệ hô hấp, NGOẠI TRỪ",
     "options": [
-      "Hình cầu",
-      "Hình nón",
-      "Hình trụ",
-      "Hình chóp"
+      "viêm mũi",
+      "viêm họng",
+      "viêm ruột",
+      "viêm phổi"
     ],
-    "answer": 1,
-    "subject": "Công nghệ",
+    "answer": 2,
+    "subject": "Sinh học",
+    "explanation": "Ruột thuộc hệ tiêu hóa, nên viêm ruột không phải bệnh hô hấp.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Hình nón nhìn ngang là tam giác cân, nhìn từ trên là hình tròn."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 16,
-    "question": "Cả ba hình chiếu đều là hình tròn bằng nhau. Đó là khối tròn xoay nào?",
+    "question": "Cho các biện pháp: tiêm vaccine; không hút thuốc; ăn uống đủ chất; đeo khẩu trang; hút thuốc lá; tập thể dục, thể thao. Số biện pháp phòng bệnh hô hấp phù hợp là",
     "options": [
-      "Hình cầu",
-      "Hình nón",
-      "Hình trụ",
-      "Hình chóp"
+      "3",
+      "4",
+      "5",
+      "6"
     ],
-    "answer": 0,
-    "subject": "Công nghệ",
+    "answer": 2,
+    "subject": "Sinh học",
+    "explanation": "Năm biện pháp phù hợp; chỉ có hút thuốc lá là gây hại cho hệ hô hấp.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Hình cầu nhìn từ hướng nào cũng là hình tròn bằng nhau."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 17,
-    "question": "Khổ giấy A4 có kích thước là",
+    "question": "Khói thuốc lá ảnh hưởng đến",
     "options": [
-      "420 × 297 mm",
-      "297 × 210 mm",
-      "210 × 148 mm",
-      "594 × 420 mm"
+      "chỉ người hút thuốc lá",
+      "chỉ người tiếp xúc với khói thuốc lá",
+      "cả người hút thuốc và người tiếp xúc với khói thuốc",
+      "không ảnh hưởng gì"
     ],
-    "answer": 1,
-    "subject": "Công nghệ",
+    "answer": 2,
+    "subject": "Sinh học",
+    "explanation": "Người hít khói thuốc thụ động cũng bị hại như người hút.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Khổ A4 có kích thước 297 × 210 mm."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 18,
-    "question": "Hình chiếu đứng có hướng chiếu",
+    "question": "Khói thuốc lá ảnh hưởng như thế nào đến sự vận chuyển khí trong máu?",
     "options": [
-      "từ trên xuống",
-      "từ trái sang",
-      "từ trước tới",
-      "từ dưới lên"
+      "giảm vận chuyển O₂ trong máu",
+      "giảm vận chuyển CO₂ trong máu",
+      "tăng vận chuyển O₂ trong máu",
+      "tăng vận chuyển CO₂ trong máu"
     ],
-    "answer": 2,
-    "subject": "Công nghệ",
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Khí CO trong khói thuốc gắn chặt với hồng cầu, chiếm chỗ của O₂, làm máu chở được ít oxygen hơn.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Hình chiếu đứng có hướng chiếu từ trước tới; hình chiếu bằng từ trên xuống; hình chiếu cạnh từ trái sang."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 19,
-    "question": "Nét gạch dài – chấm – mảnh trên bản vẽ kĩ thuật thể hiện",
+    "question": "Tế bào máu tham gia vận chuyển O₂ là",
     "options": [
-      "đường bao thấy",
-      "đường bao khuất",
-      "đường kích thước",
-      "đường tâm, đường trục"
+      "hồng cầu",
+      "bạch cầu",
+      "tiểu cầu",
+      "tế bào lympho"
     ],
-    "answer": 3,
-    "subject": "Công nghệ",
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Hồng cầu chứa hemoglobin, kết hợp với O₂ để vận chuyển đi khắp cơ thể.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Nét gạch dài – chấm – mảnh dùng vẽ đường tâm và đường trục."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 20,
-    "question": "Thành phần nào KHÔNG thuộc phần ghi kích thước trên bản vẽ?",
+    "question": "Hô hấp nhân tạo được sử dụng để cấp cứu người bị",
     "options": [
-      "Đường gióng",
-      "Đường kích thước",
-      "Chữ số kích thước",
-      "Đường bao khuất"
+      "ngưng tim, ngưng thở",
+      "chỉ ngưng tim",
+      "chỉ ngưng thở",
+      "bất cứ lúc nào cũng dùng"
     ],
-    "answer": 3,
-    "subject": "Công nghệ",
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Hô hấp nhân tạo (ép tim và thổi ngạt) dùng khi nạn nhân ngừng tim, ngừng thở.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Phần ghi kích thước gồm đường kích thước, đường gióng và chữ số kích thước. Đường bao khuất là nét vẽ vật thể."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 21,
-    "question": "Máy tính thế hệ thứ tư (1974 – 1990) sử dụng loại bộ nhớ nào?",
+    "question": "Thực hành hô hấp nhân tạo có bao nhiêu bước cơ bản?",
     "options": [
-      "RAM, ROM và CD",
-      "Trống từ",
-      "Băng từ",
-      "Bộ nhớ flash"
+      "2",
+      "3",
+      "4",
+      "5"
     ],
-    "answer": 0,
-    "subject": "Tin học",
+    "answer": 1,
+    "subject": "Sinh học",
+    "explanation": "Ba bước: chuẩn bị nạn nhân; ép tim và thổi ngạt; đánh giá xem nạn nhân đã thở lại chưa.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Máy tính thế hệ thứ tư dùng mạch tích hợp cỡ lớn, bộ nhớ RAM, ROM và đĩa CD."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 22,
-    "question": "Đặc điểm nào là của máy tính thế hệ thứ ba (1965 – 1974)?",
+    "question": "Nội dung nào là bước 1 khi thực hành hô hấp nhân tạo?",
     "options": [
-      "Sử dụng mạch tích hợp (IC)",
-      "Kích thước nhỏ gọn như điện thoại di động",
-      "Chưa có thiết bị vào – ra như bàn phím, màn hình",
-      "Chỉ sử dụng bóng đèn chân không để xử lí dữ liệu"
+      "Đặt bệnh nhân nằm ngửa trên nền phẳng, cứng, lau đờm rãi, lấy dị vật ở mũi miệng, nới rộng quần áo",
+      "Ép tim và thổi ngạt trong 2 phút theo chu kỳ 30 lần ép tim thì thổi ngạt 2 lần",
+      "Đánh giá bệnh nhân có thở lại hay không",
+      "Cả 3 nội dung đều sai"
     ],
     "answer": 0,
-    "subject": "Tin học",
+    "subject": "Sinh học",
+    "explanation": "Trước hết phải đặt nạn nhân đúng tư thế và làm thông đường thở.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Thế hệ thứ ba bắt đầu dùng mạch tích hợp (IC), giúp máy nhỏ hơn và nhanh hơn."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 23,
-    "question": "Theo kiến trúc Von Neumann, bộ phận nào KHÔNG là thành phần bắt buộc?",
+    "question": "Khi hô hấp nhân tạo, tiến hành ép tim và thổi ngạt trong 2 phút theo chu kỳ",
     "options": [
-      "Bộ xử lí (CPU)",
-      "Bộ nhớ chính",
-      "Thiết bị vào – ra",
-      "Bộ xử lí đồ hoạ (GPU)"
+      "30 lần ép tim, thổi ngạt 2 lần liên tiếp",
+      "30 lần ép tim, thổi ngạt 2 lần ngắt quãng",
+      "30 lần ép tim, thổi ngạt 1 lần",
+      "2 lần ép tim, thổi ngạt 30 lần liên tiếp"
     ],
-    "answer": 3,
-    "subject": "Tin học",
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Chu kỳ chuẩn là 30 lần ép tim xen 2 lần thổi ngạt liên tiếp.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Theo Von Neumann, máy tính cần bộ xử lí, bộ nhớ và thiết bị vào – ra. GPU chỉ là bộ phận bổ sung."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 24,
-    "question": "Thiết bị vào – ra chủ yếu của máy tính thế hệ thứ hai là gì?",
+    "question": "Thực hiện hô hấp nhân tạo cho bệnh nhân cần",
     "options": [
-      "Máy đọc và in băng đục lỗ",
-      "Bàn phím và màn hình",
-      "Chuột và giao diện đồ hoạ",
-      "Cảm biến nhận dạng vân tay"
+      "có thể trì hoãn",
+      "càng sớm càng tốt",
+      "chờ bệnh nhân tỉnh",
+      "chỉ làm khi bệnh nhân đuối nước"
     ],
-    "answer": 0,
-    "subject": "Tin học",
+    "answer": 1,
+    "subject": "Sinh học",
+    "explanation": "Não thiếu oxygen vài phút đã bị tổn thương, nên phải cấp cứu càng sớm càng tốt.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Máy tính thế hệ thứ hai dùng máy đọc và in băng đục lỗ để nhập, xuất dữ liệu."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 25,
-    "question": "Đâu KHÔNG phải đặc trưng của máy tính thế hệ thứ năm (1990 – nay)?",
+    "question": "Các thao tác: (1) đặt hai bàn tay chồng lên nhau ở 1/2 dưới xương ức; (2) ấn lồng ngực lún 3–5 cm, 100–120 lần/phút; (3) một tay giữ trán, một tay nâng cằm; (4) bóp mũi, mở miệng nạn nhân; (5) thổi mạnh đến khi lồng ngực phồng; (6) quan sát màu môi, kiểm tra mạch cổ. Thao tác của bước 3 (bước đánh giá) là",
     "options": [
-      "Sử dụng mạch tích hợp cỡ siêu lớn (ULSI)",
-      "Kích thước nhỏ gọn, mang theo người được",
-      "Quản lý được khoảng 8MB bộ nhớ",
-      "Có thiết bị nhận dạng tiếng nói, hình ảnh"
+      "1, 2, 3",
+      "1, 2",
+      "4, 5, 6",
+      "chỉ có 6"
     ],
-    "answer": 2,
-    "subject": "Tin học",
+    "answer": 3,
+    "subject": "Sinh học",
+    "explanation": "Bước 3 là đánh giá nạn nhân đã thở lại chưa: quan sát màu môi và kiểm tra mạch ở cổ.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Máy tính thế hệ thứ năm có bộ nhớ rất lớn (hàng GB trở lên); khoảng 8 MB là con số của các thế hệ trước."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 26,
-    "question": "Đặc điểm nào KHÔNG phải của máy tính thế hệ thứ nhất (1945 – 1955)?",
+    "question": "Cho các phát biểu: (1) Hệ hô hấp gồm đường dẫn khí và phổi; (2) Các cơ quan hô hấp hoạt động riêng lẻ, không liên quan nhau; (3) Hít vào đưa không khí giàu O₂ vào phổi; (4) Trao đổi khí xảy ra ở ngoài môi trường; (5) Thở ra đưa không khí giàu CO₂ ra ngoài. Các phát biểu đúng là",
     "options": [
-      "Sử dụng đèn điện tử chân không",
-      "Bộ nhớ chính là trống từ",
-      "Kích thước nhỏ gọn, tiện lợi",
-      "Vào – ra chủ yếu bằng máy đọc và tạo thẻ đục lỗ"
+      "1, 3, 5",
+      "1, 2, 3",
+      "1, 4, 5",
+      "1, 2, 5"
     ],
-    "answer": 2,
-    "subject": "Tin học",
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Các cơ quan hô hấp phối hợp với nhau, và trao đổi khí diễn ra ở phế nang và tế bào, không phải ngoài môi trường.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Máy tính thế hệ thứ nhất dùng đèn điện tử chân không nên rất to, chiếm cả một căn phòng."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 27,
-    "question": "Thông tin số có thể được lưu trữ như thế nào?",
+    "question": "Chất khí độc trong khói thuốc lá làm giảm khả năng vận chuyển oxygen của máu là",
     "options": [
-      "Chỉ được lưu trữ trên máy tính cá nhân",
-      "Chỉ các tổ chức lớn mới lưu trữ được",
-      "Được lưu trữ với dung lượng lớn bởi nhiều tổ chức và cá nhân",
-      "Không thể lưu trữ lâu dài vì tốn dung lượng"
+      "O₂",
+      "CO₂",
+      "CO",
+      "Nitrogen"
     ],
     "answer": 2,
-    "subject": "Tin học",
+    "subject": "Sinh học",
+    "explanation": "Carbon monoxide (CO) gắn với hemoglobin bền hơn O₂ nên rất độc.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Thông tin số được nhiều tổ chức và cá nhân lưu trữ với dung lượng rất lớn (ổ cứng, máy chủ, đám mây)."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 28,
-    "question": "Đặc điểm quan trọng của thông tin số là",
+    "question": "Sắp xếp thứ tự các bước hô hấp nhân tạo: (1) ép tim và thổi ngạt theo chu kỳ 30 : 2 trong 2 phút; (2) đánh giá bệnh nhân có thở lại hay không; (3) đặt bệnh nhân nằm ngửa, làm thông đường thở, nới rộng quần áo.",
     "options": [
-      "Không thể tìm kiếm hoặc chỉnh sửa sau khi đăng tải",
-      "Chỉ tồn tại trong thiết bị cá nhân, khó chia sẻ",
-      "Có thể sao chép nhanh, dễ lan truyền và chỉnh sửa",
-      "Luôn được xác minh trước khi chia sẻ"
+      "1, 2, 3",
+      "2, 1, 3",
+      "3, 2, 1",
+      "3, 1, 2"
     ],
-    "answer": 2,
-    "subject": "Tin học",
+    "answer": 3,
+    "subject": "Sinh học",
+    "explanation": "Chuẩn bị nạn nhân (3) → ép tim, thổi ngạt (1) → đánh giá (2).",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Thông tin số dễ sao chép, lan truyền rất nhanh và dễ chỉnh sửa. Vì vậy cần kiểm tra trước khi tin và chia sẻ."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 29,
-    "question": "Thông tin trong môi trường số có thể gồm những dạng nào?",
+    "question": "Đường đi của không khí trong hệ hô hấp, theo thứ tự từ ngoài vào trong là",
     "options": [
-      "Văn bản, hình ảnh, âm thanh, video",
-      "Chỉ có văn bản và số liệu",
-      "Hình ảnh và âm thanh, không có văn bản",
-      "Chỉ có dữ liệu thô chưa xử lí"
+      "xoang mũi, hầu (họng), thanh quản, khí quản, phế quản, phổi",
+      "xoang mũi, hầu (họng), thanh quản, cơ hoành, phế quản, phổi",
+      "xoang mũi, hầu (họng), thanh quản, khí quản, xoang màng phổi, phổi",
+      "xoang mũi, hầu (họng), khí quản, thanh quản, phế quản, phổi"
     ],
     "answer": 0,
-    "subject": "Tin học",
+    "subject": "Sinh học",
+    "explanation": "Không khí đi: mũi → họng → thanh quản → khí quản → phế quản → phổi.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Thông tin số gồm nhiều dạng: văn bản, hình ảnh, âm thanh, video."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 30,
-    "question": "Phát biểu nào đúng về việc tìm kiếm thông tin số?",
+    "question": "Môi trường trong cơ thể bao gồm",
     "options": [
-      "Chỉ tìm được nếu biết chính xác địa chỉ trang web",
-      "Mọi thông tin tự hiển thị khi cần, không cần tìm",
-      "Công cụ tìm kiếm giúp tra cứu nhanh chóng, thuận tiện",
-      "Không có công cụ nào hỗ trợ tìm kiếm"
+      "huyết tương, dịch mô và dịch bạch cầu",
+      "huyết tương, kháng thể và dịch bạch huyết",
+      "huyết tương, dịch mô và dịch bạch huyết",
+      "huyết tương, kháng thể và dịch mô"
     ],
     "answer": 2,
-    "subject": "Tin học",
+    "subject": "Sinh học",
+    "explanation": "Môi trường trong gồm huyết tương, dịch mô (dịch giữa các tế bào) và dịch bạch huyết.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Công cụ tìm kiếm (như Google) giúp tra cứu nhanh qua từ khóa, không cần biết trước địa chỉ trang web."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 31,
-    "question": "Phần mềm nào phù hợp để gửi tệp văn bản cho bạn bè hoặc thầy cô?",
+    "question": "Trong các điều kiện: nhiệt độ, huyết áp, pH, thành phần chất tan, có bao nhiêu điều kiện thuộc tính chất lí, hoá của môi trường trong?",
     "options": [
-      "Gmail",
-      "Paint",
-      "Windows Media Player",
-      "Calculator"
+      "1",
+      "2",
+      "3",
+      "4"
     ],
-    "answer": 0,
-    "subject": "Tin học",
+    "answer": 3,
+    "subject": "Sinh học",
+    "explanation": "Cả bốn đều là điều kiện lí, hoá của môi trường trong và luôn được giữ ổn định.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Gmail là phần mềm thư điện tử, gửi được tệp đính kèm. Paint để vẽ, Media Player để xem phim, nghe nhạc."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 32,
-    "question": "Phát biểu nào đúng về bản quyền của thông tin số?",
+    "question": "Cân bằng môi trường trong cơ thể là khi các điều kiện lí, hoá của môi trường trong dao động quanh",
     "options": [
-      "Ai cũng có thể sao chép, sử dụng mà không cần xin phép",
-      "Một số thông tin có người sở hữu và cần được bảo vệ",
-      "Mọi thông tin trên Internet đều miễn phí, không ai sở hữu",
-      "Chỉ thông tin có dấu bản quyền mới được bảo vệ"
+      "giá trị lớn nhất",
+      "giá trị nhỏ nhất",
+      "một giá trị nhất định",
+      "giá trị trung bình của môi trường ngoài"
     ],
-    "answer": 1,
-    "subject": "Tin học",
+    "answer": 2,
+    "subject": "Sinh học",
+    "explanation": "Các chỉ số không đứng yên mà dao động quanh một giá trị nhất định; đó là cân bằng môi trường trong.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Nhiều thông tin số có tác giả sở hữu và được pháp luật bảo vệ, không phải muốn dùng là dùng."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 33,
-    "question": "Phát biểu nào đúng về tính bản quyền của thông tin số?",
+    "question": "Một người đàn ông 35 tuổi có: (1) thân nhiệt 38,5 °C (bình thường 36–37,5); (2) chì trong máu 29,9 µmol/L (bình thường < 30); (3) glucose máu 7,4 mmol/L (bình thường 3,9–5,6); (4) uric acid 6,5 mg/dL (nam bình thường 2,5–7,0). Chỉ số nào mất cân bằng?",
     "options": [
-      "Mọi thông tin trên Internet đều dùng tự do không cần xin phép",
-      "Tác giả có quyền sở hữu nội dung do mình tạo ra trên không gian số",
-      "Chỉ tác phẩm đã đăng kí bản quyền mới được pháp luật bảo vệ",
-      "Sao chép nội dung cho mục đích cá nhân luôn hợp pháp"
+      "1 và 2",
+      "1 và 3",
+      "1 và 4",
+      "2 và 4"
     ],
     "answer": 1,
-    "subject": "Tin học",
+    "subject": "Sinh học",
+    "explanation": "Thân nhiệt 38,5 °C và glucose 7,4 mmol/L vượt ngưỡng bình thường; hai chỉ số còn lại vẫn trong giới hạn.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Người tạo ra nội dung là tác giả, có quyền sở hữu, kể cả khi chưa đăng kí bản quyền."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 34,
-    "question": "Trong kiến trúc Von Neumann, phát biểu nào KHÔNG đúng về chương trình?",
+    "question": "Nếu hàm lượng uric acid trong máu thường xuyên ở mức cao sẽ gây bệnh",
     "options": [
-      "Mỗi chương trình tương ứng để thực hiện một nhiệm vụ",
-      "Được lưu trữ trong bộ nhớ giống như dữ liệu",
-      "Được nạp vào bộ nhớ và thực hiện tuần tự từng lệnh",
-      "Máy tự động thay đổi nội dung chương trình sau mỗi lần chạy"
+      "tim mạch",
+      "đái tháo đường",
+      "gout",
+      "béo phì"
     ],
-    "answer": 3,
-    "subject": "Tin học",
+    "answer": 2,
+    "subject": "Sinh học",
+    "explanation": "Uric acid cao lâu ngày kết tinh ở khớp, gây bệnh gout.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Chương trình được lưu trong bộ nhớ và thực hiện tuần tự từng lệnh; máy không tự thay đổi chương trình."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 35,
-    "question": "Đâu KHÔNG phải là thay đổi sâu sắc trong giáo dục do máy tính mang lại?",
+    "question": "Nếu hàm lượng …… thường xuyên ở mức cao sẽ gây bệnh đái tháo đường.",
     "options": [
-      "Học trực tuyến thuận tiện hơn",
-      "Giáo viên thiết kế bài giảng dễ dàng, phong phú",
-      "Học liệu trên Internet đa dạng, dễ tìm",
-      "Học sinh giao tiếp tốt hơn và sức khoẻ cải thiện rõ rệt"
+      "glucose trong nước tiểu",
+      "glucose trong máu",
+      "uric acid trong nước tiểu",
+      "uric acid trong máu"
     ],
-    "answer": 3,
-    "subject": "Tin học",
+    "answer": 1,
+    "subject": "Sinh học",
+    "explanation": "Đái tháo đường là tình trạng đường (glucose) trong máu cao kéo dài.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Máy tính giúp học trực tuyến và học liệu phong phú hơn, nhưng không tự làm sức khỏe tốt lên. Dùng quá nhiều còn có hại."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 36,
-    "question": "Trong y tế, đâu KHÔNG phải ưu điểm của việc sử dụng máy tính?",
+    "question": "Tế bào hồng cầu …… khi được đặt trong dung dịch có nồng độ chất tan cao hơn trong hồng cầu.",
     "options": [
-      "Đặt lịch hẹn khám trước, tiết kiệm thời gian chờ",
-      "Khám bệnh từ xa, theo dõi sức khoẻ bằng thiết bị thông minh",
-      "Tạo ra ngày càng nhiều loại thuốc mới chữa bệnh hiểm nghèo",
-      "Quản lí hồ sơ bệnh án điện tử an toàn, lâu dài"
+      "giữ nguyên hình dạng",
+      "bị phình to",
+      "bị teo nhỏ",
+      "bị kết tụ"
     ],
     "answer": 2,
-    "subject": "Tin học",
+    "subject": "Sinh học",
+    "explanation": "Nước đi từ nơi ít chất tan sang nơi nhiều chất tan, nên nước rời hồng cầu ra ngoài làm hồng cầu teo lại.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Máy tính hỗ trợ đặt lịch, khám từ xa, lưu bệnh án; còn thuốc mới do các nhà khoa học nghiên cứu ra."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 37,
-    "question": "Trong kinh tế, đâu KHÔNG phải ưu điểm của việc sử dụng máy tính?",
+    "question": "Phát biểu nào sau đây đúng?",
     "options": [
-      "Giao dịch tài chính nhanh chóng, an toàn hơn",
-      "Quản lí, phân tích dữ liệu kinh doanh hiệu quả",
-      "Tiếp cận khách hàng toàn cầu qua thương mại điện tử",
-      "Tự động hồi phục tài nguyên thiên nhiên"
+      "Hồng cầu phình to khi đặt trong dung dịch có nồng độ chất tan thấp hơn trong hồng cầu",
+      "Hồng cầu teo nhỏ khi đặt trong dung dịch có nồng độ chất tan thấp hơn trong hồng cầu",
+      "Hồng cầu giữ nguyên hình dạng khi đặt trong dung dịch có nồng độ chất tan thấp hơn",
+      "Hồng cầu phình to khi đặt trong dung dịch có nồng độ chất tan cao hơn"
     ],
-    "answer": 3,
-    "subject": "Tin học",
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Dung dịch loãng hơn bên trong hồng cầu thì nước đi vào hồng cầu, làm hồng cầu phình to (có thể vỡ).",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Máy tính không thể làm tài nguyên thiên nhiên tự hồi phục."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 38,
-    "question": "Ưu điểm của thông tin số khi lưu trữ được dưới nhiều định dạng là gì?",
+    "question": "Yếu tố nào của môi trường trong được duy trì ổn định sẽ đảm bảo cho tế bào hoạt động bình thường?",
     "options": [
-      "Giảm dung lượng lưu trữ và tăng tốc độ xử lí",
-      "Người dùng dễ chọn định dạng phù hợp, tiếp cận linh hoạt hơn",
-      "Thông tin khó sử dụng hơn vì nhiều định dạng",
-      "Chỉ dùng được trên một số thiết bị nhất định"
+      "thành phần, tính chất",
+      "thành phần, cấu tạo",
+      "đặc điểm, tính chất",
+      "đặc điểm, cấu tạo"
     ],
-    "answer": 1,
-    "subject": "Tin học",
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Thành phần và tính chất lí, hoá của môi trường trong ổn định thì tế bào mới hoạt động bình thường.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Nhiều định dạng (chữ, ảnh, video, âm thanh) giúp người dùng chọn cách tiếp cận phù hợp với mình."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 39,
-    "question": "Phát biểu nào đúng về độ tin cậy của thông tin số?",
+    "question": "Khi môi trường trong bị …(1)… gây ra sự …(2)… trong hoạt động của các tế bào và …(3)… gây nên bệnh, thậm chí gây ra …(4)…. Thứ tự đúng là",
     "options": [
-      "Mọi thông tin trên Internet đều chính xác, đáng tin",
-      "Thông tin số có độ tin cậy khác nhau, có thể đúng hoặc sai",
-      "Chỉ thông tin nhiều lượt xem mới đáng tin",
-      "Thông tin số luôn được kiểm duyệt trước khi xuất hiện"
+      "mất cân bằng → rối loạn → cơ thể → tử vong",
+      "mất cân bằng → rối loạn → các cơ quan → tử vong",
+      "rối loạn → mất cân bằng → cơ thể → tử vong",
+      "rối loạn → mất cân bằng → các cơ quan → tử vong"
     ],
     "answer": 1,
-    "subject": "Tin học",
+    "subject": "Sinh học",
+    "explanation": "Mất cân bằng môi trường trong làm rối loạn hoạt động của tế bào và các cơ quan, gây bệnh, thậm chí tử vong.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Thông tin trên mạng có cái đúng, cái sai; cần kiểm tra nguồn trước khi tin."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 40,
-    "question": "Hành vi nào vi phạm đạo đức khi sử dụng công nghệ số?",
+    "question": "Bài tiết là quá trình các chất dư thừa, cặn bã sinh ra do trao đổi chất được",
     "options": [
-      "Đọc kĩ điều khoản trước khi đăng kí tài khoản",
-      "Dùng hình ảnh người khác để đăng bài chế giễu trên mạng xã hội",
-      "Kiểm tra tính chính xác của thông tin trước khi chia sẻ",
-      "Báo cáo nội dung độc hại trên mạng xã hội"
+      "lọc và hấp thu",
+      "lọc và tái tạo",
+      "lọc và thải ra ngoài",
+      "hấp thu và thải"
     ],
-    "answer": 1,
-    "subject": "Tin học",
+    "answer": 2,
+    "subject": "Sinh học",
+    "explanation": "Bài tiết là lọc và thải các chất dư thừa, cặn bã, chất độc ra môi trường ngoài.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Dùng ảnh người khác để chế giễu là xúc phạm người đó và vi phạm đạo đức."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 41,
-    "question": "Hành vi nào thể hiện sự thiếu văn hoá khi sử dụng công nghệ số?",
+    "question": "Phát biểu đúng về chức năng của hệ bài tiết là",
     "options": [
-      "Liên tục đăng bình luận vô nghĩa vào bài viết của người khác",
-      "Tranh luận bằng ngôn từ hoà nhã khi khác ý kiến",
-      "Đăng lời cảm ơn khi được bạn bè giúp đỡ qua mạng",
-      "Chia sẻ bài viết hữu ích về quản lí thời gian"
+      "Bài tiết là lọc và tái tạo các chất cặn bã",
+      "Hoạt động bài tiết đảm bảo ổn định môi trường trong cơ thể",
+      "Hoạt động bài tiết chỉ diễn ra ở thận",
+      "Bài tiết chỉ thải bilirubin qua nước tiểu"
     ],
-    "answer": 0,
-    "subject": "Tin học",
+    "answer": 1,
+    "subject": "Sinh học",
+    "explanation": "Thải bỏ chất thừa và chất độc giúp giữ ổn định môi trường trong; ngoài thận còn có phổi, da tham gia.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Đăng bình luận vô nghĩa liên tục (spam) làm phiền người khác, là thiếu văn hóa."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 42,
-    "question": "Nguồn nào đảm bảo chính xác khi tìm hình ảnh di tích lịch sử cho bài trình chiếu?",
+    "question": "Sắp xếp sản phẩm bài tiết theo thứ tự cơ quan Da → Gan → Phổi → Thận: (1) khí CO₂; (2) mồ hôi; (3) nước tiểu; (4) bilirubin.",
     "options": [
-      "Trang web chính thức của Bảo tàng Lịch sử Quốc gia Việt Nam",
-      "Bài đăng Facebook của một người yêu thích lịch sử",
-      "Ảnh chia sẻ trên mạng xã hội không rõ nguồn gốc",
-      "Một ảnh hoạt hình vui nhộn về sự kiện lịch sử"
+      "(4) → (2) → (1) → (3)",
+      "(2) → (4) → (3) → (1)",
+      "(2) → (3) → (4) → (1)",
+      "(2) → (4) → (1) → (3)"
     ],
-    "answer": 0,
-    "subject": "Tin học",
+    "answer": 3,
+    "subject": "Sinh học",
+    "explanation": "Da thải mồ hôi, gan thải bilirubin, phổi thải CO₂, thận thải nước tiểu.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Trang web chính thức của bảo tàng là nguồn tin cậy; bài cá nhân hay ảnh không rõ nguồn có thể sai."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 43,
-    "question": "Lan làm bài trình chiếu về hiện tượng băng giá ở miền núi. Lan nên tìm thông tin chính xác bằng cách nào?",
+    "question": "Cấu tạo của thận gồm",
     "options": [
-      "Chọn ngay trang web đầu tiên trên Google, không kiểm tra nguồn",
-      "Tra cứu trang web chính thức như Cục Khí tượng Thuỷ văn Việt Nam",
-      "Đăng lên mạng xã hội hỏi ý kiến bạn bè",
-      "Xem video ngắn trên YouTube, không kiểm tra nguồn"
+      "phần vỏ, phần tủy, bể thận",
+      "phần vỏ, phần tủy cùng ống góp, bể thận",
+      "phần vỏ, phần tủy, ống dẫn nước tiểu",
+      "phần vỏ, phần tủy, bóng đái"
     ],
-    "answer": 1,
-    "subject": "Tin học",
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Thận gồm phần vỏ, phần tủy và bể thận.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Thông tin thời tiết, khí tượng nên lấy từ cơ quan chính thức như Cục Khí tượng Thủy văn."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 44,
-    "question": "Mai cần cắt phần đầu không cần thiết và chèn chú thích vào video thí nghiệm. Mai nên làm gì?",
+    "question": "Hệ bài tiết nước tiểu gồm các cơ quan",
     "options": [
-      "Dùng phần mềm chỉnh sửa video như CapCut hoặc iMovie",
-      "Mở bằng Windows Media Player và tua nhanh phần đầu",
-      "Chụp ảnh từ video, chèn vào văn bản và thêm chú thích",
-      "Báo cô không thể chỉnh vì quay bằng điện thoại"
+      "thận, ống thận, bóng đái",
+      "cầu thận, thận, bóng đái",
+      "thận, ống dẫn nước tiểu, bóng đái, ống đái",
+      "thận, bóng đái, ống đái"
     ],
-    "answer": 0,
-    "subject": "Tin học",
+    "answer": 2,
+    "subject": "Sinh học",
+    "explanation": "Hệ bài tiết nước tiểu gồm thận, ống dẫn nước tiểu, bóng đái và ống đái.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Muốn cắt video và chèn chú thích thì dùng phần mềm chỉnh sửa video như CapCut, iMovie."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 45,
-    "question": "Xem phim có bản quyền, yêu cầu trả phí nhưng lại xem trên trang web miễn phí là",
+    "question": "Trong thận, bộ phận nằm chủ yếu ở phần tuỷ là",
     "options": [
-      "Không sao vì chỉ xem trực tuyến, không tải về",
-      "Hợp lệ vì phim đã được đăng lên Internet",
-      "Vi phạm bản quyền vì trang web không được phép phân phối phim",
-      "Chỉ vi phạm nếu tải về và chia sẻ lại"
+      "ống thận",
+      "ống góp",
+      "nang cầu thận",
+      "cầu thận"
     ],
-    "answer": 2,
-    "subject": "Tin học",
+    "answer": 1,
+    "subject": "Sinh học",
+    "explanation": "Cầu thận nằm ở phần vỏ; các ống góp chạy chủ yếu trong phần tủy để đổ nước tiểu về bể thận.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Trang web không có quyền phân phối phim; xem phim trên đó là tiếp tay cho vi phạm bản quyền."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 46,
-    "question": "Nhóm chat lớp có bài đăng chế giễu một bạn. Hành vi nào KHÔNG bị xem là thiếu văn hoá hay vi phạm đạo đức?",
+    "question": "Cơ quan giữ vai trò quan trọng nhất trong hệ bài tiết nước tiểu là",
     "options": [
-      "Không bình luận nhưng vẫn nhấn \"thích\" vì thấy hài hước",
-      "Tải bài đăng xuống gửi cho các nhóm khác",
-      "Báo cáo bài đăng với quản trị viên nhóm hoặc giáo viên chủ nhiệm",
-      "Bình luận \"đồng tình\" cho vui"
+      "bóng đái",
+      "thận",
+      "ống dẫn nước tiểu",
+      "ống đái"
     ],
-    "answer": 2,
-    "subject": "Tin học",
+    "answer": 1,
+    "subject": "Sinh học",
+    "explanation": "Thận lọc máu và tạo ra nước tiểu; các cơ quan còn lại chỉ dẫn và chứa nước tiểu.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Báo cho quản trị viên hoặc giáo viên là cách đúng để bảo vệ bạn; thích, chia sẻ hay bình luận theo đều là hùa theo bắt nạt."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 47,
-    "question": "Khi dùng máy tính ở phòng máy của trường, hành động nào là đúng?",
+    "question": "Cơ quan nào KHÔNG tham gia vào hoạt động bài tiết?",
     "options": [
-      "Tự cài phần mềm không có bản quyền vào máy của trường",
-      "Truy cập Internet để tìm thông tin phục vụ học tập",
-      "Chia sẻ tài khoản cá nhân cho bạn đăng nhập hệ thống",
-      "Dùng tài khoản của người khác đang mở sẵn trên máy"
+      "dạ dày",
+      "phổi",
+      "gan",
+      "da"
     ],
-    "answer": 1,
-    "subject": "Tin học",
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Dạ dày thuộc hệ tiêu hóa. Phổi thải CO₂, da thải mồ hôi, gan thải bilirubin.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Dùng Internet ở phòng máy để học tập là đúng mục đích; cài phần mềm lậu hay dùng tài khoản người khác là sai."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 48,
-    "question": "Lời khuyên làm bài trình chiếu: (a) Dùng đa dạng hình ảnh, sơ đồ tư duy, video ngắn giúp tăng hiệu quả; (b) Dùng Google với từ khoá phù hợp để có thêm tài liệu; (c) Mọi nội dung tìm được từ bất kì trang web nào đều hữu ích; (d) Phần mềm biên tập video trả phí đắt nên dùng bộ cài bẻ khoá. Có bao nhiêu lời khuyên ĐÚNG?",
+    "question": "…… có vai trò dẫn nước tiểu từ bể thận xuống bóng đái.",
     "options": [
-      "1",
-      "2",
-      "3",
-      "4"
+      "Ống dẫn nước tiểu",
+      "Ống thận",
+      "Ống đái",
+      "Ống góp"
     ],
-    "answer": 1,
-    "subject": "Tin học",
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Ống dẫn nước tiểu nối bể thận với bóng đái.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Đúng: dùng hình ảnh, sơ đồ, video; tìm bằng từ khóa phù hợp. Sai: không phải trang web nào cũng đáng tin; dùng phần mềm bẻ khóa là vi phạm bản quyền."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 49,
-    "question": "Nam mượn máy tính của mẹ để làm bài tập trực tuyến. Việc làm nào ĐÚNG?",
+    "question": "Bộ phận nằm liền sát với ống đái là",
     "options": [
-      "Làm bài thật nhanh rồi chơi game thêm 15 phút cho đúng giờ hẹn",
-      "Dù được mượn máy, Nam không tuỳ ý dùng mọi ứng dụng trên máy",
-      "Đọc và trả lời tin nhắn Zalo thay mẹ vì tài khoản đang đăng nhập sẵn",
-      "Gửi ảnh của mẹ lên Drive của nhóm mà không cần xin phép vì ảnh đẹp"
+      "bàng quang (bóng đái)",
+      "thận",
+      "ống dẫn nước tiểu",
+      "ống góp"
     ],
-    "answer": 1,
-    "subject": "Tin học",
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Nước tiểu từ bóng đái (bàng quang) được thải ra ngoài qua ống đái.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Được mượn máy chỉ để làm bài; không tự ý dùng ứng dụng, tài khoản hay ảnh của người khác khi chưa được phép."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   },
   {
     "id": 50,
-    "question": "Khoa đăng ảnh tự chụp để trêu một bạn trong nhóm lớp mà chưa được đồng ý: (a) Hành động của Khoa là thiếu văn hoá trên môi trường số; (b) Các bạn trêu theo là bình thường vì chỉ trêu trong thời gian ngắn; (c) Ảnh do Khoa tự chụp nên chỉ vi phạm đạo đức, không có gì khác; (d) Trước khi đăng ảnh người khác vẫn cần xin phép người trong ảnh. Có bao nhiêu nhận định ĐÚNG?",
+    "question": "Quá trình hình thành nước tiểu diễn ra ở",
+    "options": [
+      "bể thận",
+      "động mạch",
+      "tĩnh mạch",
+      "nephron (đơn vị chức năng của thận)"
+    ],
+    "answer": 3,
+    "subject": "Sinh học",
+    "explanation": "Mỗi nephron lọc máu và tạo nước tiểu; bể thận chỉ là nơi gom nước tiểu.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 51,
+    "question": "Thứ tự nước tiểu đi qua từ lúc tạo thành đến khi thải ra: (1) bể thận; (2) nephron; (3) ống dẫn nước tiểu; (4) ống đái; (5) bóng đái.",
+    "options": [
+      "(1) → (2) → (3) → (5) → (4)",
+      "(2) → (1) → (5) → (4) → (3)",
+      "(2) → (1) → (3) → (5) → (4)",
+      "(2) → (1) → (3) → (4) → (5)"
+    ],
+    "answer": 2,
+    "subject": "Sinh học",
+    "explanation": "Nephron → bể thận → ống dẫn nước tiểu → bóng đái → ống đái.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 52,
+    "question": "Bệnh KHÔNG liên quan đến hệ bài tiết nước tiểu là",
+    "options": [
+      "sỏi thận",
+      "sỏi đường tiết niệu",
+      "suy thận",
+      "sỏi mật"
+    ],
+    "answer": 3,
+    "subject": "Sinh học",
+    "explanation": "Sỏi mật nằm ở túi mật, thuộc hệ tiêu hóa.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 53,
+    "question": "Nguyên nhân có thể dẫn đến sỏi đường tiết niệu là",
+    "options": [
+      "uống ít nước, ăn ít muối",
+      "uống ít nước, kết tủa muối natri trong thận",
+      "uống ít nước, tác dụng phụ của thuốc",
+      "tác dụng phụ của thuốc, kết tủa muối natri"
+    ],
+    "answer": 2,
+    "subject": "Sinh học",
+    "explanation": "Uống ít nước làm nước tiểu đặc, cùng tác dụng phụ của một số thuốc khiến chất khoáng kết tinh thành sỏi.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 54,
+    "question": "Biến chứng của bệnh đái tháo đường có thể dẫn đến",
+    "options": [
+      "sỏi thận",
+      "sỏi đường tiết niệu",
+      "suy thận",
+      "sỏi mật"
+    ],
+    "answer": 2,
+    "subject": "Sinh học",
+    "explanation": "Đường máu cao kéo dài làm hỏng các mao mạch ở cầu thận, dẫn đến suy thận.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 55,
+    "question": "Số ý đúng về chế độ dinh dưỡng, lối sống phòng bệnh hệ bài tiết: (1) uống ít nước; (2) ăn ít muối; (3) uống nhiều nước có gas; (4) vận động thể lực phù hợp; (5) cố gắng nhịn tiểu.",
     "options": [
       "1",
       "2",
@@ -744,9 +819,309 @@
       "4"
     ],
     "answer": 1,
-    "subject": "Tin học",
+    "subject": "Sinh học",
+    "explanation": "Chỉ ăn ít muối và vận động phù hợp là đúng; cần uống đủ nước, hạn chế nước có gas và không nhịn tiểu.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Công nghệ, Tin học",
-    "explanation": "Đúng: Khoa thiếu văn hóa; muốn đăng ảnh người khác phải xin phép. Sai: trêu theo cũng là bắt nạt; ảnh tự chụp vẫn xâm phạm quyền của người trong ảnh khi đăng lên mà chưa xin phép."
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 56,
+    "question": "Khi hai thận không còn đáp ứng được chức năng lọc máu, thải chất độc ra khỏi cơ thể thì gọi là",
+    "options": [
+      "suy thận giai đoạn cuối",
+      "viêm thận giai đoạn cuối",
+      "suy thận giai đoạn đầu",
+      "viêm thận giai đoạn đầu"
+    ],
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Thận gần như mất hẳn chức năng lọc máu là suy thận giai đoạn cuối.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 57,
+    "question": "Phương án nào KHÔNG đúng về điều trị suy thận giai đoạn cuối?",
+    "options": [
+      "Ghép thận",
+      "Chạy thận nhân tạo",
+      "Thay thế chức năng thận",
+      "Không có phương pháp điều trị nào"
+    ],
+    "answer": 3,
+    "subject": "Sinh học",
+    "explanation": "Suy thận giai đoạn cuối vẫn điều trị được bằng chạy thận nhân tạo hoặc ghép thận.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 58,
+    "question": "Bộ phận của thận nhân tạo thực hiện chức năng của thận trong cơ thể là",
+    "options": [
+      "máy bơm máu",
+      "máy lọc máu",
+      "máy điều chỉnh áp lực",
+      "ống dẫn"
+    ],
+    "answer": 1,
+    "subject": "Sinh học",
+    "explanation": "Máy (quả) lọc máu lọc bỏ chất thải ra khỏi máu, giống như thận.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 59,
+    "question": "Ý nào đúng khi nói về ghép thận?",
+    "options": [
+      "Là ghép thêm hai quả thận khỏe mạnh",
+      "Chỉ thực hiện ở bệnh nhân suy thận giai đoạn đầu",
+      "Thận của người cho phải phù hợp với người nhận",
+      "Áp dụng khi thận vẫn lọc máu bình thường"
+    ],
+    "answer": 2,
+    "subject": "Sinh học",
+    "explanation": "Thận ghép phải phù hợp với cơ thể người nhận để không bị đào thải.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 60,
+    "question": "Nước tiểu đầu được hình thành do quá trình lọc máu xảy ra ở",
+    "options": [
+      "cầu thận",
+      "nang cầu thận",
+      "ống thận",
+      "bể thận"
+    ],
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Máu được lọc qua thành mao mạch của cầu thận, tạo ra nước tiểu đầu.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 61,
+    "question": "Sự tạo thành nước tiểu có đặc điểm",
+    "options": [
+      "diễn ra liên tục",
+      "diễn ra gián đoạn",
+      "tùy thời điểm liên tục hoặc gián đoạn",
+      "chỉ diễn ra khi trao đổi chất quá nhiều"
+    ],
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Máu luôn chảy qua thận nên nước tiểu được tạo ra liên tục; chỉ việc thải ra ngoài là gián đoạn.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 62,
+    "question": "Lượng nước tiểu chính thức một người tạo ra trong một ngày khoảng",
+    "options": [
+      "2,5 lít",
+      "2 lít",
+      "3 lít",
+      "1,5 lít"
+    ],
+    "answer": 3,
+    "subject": "Sinh học",
+    "explanation": "Mỗi ngày thận lọc khoảng 150–180 lít nước tiểu đầu, nhưng chỉ khoảng 1,5 lít thành nước tiểu chính thức.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 63,
+    "question": "Mỗi quả thận có khoảng bao nhiêu đơn vị chức năng (nephron)?",
+    "options": [
+      "100 000",
+      "1 000 000",
+      "1 000",
+      "10 000"
+    ],
+    "answer": 1,
+    "subject": "Sinh học",
+    "explanation": "Mỗi quả thận có khoảng 1 triệu nephron.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 64,
+    "question": "Quá trình tạo thành nước tiểu gồm mấy quá trình?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "subject": "Sinh học",
+    "explanation": "Ba quá trình: lọc máu ở cầu thận, hấp thụ lại ở ống thận, bài tiết tiếp ở ống thận.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 65,
+    "question": "Nước tiểu chính thức được tạo ra từ quá trình nào?",
+    "options": [
+      "Lọc máu ở cầu thận",
+      "Hấp thụ lại các chất cần thiết ở ống thận",
+      "Bài tiết tiếp chất thừa, chất thải ở ống thận",
+      "Phối hợp cả ba quá trình trên"
+    ],
+    "answer": 3,
+    "subject": "Sinh học",
+    "explanation": "Nước tiểu chính thức là kết quả của cả lọc máu, hấp thụ lại và bài tiết tiếp.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 66,
+    "question": "Điều nào đúng khi nói về nước tiểu đầu?",
+    "options": [
+      "Nồng độ các chất hòa tan đậm đặc",
+      "Gần như không chứa chất dinh dưỡng",
+      "Chứa ít chất cặn bã và chất độc",
+      "Có chứa tế bào máu và protein"
+    ],
+    "answer": 2,
+    "subject": "Sinh học",
+    "explanation": "Nước tiểu đầu loãng, còn nhiều chất dinh dưỡng, ít cặn bã; tế bào máu và protein không lọt qua lỗ lọc.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 67,
+    "question": "Điều nào đúng khi nói về nước tiểu chính thức?",
+    "options": [
+      "Nồng độ các chất hòa tan loãng hơn nước tiểu đầu",
+      "Chứa ít chất cặn bã và chất độc hơn",
+      "Còn chứa nhiều chất dinh dưỡng",
+      "Được tạo ra ở đoạn sau của đơn vị thận"
+    ],
+    "answer": 3,
+    "subject": "Sinh học",
+    "explanation": "Nước tiểu chính thức hình thành ở phần ống thận phía sau nephron; nó đậm đặc, nhiều cặn bã, gần như không còn chất dinh dưỡng.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 68,
+    "question": "Tại sao có người vừa uống nước xong đã buồn đi tiểu ngay?",
+    "options": [
+      "Người đó bị suy thận",
+      "Lượng nước uống vào quá nhiều",
+      "Thận làm việc tốt",
+      "Nước được hấp thụ vào máu và cơ thể điều chỉnh ngay, thận tăng thải nước"
+    ],
+    "answer": 3,
+    "subject": "Sinh học",
+    "explanation": "Cơ thể theo dõi lượng nước trong máu liên tục; khi nước tăng, thận lập tức tăng thải để giữ cân bằng.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 69,
+    "question": "Những chất nếu ứ đọng, tích lũy có thể gây sỏi thận là",
+    "options": [
+      "acid uric, oxalate và sodium",
+      "oxalate, cystine và acid uric",
+      "acid uric, cystine và glucose",
+      "oxalate, cystine và sodium"
+    ],
+    "answer": 1,
+    "subject": "Sinh học",
+    "explanation": "Sỏi thận thường hình thành từ oxalate, cystine (xistêin) và acid uric kết tinh.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 70,
+    "question": "Bản chất của cầu thận là",
+    "options": [
+      "một búi mao mạch máu",
+      "một cái túi gồm 2 lớp",
+      "một tế bào",
+      "một cơ quan"
+    ],
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Cầu thận là búi mao mạch; cái túi hai lớp bao quanh nó là nang cầu thận.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 71,
+    "question": "Nước tiểu chỉ được thải ra ngoài khi lượng nước tiểu trong bóng đái lên tới khoảng",
+    "options": [
+      "200 ml",
+      "500 ml",
+      "700 ml",
+      "1 500 ml"
+    ],
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Khoảng 200 ml nước tiểu làm căng bóng đái, gây cảm giác buồn tiểu.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 72,
+    "question": "Thận thải tới …… các sản phẩm bài tiết hòa tan trong máu (trừ CO₂), khoảng …… còn lại do da đảm nhiệm.",
+    "options": [
+      "50% – 50%",
+      "60% – 40%",
+      "70% – 30%",
+      "90% – 10%"
+    ],
+    "answer": 3,
+    "subject": "Sinh học",
+    "explanation": "Thận thải khoảng 90% chất bài tiết hòa tan, da thải khoảng 10% qua mồ hôi.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 73,
+    "question": "Các sản phẩm thải cần được bài tiết phát sinh từ",
+    "options": [
+      "hoạt động trao đổi chất của tế bào và cơ thể",
+      "hoạt động tiêu hóa đưa vào cơ thể",
+      "quá trình hấp thụ lại các chất dinh dưỡng",
+      "quá trình bài tiết tiếp các chất cặn bã"
+    ],
+    "answer": 0,
+    "subject": "Sinh học",
+    "explanation": "Chất thải là sản phẩm của trao đổi chất ở tế bào và cơ thể.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 74,
+    "question": "Mô tả đúng nhất về quá trình hấp thụ lại ở ống thận là",
+    "options": [
+      "Chênh lệch áp suất đẩy các chất qua lỗ lọc",
+      "Tế bào máu và protein lớn hơn lỗ lọc nên ở lại trong máu",
+      "Chất bã, thuốc, ion thừa được bài tiết tiếp",
+      "Các chất dinh dưỡng và ion cần thiết được hấp thụ trở lại máu"
+    ],
+    "answer": 3,
+    "subject": "Sinh học",
+    "explanation": "Hấp thụ lại là đưa chất dinh dưỡng, nước và ion cần thiết từ nước tiểu đầu trở về máu.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
+  },
+  {
+    "id": 75,
+    "question": "Thành phần nước tiểu đầu khác với máu là do",
+    "options": [
+      "Nước tiểu đầu là sản phẩm lọc máu ở ống thận",
+      "Lọc máu ở nang cầu thận không phụ thuộc kích thước lỗ lọc",
+      "Tế bào máu và phân tử protein có kích thước lớn nên không qua được lỗ lọc",
+      "Các chất dinh dưỡng và ion cần thiết được hấp thụ lại"
+    ],
+    "answer": 2,
+    "subject": "Sinh học",
+    "explanation": "Lỗ lọc ở cầu thận rất nhỏ: tế bào máu và protein không lọt qua, nên nước tiểu đầu không có chúng.",
+    "batch": 1,
+    "batchLabel": "CLB KHTN 8 – Sinh: Bài 34, 35-36"
   }
 ]

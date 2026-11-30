@@ -1,752 +1,752 @@
 [
   {
     "id": 1,
-    "question": "Lực lượng nào mới xuất hiện trong xã hội nước Anh vào cuối thế kỉ XVI – đầu thế kỉ XVII?",
+    "question": "Công thức tính lực đẩy Archimedes là",
     "options": [
-      "Tăng lữ",
-      "Nông dân",
-      "Quý tộc mới",
-      "Thợ thủ công"
+      "F_A = D + V",
+      "F_A = P(vật)",
+      "F_A = d.V",
+      "F_A = d.h"
     ],
     "answer": 2,
-    "subject": "Lịch sử",
+    "subject": "Vật lí",
+    "explanation": "Lực đẩy Archimedes: F_A = d × V (d: trọng lượng riêng chất lỏng, V: thể tích phần chất lỏng bị chiếm chỗ). ",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Cuối thế kỉ XVI – đầu XVII, một bộ phận quý tộc chuyển sang kinh doanh theo lối tư bản (nuôi cừu lấy lông, rào đất) nên gọi là quý tộc mới."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 2,
-    "question": "Cách mạng tư sản Anh (1642 – 1688) diễn ra dưới hình thức nào?",
+    "question": "Lực đẩy Archimedes có thể tác dụng lên vật nào dưới đây?",
     "options": [
-      "Chiến tranh giải phóng dân tộc",
-      "Đấu tranh thống nhất đất nước",
-      "Cải cách, duy tân đất nước",
-      "Một cuộc nội chiến"
+      "Vật chìm hoàn toàn trong chất lỏng",
+      "Vật lơ lửng trong chất lỏng",
+      "Vật nổi trên chất lỏng",
+      "Cả ba trường hợp trên"
     ],
     "answer": 3,
-    "subject": "Lịch sử",
+    "subject": "Vật lí",
+    "explanation": "Vật chìm, lơ lửng hay nổi đều chiếm chỗ một phần chất lỏng, nên đều chịu lực đẩy Archimedes.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Cách mạng tư sản Anh diễn ra dưới hình thức nội chiến giữa phe Vua và phe Quốc hội (1642 – 1648)."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 3,
-    "question": "So với chế độ quân chủ chuyên chế, chế độ quân chủ lập hiến có điểm gì khác biệt?",
+    "question": "Một vật được thả vào dầu. Khi trọng lượng của vật lớn hơn lực đẩy Archimedes thì",
     "options": [
-      "Không tồn tại ngôi vua",
-      "Quyền lực của vua bị hạn chế",
-      "Quyền lực của vua là tối cao và tuyệt đối",
-      "Không thừa nhận vai trò của Nghị viện"
+      "vật nổi trên mặt thoáng",
+      "vật bị chìm",
+      "vật lúc nổi lúc chìm",
+      "vật lơ lửng"
     ],
     "answer": 1,
-    "subject": "Lịch sử",
+    "subject": "Vật lí",
+    "explanation": "Trọng lực hướng xuống lớn hơn lực đẩy hướng lên nên vật chìm xuống.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Trong quân chủ lập hiến, vua vẫn còn nhưng quyền lực bị Hiến pháp và Quốc hội hạn chế; quân chủ chuyên chế thì vua nắm quyền tuyệt đối."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 4,
-    "question": "Văn kiện nào đã xác định quyền con người và quyền độc lập của 13 thuộc địa Anh ở Bắc Mỹ?",
+    "question": "Một vật ở trong nước chịu tác dụng của những lực nào?",
     "options": [
-      "Tuyên ngôn Nhân quyền và Dân quyền",
-      "Tuyên ngôn Giải phóng",
-      "Tuyên ngôn Độc lập",
-      "Tuyên ngôn hòa bình"
+      "Lực đẩy Archimedes",
+      "Lực đẩy Archimedes và lực ma sát",
+      "Trọng lực",
+      "Trọng lực và lực đẩy Archimedes"
     ],
-    "answer": 2,
-    "subject": "Lịch sử",
+    "answer": 3,
+    "subject": "Vật lí",
+    "explanation": "Vật luôn chịu trọng lực (hướng xuống) và lực đẩy Archimedes của nước (hướng lên).",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Tuyên ngôn Độc lập (1776) khẳng định quyền con người và tuyên bố 13 thuộc địa tách khỏi Anh, thành lập Hợp chúng quốc Mỹ."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 5,
-    "question": "Nguyên nhân sâu xa dẫn đến Chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ là gì?",
+    "question": "Lực đẩy Archimedes tác dụng lên một vật nhúng trong chất lỏng bằng",
     "options": [
-      "Chính phủ Anh ra lệnh đóng cửa cảng Bô-xtơn sau sự kiện \"chè Bô-xtơn\"",
-      "Chính phủ Anh cho công ty Đông Ấn độc quyền buôn bán chè ở Bắc Mỹ",
-      "Thực dân Anh tấn công Bắc Mỹ khi các thuộc địa tuyên bố tách khỏi Anh",
-      "Chính sách cai trị của Anh xâm phạm quyền tự do và sự phát triển của các thuộc địa"
+      "trọng lượng của vật",
+      "trọng lượng của chất lỏng",
+      "trọng lượng phần chất lỏng bị vật chiếm chỗ",
+      "trọng lượng của phần vật nằm dưới mặt chất lỏng"
     ],
-    "answer": 3,
-    "subject": "Lịch sử",
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "Định luật Archimedes: lực đẩy có độ lớn bằng trọng lượng phần chất lỏng bị vật chiếm chỗ.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Nguyên nhân sâu xa là chính sách cai trị của Anh kìm hãm sự phát triển và xâm phạm quyền tự do của thuộc địa. Sự kiện chè Bô-xtơn chỉ là nguyên nhân trực tiếp."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 6,
-    "question": "Phát minh đầu tiên trong cách mạng công nghiệp ở Anh là ở ngành nào?",
+    "question": "Khi vật nổi trên chất lỏng thì lực đẩy Archimedes có cường độ",
     "options": [
-      "Ngành điện",
-      "Ngành dệt",
-      "Ngành thông tin",
-      "Ngành giao thông vận tải"
+      "nhỏ hơn trọng lượng của vật",
+      "lớn hơn trọng lượng của vật",
+      "bằng trọng lượng của vật",
+      "nhỏ hơn hoặc bằng trọng lượng của vật"
     ],
-    "answer": 1,
-    "subject": "Lịch sử",
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "Vật đã nổi và đứng yên trên mặt chất lỏng thì hai lực cân bằng: F_A = P.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Cách mạng công nghiệp ở Anh bắt đầu từ ngành dệt, với máy kéo sợi Gien-ni năm 1764."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 7,
-    "question": "Đến đầu thế kỉ XIX, nhờ cách mạng công nghiệp, nước Anh đã vươn lên trở thành",
+    "question": "Khi ôm một tảng đá ở trong nước ta thấy nhẹ hơn khi ôm nó trong không khí. Sở dĩ như vậy là vì",
     "options": [
-      "nông trường của thế giới",
-      "cường quốc nông nghiệp",
-      "cường quốc quân sự",
-      "\"Công xưởng của thế giới\""
+      "khối lượng của tảng đá thay đổi",
+      "khối lượng của nước thay đổi",
+      "lực đẩy của nước",
+      "lực đẩy của tảng đá"
     ],
-    "answer": 3,
-    "subject": "Lịch sử",
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "Nước đẩy tảng đá lên bằng lực đẩy Archimedes nên ta phải đỡ một lực nhỏ hơn.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Nhờ cách mạng công nghiệp, Anh sản xuất hàng hóa nhiều nhất và xuất khẩu đi khắp nơi, nên được gọi là \"Công xưởng của thế giới\"."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 8,
-    "question": "Động cơ hơi nước là phát minh của ai?",
+    "question": "Một quả cầu sắt treo vào lực kế ở ngoài không khí, lực kế chỉ 1,7 N. Nhúng chìm quả cầu vào nước thì lực kế chỉ 1,2 N. Lực đẩy Archimedes có độ lớn là",
     "options": [
-      "Giêm Ha-gri-vơ",
-      "Ét-mơn Các-rai",
-      "Hen-ri Cót",
-      "Giêm Oát"
+      "1,7 N",
+      "1,2 N",
+      "2,9 N",
+      "0,5 N"
     ],
     "answer": 3,
-    "subject": "Lịch sử",
+    "subject": "Vật lí",
+    "explanation": "F_A = số chỉ ngoài không khí − số chỉ trong nước = 1,7 − 1,2 = 0,5 N.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Giêm Oát (James Watt) cải tiến và hoàn thiện động cơ hơi nước năm 1784, tạo động lực cho máy móc thay sức người."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 9,
-    "question": "Cách mạng công nghiệp ở Đức có những phát minh trong ngành nào?",
+    "question": "1 cm³ nhôm (trọng lượng riêng 27 000 N/m³) và 1 cm³ chì (trọng lượng riêng 113 000 N/m³) được thả vào bể nước. Lực đẩy tác dụng lên khối nào lớn hơn?",
     "options": [
-      "Dệt may",
-      "Công nghiệp nhẹ",
-      "Luyện kim và hóa chất",
-      "Giao thông vận tải"
+      "Nhôm",
+      "Chì",
+      "Bằng nhau",
+      "Không đủ dữ liệu kết luận"
     ],
     "answer": 2,
-    "subject": "Lịch sử",
+    "subject": "Vật lí",
+    "explanation": "Hai khối cùng chìm và cùng thể tích 1 cm³ nên chiếm chỗ cùng một lượng nước: lực đẩy bằng nhau.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Ở Đức, cách mạng công nghiệp nổi bật với các phát minh trong ngành luyện kim và hóa chất."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 10,
-    "question": "Cách mạng công nghiệp lần thứ nhất (cuối XVIII – đầu XIX) đã đưa con người bước sang thời đại",
+    "question": "Cho 1 kg nhôm (trọng lượng riêng 27 000 N/m³) và 1 kg chì (trọng lượng riêng 113 000 N/m³) thả vào bể nước. Lực đẩy tác dụng lên khối nào lớn hơn?",
     "options": [
-      "\"Văn minh thông tin\"",
-      "\"Văn minh trí tuệ\"",
-      "\"Văn minh công nghiệp\"",
-      "\"Văn minh nông nghiệp\""
+      "Nhôm",
+      "Chì",
+      "Bằng nhau",
+      "Không đủ dữ liệu kết luận"
     ],
-    "answer": 2,
-    "subject": "Lịch sử",
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Cùng khối lượng thì nhôm (nhẹ hơn) có thể tích lớn hơn chì, chiếm chỗ nhiều nước hơn nên chịu lực đẩy lớn hơn.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Máy móc thay lao động thủ công, đưa loài người từ văn minh nông nghiệp sang văn minh công nghiệp."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 11,
-    "question": "Kết quả của cuộc cách mạng công nghiệp ở Pháp là",
+    "question": "Một vật nặng 50 kg đang nổi trên mặt chất lỏng. Lực đẩy Archimedes tác dụng lên vật bằng",
     "options": [
-      "Kinh tế Pháp đứng đầu thế giới",
-      "Kinh tế Pháp đứng thứ hai thế giới",
-      "Kinh tế Pháp đứng thứ tư thế giới",
-      "Kinh tế Pháp đứng đầu châu Âu"
+      "lớn hơn 500 N",
+      "500 N",
+      "nhỏ hơn 500 N",
+      "Không đủ dữ liệu để xác định"
     ],
     "answer": 1,
-    "subject": "Lịch sử",
+    "subject": "Vật lí",
+    "explanation": "Vật nổi thì F_A = P = 10 × m = 10 × 50 = 500 N.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Đến giữa thế kỉ XIX, Pháp trở thành nước công nghiệp đứng thứ hai thế giới, chỉ sau Anh."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 12,
-    "question": "Một thành tựu nổi bật trong cách mạng công nghiệp ở Mỹ là",
+    "question": "Ống chữ U chứa nước, hai nhánh M và N đã hút hết không khí và hàn kín ở hai đầu. Cho ống chữ U nghiêng về phía phải thì",
     "options": [
-      "Phát minh ra máy kéo sợi",
-      "Phát minh ra máy cán thép",
-      "Phát minh ra máy dệt",
-      "Phát minh ra máy tách hạt bông, máy thu hoạch bông"
+      "mực nước ở nhánh M thấp hơn nhánh N",
+      "mực nước ở nhánh M cao hơn nhánh N",
+      "mực nước ở hai nhánh M và N bằng nhau",
+      "không so sánh được mực nước ở hai nhánh"
     ],
-    "answer": 3,
-    "subject": "Lịch sử",
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "Hai nhánh thông nhau, áp suất phía trên mặt nước ở hai nhánh như nhau, nên mặt nước hai nhánh luôn ở cùng một độ cao.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Ở Mỹ, máy tách hạt bông và máy thu hoạch bông giúp nông nghiệp và công nghiệp dệt phát triển mạnh."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 13,
-    "question": "Ý nào KHÔNG phản ánh đúng chính sách KINH TẾ của thực dân phương Tây ở Đông Nam Á?",
+    "question": "Ba vật bằng sứ (2 300 kg/m³), nhôm (2 700 kg/m³) và sắt (7 800 kg/m³) có khối lượng bằng nhau, nhúng ngập vào nước. Lực đẩy của nước tác dụng vào",
     "options": [
-      "Vơ vét, bóc lột người dân, chủ yếu xây dựng công nghiệp nhẹ",
-      "Mở rộng đường giao thông phục vụ khai thác kinh tế và đàn áp",
-      "Thực hiện chính sách nô dịch nhằm đồng hóa và ngu dân",
-      "Cướp đoạt ruộng đất lập đồn điền"
+      "sắt lớn nhất, sứ nhỏ nhất",
+      "ba vật như nhau",
+      "sứ lớn nhất, sắt nhỏ nhất",
+      "sắt lớn nhất, nhôm nhỏ nhất"
     ],
     "answer": 2,
-    "subject": "Lịch sử",
+    "subject": "Vật lí",
+    "explanation": "Cùng khối lượng, chất có khối lượng riêng nhỏ nhất (sứ) có thể tích lớn nhất nên chịu lực đẩy lớn nhất; sắt nhỏ nhất.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Nô dịch, đồng hóa và ngu dân là chính sách về văn hóa – giáo dục, không phải chính sách kinh tế."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 14,
-    "question": "Cách mạng tư sản Anh mang tính chất không triệt để vì",
+    "question": "Một vật móc vào lực kế; ngoài không khí lực kế chỉ 2,13 N, nhúng chìm trong nước lực kế chỉ 1,83 N. Trọng lượng riêng của nước là 10 000 N/m³. Thể tích của vật là",
     "options": [
-      "Đưa giai cấp tư sản và quý tộc mới lên nắm quyền",
-      "Không xóa bỏ tận gốc chế độ phong kiến, chưa giải quyết ruộng đất cho nông dân",
-      "Xác lập nền cộng hòa",
-      "Mới chỉ mở đường cho chủ nghĩa tư bản phát triển"
+      "30 cm³",
+      "3 cm³",
+      "300 cm³",
+      "0,3 cm³"
     ],
-    "answer": 1,
-    "subject": "Lịch sử",
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "F_A = 2,13 − 1,83 = 0,3 N. V = F_A : d = 0,3 : 10 000 = 0,00003 m³ = 30 cm³.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Cách mạng không triệt để vì vẫn giữ ngôi vua, không xóa bỏ tận gốc phong kiến và nông dân không được chia ruộng đất."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 15,
-    "question": "Nguyên nhân trực tiếp dẫn đến Chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ là",
+    "question": "Một vật đặc treo vào lực kế, ngoài không khí chỉ 3,56 N. Nhúng chìm vật vào nước thì số chỉ lực kế giảm 0,4 N. Vật được làm bằng chất gì? (đồng 89 000, sắt 78 000, chì 113 000, nhôm 27 000 N/m³)",
     "options": [
-      "Thực dân Anh đặt ra thuế chè",
-      "Nhân dân thuộc địa muốn buôn bán với nhiều nước",
-      "Đại hội lục địa lần hai thông qua Tuyên ngôn Độc lập",
-      "Nhân dân Bô-xtơn tấn công tàu chở chè, Anh phong tỏa cảng và điều quân chiếm đóng"
+      "Đồng",
+      "Sắt",
+      "Chì",
+      "Nhôm"
     ],
-    "answer": 3,
-    "subject": "Lịch sử",
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "V = 0,4 : 10 000 = 0,00004 m³. d(vật) = 3,56 : 0,00004 = 89 000 N/m³, đúng bằng của đồng.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Năm 1773, nhân dân Bô-xtơn đổ chè của tàu Anh xuống biển; Anh phong tỏa cảng và đưa quân tới. Đây là ngòi nổ trực tiếp của chiến tranh."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 16,
-    "question": "Vì sao Anh là nước tiến hành cách mạng công nghiệp đầu tiên?",
+    "question": "Quả cầu đồng treo vào lực kế, lực kế chỉ 4,45 N. Nhúng chìm quả cầu vào rượu thì lực kế chỉ bao nhiêu? Biết d(rượu) = 8 000 N/m³, d(đồng) = 89 000 N/m³.",
     "options": [
-      "Có vốn và kĩ thuật",
-      "Có nguồn nhân công dồi dào",
-      "Anh có nhiều thuộc địa",
-      "Có vốn, nhân công và sự phát triển kĩ thuật"
+      "4,45 N",
+      "4,25 N",
+      "4,15 N",
+      "4,05 N"
     ],
     "answer": 3,
-    "subject": "Lịch sử",
+    "subject": "Vật lí",
+    "explanation": "V = 4,45 : 89 000 = 0,00005 m³; F_A = 8 000 × 0,00005 = 0,4 N; lực kế chỉ 4,45 − 0,4 = 4,05 N.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Anh có đủ ba điều kiện: vốn (từ buôn bán, thuộc địa), nhân công (nông dân mất ruộng ra thành thị) và kĩ thuật phát triển."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 17,
-    "question": "Sự kiện nào là đỉnh cao của cách mạng tư sản Anh?",
+    "question": "Quả cầu sắt thể tích 4 dm³ nhúng chìm trong nước (khối lượng riêng 1 000 kg/m³). Lực đẩy Archimedes tác dụng lên quả cầu là",
     "options": [
-      "Vua Sác-lơ I bị bắt",
-      "Chế độ quân chủ lập hiến ra đời",
-      "Vua Sác-lơ I bị xử tử",
-      "Nền quân chủ chuyên chế được phục hồi"
+      "4 000 N",
+      "40 000 N",
+      "2 500 N",
+      "40 N"
     ],
-    "answer": 2,
-    "subject": "Lịch sử",
+    "answer": 3,
+    "subject": "Vật lí",
+    "explanation": "d(nước) = 10 000 N/m³, V = 0,004 m³. F_A = 10 000 × 0,004 = 40 N.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Năm 1649, vua Sác-lơ I bị xử tử và Anh trở thành nước cộng hòa. Đây là đỉnh cao của cách mạng."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 18,
-    "question": "Ý nghĩa thắng lợi của cách mạng tư sản Anh (1642 – 1688) là",
+    "question": "Một miếng gỗ nổi trên mặt nước, phần chìm khoảng 2 dm³. Trọng lượng riêng của nước và gỗ lần lượt là 10 000 N/m³ và 8 000 N/m³. Thể tích miếng gỗ là",
     "options": [
-      "Mở đường cho chủ nghĩa tư bản phát triển ở Anh",
-      "Thiết lập chế độ quân chủ chuyên chế",
-      "Lật đổ chế độ quân chủ lập hiến ở Anh",
-      "Đưa nhân dân lao động lên nắm chính quyền"
+      "2 dm³",
+      "2,5 dm³",
+      "1,6 dm³",
+      "4 dm³"
     ],
-    "answer": 0,
-    "subject": "Lịch sử",
+    "answer": 1,
+    "subject": "Vật lí",
+    "explanation": "Vật nổi: d(nước) × V(chìm) = d(gỗ) × V. V = 10 000 × 2 : 8 000 = 2,5 dm³.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Cách mạng xóa bỏ chế độ quân chủ chuyên chế, mở đường cho chủ nghĩa tư bản ở Anh phát triển."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 19,
-    "question": "Ý nào SAI khi nói về nguyên nhân Đông Nam Á trở thành đối tượng xâm lược của phương Tây?",
+    "question": "Thả vật kim loại chìm trong bình nước thì nước dâng thêm 100 cm³. Treo vật vào lực kế thì chỉ 7,8 N. Trọng lượng riêng của nước 10 000 N/m³. Lực đẩy Archimedes và trọng lượng riêng của vật lần lượt là",
     "options": [
-      "Đông Nam Á giàu tài nguyên, đông dân",
-      "Chế độ phong kiến Đông Nam Á vừa mới thành lập còn non yếu",
-      "Chế độ phong kiến Đông Nam Á suy yếu, khủng hoảng",
-      "Đông Nam Á có vị trí chiến lược quan trọng"
+      "1 N; 8 900 N/m³",
+      "1,5 N; 8 900 N/m³",
+      "1 N; 78 000 N/m³",
+      "1,5 N; 78 000 N/m³"
     ],
-    "answer": 1,
-    "subject": "Lịch sử",
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "V = 100 cm³ = 0,0001 m³. F_A = 10 000 × 0,0001 = 1 N; d(vật) = 7,8 : 0,0001 = 78 000 N/m³.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Lúc đó chế độ phong kiến ở Đông Nam Á đã tồn tại lâu và đang suy yếu, khủng hoảng, chứ không phải mới thành lập."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 20,
-    "question": "Sự kiện chính biến năm 1688 ở Anh, mở đường cho chế độ quân chủ lập hiến, được gọi là",
+    "question": "Vật khối lượng 598,5 g làm bằng chất có D = 10,5 g/cm³, nhúng hoàn toàn trong nước (d = 10 000 N/m³). Lực đẩy Archimedes là",
     "options": [
-      "Cuộc \"Cách mạng Vinh quang\"",
-      "Cuộc \"Cách mạng Hoa hồng\"",
-      "Cuộc \"Cách mạng Tháng Bảy\"",
-      "Cuộc \"Cách mạng Nhung\""
+      "0,37 N",
+      "0,57 N",
+      "0,47 N",
+      "0,67 N"
     ],
-    "answer": 0,
-    "subject": "Lịch sử",
+    "answer": 1,
+    "subject": "Vật lí",
+    "explanation": "V = 598,5 : 10,5 = 57 cm³ = 0,000057 m³. F_A = 10 000 × 0,000057 = 0,57 N.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Chính biến năm 1688 không đổ máu, được gọi là \"Cách mạng Vinh quang\"; sau đó Anh trở thành nước quân chủ lập hiến."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 21,
-    "question": "Tuyên ngôn Độc lập của 13 thuộc địa Anh ở Bắc Mỹ được thông qua vào ngày",
+    "question": "Vật bằng gỗ thể tích 5 dm³ thả vào nước thì nổi. Trọng lượng riêng của gỗ 6 000 N/m³, của nước 10 000 N/m³. Lực đẩy Archimedes tác dụng lên vật là",
     "options": [
-      "14/7/1789",
-      "4/7/1776",
-      "3/9/1783",
-      "19/4/1775"
+      "50 000 N",
+      "30 000 N",
+      "50 N",
+      "30 N"
     ],
-    "answer": 1,
-    "subject": "Lịch sử",
+    "answer": 3,
+    "subject": "Vật lí",
+    "explanation": "Vật nổi nên F_A = P = 6 000 × 0,005 = 30 N.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Ngày 4/7/1776, Đại hội lục địa lần thứ hai thông qua Tuyên ngôn Độc lập; ngày này thành Quốc khánh của Mỹ."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 22,
-    "question": "Việt Nam nằm ở khu vực nào?",
+    "question": "Vật nặng 3 600 g có khối lượng riêng 1 800 kg/m³, thả vào chất lỏng có khối lượng riêng 850 kg/m³ thì chìm hoàn toàn. Thể tích chất lỏng bị chiếm chỗ là",
     "options": [
-      "Đông Á",
-      "Đông Nam Á",
-      "Nam Á",
-      "Tây Nam Á"
+      "2 m³",
+      "2.10⁻¹ m³",
+      "2.10⁻² m³",
+      "2.10⁻³ m³"
     ],
-    "answer": 1,
-    "subject": "Địa lí",
+    "answer": 3,
+    "subject": "Vật lí",
+    "explanation": "Vật chìm hoàn toàn nên V(chiếm chỗ) = V(vật) = 3,6 : 1 800 = 0,002 m³ = 2.10⁻³ m³.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Việt Nam nằm ở rìa phía đông bán đảo Đông Dương, thuộc khu vực Đông Nam Á."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 23,
-    "question": "Việt Nam có chung đường biên giới trên đất liền với những quốc gia nào?",
+    "question": "Ba quả cầu thép nhúng chìm trong nước: quả 1 nhỏ nhất, quả 2 lớn nhất, quả 3 ở sâu nhất. Lực đẩy Archimedes lên quả nào lớn nhất?",
     "options": [
-      "Trung Quốc, Lào, Thái Lan",
-      "Trung Quốc, Lào, Campuchia",
-      "Trung Quốc, Campuchia, Thái Lan",
-      "Lào, Campuchia, Mi-an-ma"
+      "Quả 1, vì nó nhỏ nhất",
+      "Quả 2, vì nó lớn nhất",
+      "Bằng nhau vì đều bằng thép và đều nhúng trong nước",
+      "Quả 3, vì nó ở sâu nhất"
     ],
     "answer": 1,
-    "subject": "Địa lí",
+    "subject": "Vật lí",
+    "explanation": "Lực đẩy chỉ phụ thuộc trọng lượng riêng chất lỏng và thể tích bị chiếm chỗ, không phụ thuộc độ sâu. Quả lớn nhất chịu lực lớn nhất.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Trên đất liền, Việt Nam giáp Trung Quốc ở phía bắc, Lào và Campuchia ở phía tây."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 24,
-    "question": "Phần đất liền nước ta nằm trong khoảng vĩ độ nào?",
+    "question": "Vật móc vào lực kế: trong không khí chỉ 4,8 N, chìm trong nước chỉ 3,6 N. Trọng lượng riêng của nước 10⁴ N/m³. Thể tích của vật là",
     "options": [
-      "Từ 8°34'B đến 23°23'B",
-      "Từ 8°34'B đến 23°23'N",
-      "Từ 6°34'B đến 21°23'B",
-      "Từ 10°34'B đến 25°23'B"
+      "480 cm³",
+      "360 cm³",
+      "120 cm³",
+      "20 cm³"
     ],
-    "answer": 0,
-    "subject": "Địa lí",
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "F_A = 4,8 − 3,6 = 1,2 N. V = 1,2 : 10 000 = 0,00012 m³ = 120 cm³.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Điểm cực Bắc ở Lũng Cú (23°23'B), điểm cực Nam ở Đất Mũi, Cà Mau (8°34'B); B là vĩ độ Bắc."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 25,
-    "question": "Vị trí địa lí làm cho thiên nhiên Việt Nam mang tính chất chủ yếu nào?",
+    "question": "Treo vật vào lực kế ngoài không khí chỉ 2,1 N; nhúng chìm vào nước số chỉ giảm 0,2 N. Trọng lượng riêng của chất làm vật lớn gấp bao nhiêu lần của nước?",
     "options": [
-      "Ôn đới hải dương",
-      "Nhiệt đới gió mùa",
-      "Cận cực lục địa",
-      "Hoang mạc nhiệt đới"
+      "6 lần",
+      "10 lần",
+      "10,5 lần",
+      "8 lần"
     ],
-    "answer": 1,
-    "subject": "Địa lí",
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "P = d(vật) × V và F_A = d(nước) × V, nên d(vật) : d(nước) = P : F_A = 2,1 : 0,2 = 10,5.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Nước ta nằm trong vùng nội chí tuyến, gần trung tâm gió mùa châu Á và giáp biển, nên thiên nhiên mang tính nhiệt đới gió mùa."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 26,
-    "question": "Lãnh thổ Việt Nam gồm các bộ phận nào?",
+    "question": "Móc quả nặng vào lực kế ngoài không khí, lực kế chỉ 30 N. Nhúng chìm quả nặng vào nước thì số chỉ lực kế",
     "options": [
-      "Vùng đất và vùng biển",
-      "Vùng đất và vùng trời",
-      "Vùng đất, vùng biển và vùng trời",
-      "Vùng biển và vùng trời"
+      "tăng lên",
+      "giảm đi",
+      "không thay đổi",
+      "chỉ số 0"
     ],
-    "answer": 2,
-    "subject": "Địa lí",
+    "answer": 1,
+    "subject": "Vật lí",
+    "explanation": "Nước đẩy quả nặng lên một lực F_A nên lực kế chỉ P − F_A, nhỏ hơn 30 N.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Lãnh thổ là một khối thống nhất gồm vùng đất, vùng biển và vùng trời."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 27,
-    "question": "Biển Đông có vai trò như thế nào đối với vị trí địa lí Việt Nam?",
+    "question": "Bỏ đinh sắt vào ly rỗng rồi rót thủy ngân vào. Biết trọng lượng riêng của sắt 78 000 N/m³, của thủy ngân 136 000 N/m³. Hiện tượng xảy ra là",
     "options": [
-      "Làm nước ta hoàn toàn tách biệt với các quốc gia khác",
-      "Tạo điều kiện phát triển kinh tế biển và giao lưu quốc tế",
-      "Làm khí hậu nước ta mang tính chất ôn đới",
-      "Làm giảm sự đa dạng của thiên nhiên"
+      "Đinh sắt chìm dưới đáy ly",
+      "Đinh sắt nổi lên",
+      "Đinh sắt lơ lửng trong thủy ngân",
+      "Lúc đầu nổi lên sau đó chìm xuống"
     ],
     "answer": 1,
-    "subject": "Địa lí",
+    "subject": "Vật lí",
+    "explanation": "d(sắt) < d(thủy ngân) nên đinh sắt nổi lên.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Biển Đông mở lối ra đại dương, thuận lợi cho đánh bắt, giao thông, du lịch biển và giao lưu với các nước."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 28,
-    "question": "Đặc điểm nổi bật của địa hình Việt Nam là gì?",
+    "question": "Thả quả cầu đặc bằng đồng vào chậu thuỷ ngân. Nhận xét nào đúng?",
     "options": [
-      "Chủ yếu là đồng bằng",
-      "Chủ yếu là đồi núi nhưng phần lớn là đồi núi thấp",
-      "Chủ yếu là núi cao",
-      "Hoàn toàn là địa hình cao nguyên"
+      "Quả cầu chìm vì d(đồng) > d(thuỷ ngân)",
+      "Quả cầu nổi vì d(đồng) > d(thuỷ ngân)",
+      "Quả cầu nổi vì d(đồng) < d(thuỷ ngân)",
+      "Quả cầu chìm vì d(đồng) < d(thuỷ ngân)"
     ],
-    "answer": 1,
-    "subject": "Địa lí",
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "d(đồng) ≈ 89 000 N/m³ nhỏ hơn d(thủy ngân) ≈ 136 000 N/m³ nên quả cầu nổi.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Đồi núi chiếm khoảng 3/4 diện tích, nhưng phần lớn là đồi núi thấp dưới 1 000 m."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 29,
-    "question": "Đồi núi chiếm khoảng bao nhiêu diện tích phần đất liền nước ta?",
+    "question": "Về lực đẩy Archimedes, phát biểu nào ĐÚNG?",
     "options": [
-      "1/4",
-      "1/3",
-      "3/4",
-      "1/2"
+      "Lực đẩy Archimedes cùng chiều với trọng lực",
+      "Lực đẩy Archimedes tác dụng theo mọi phương",
+      "Lực đẩy Archimedes có điểm đặt ở vật",
+      "Lực đẩy Archimedes luôn có độ lớn bằng trọng lượng của vật"
     ],
     "answer": 2,
-    "subject": "Địa lí",
+    "subject": "Vật lí",
+    "explanation": "Lực đẩy đặt vào vật, phương thẳng đứng, chiều từ dưới lên (ngược trọng lực); chỉ bằng trọng lượng vật khi vật nổi hoặc lơ lửng.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Đồi núi chiếm khoảng 3/4 diện tích phần đất liền, đồng bằng chỉ khoảng 1/4."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 30,
-    "question": "Hai hướng chính của địa hình Việt Nam là gì?",
+    "question": "Có bao nhiêu nhận định ĐÚNG? (a) Trong F_A = d.V, V là thể tích chất lỏng chứa vật; (b) Lực đẩy Archimedes phụ thuộc trọng lượng riêng chất lỏng và thể tích phần chất lỏng bị vật chiếm chỗ; (c) Miếng sắt 2 dm³ nhúng chìm trong nước chịu lực đẩy 20 N; (d) Nhúng chìm quả nặng đang treo vào lực kế vào nước thì số chỉ lực kế tăng lên.",
     "options": [
-      "Tây bắc – đông nam và vòng cung",
-      "Đông bắc – tây nam và đông – tây",
-      "Đông – tây và bắc – nam",
-      "Bắc – nam và vòng cung"
+      "1",
+      "2",
+      "3",
+      "4"
     ],
-    "answer": 0,
-    "subject": "Địa lí",
+    "answer": 1,
+    "subject": "Vật lí",
+    "explanation": "Đúng: (b) và (c) (F = 10 000 × 0,002 = 20 N). Sai: V là thể tích phần chất lỏng bị chiếm chỗ; số chỉ lực kế giảm chứ không tăng.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Hai hướng chính là tây bắc – đông nam (Hoàng Liên Sơn, Trường Sơn Bắc) và vòng cung (các cánh cung Đông Bắc)."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 31,
-    "question": "Hướng núi vòng cung thể hiện rõ nhất ở khu vực nào?",
+    "question": "Đơn vị của lực đẩy Archimedes là",
     "options": [
-      "Tây Bắc",
-      "Đông Bắc",
-      "Trường Sơn Bắc",
-      "Trường Sơn Nam"
+      "N/m³",
+      "niutơn (N)",
+      "kg",
+      "Pa"
     ],
     "answer": 1,
-    "subject": "Địa lí",
+    "subject": "Vật lí",
+    "explanation": "Lực đẩy Archimedes là một lực nên đo bằng niutơn (N).",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Vùng núi Đông Bắc có các cánh cung lớn như Sông Gâm, Ngân Sơn, Bắc Sơn, Đông Triều."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 32,
-    "question": "Từ tây sang đông, nước ta có các dạng địa hình nào?",
+    "question": "Lực đẩy Archimedes có phương và chiều như thế nào?",
     "options": [
-      "Đồng bằng, núi đồi, bờ biển, thềm lục địa",
-      "Thềm lục địa, bờ biển, đồng bằng, núi đồi",
-      "Bờ biển, thềm lục địa, núi đồi, đồng bằng",
-      "Núi đồi, đồng bằng, bờ biển, thềm lục địa"
+      "Phương nằm ngang, chiều từ trái sang phải",
+      "Phương thẳng đứng, chiều từ trên xuống",
+      "Phương thẳng đứng, chiều từ dưới lên",
+      "Theo mọi phương"
     ],
-    "answer": 3,
-    "subject": "Địa lí",
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "Chất lỏng đẩy vật theo phương thẳng đứng, chiều từ dưới lên, ngược chiều trọng lực.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Địa hình thấp dần từ tây sang đông: núi đồi, rồi đồng bằng, bờ biển, ra tới thềm lục địa."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 33,
-    "question": "Nguyên nhân chủ yếu hình thành địa hình các-xtơ ở nước ta là gì?",
+    "question": "Một vật lơ lửng trong chất lỏng khi",
     "options": [
-      "Hoạt động của núi lửa",
-      "Hiện tượng băng tan",
-      "Sự hòa tan đá vôi của nước",
-      "Sự phun trào của mắc ma"
+      "d(vật) > d(chất lỏng)",
+      "d(vật) = d(chất lỏng)",
+      "d(vật) < d(chất lỏng)",
+      "d(vật) gấp đôi d(chất lỏng)"
     ],
-    "answer": 2,
-    "subject": "Địa lí",
+    "answer": 1,
+    "subject": "Vật lí",
+    "explanation": "Vật lơ lửng khi trọng lượng riêng của vật bằng trọng lượng riêng của chất lỏng.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Nước mưa có hòa tan khí CO₂ làm tan dần đá vôi, tạo hang động và núi đá vôi (địa hình các-xtơ), ví dụ Phong Nha."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 34,
-    "question": "Quá trình nào tác động mạnh mẽ đến sự biến đổi địa hình nước ta?",
+    "question": "Một vật nổi lên mặt chất lỏng khi",
     "options": [
-      "Xâm thực và bồi tụ",
-      "Hoạt động của núi lửa",
-      "Đóng băng và băng tan",
-      "Băng hà xâm thực"
+      "d(vật) < d(chất lỏng)",
+      "d(vật) = d(chất lỏng)",
+      "d(vật) > d(chất lỏng)",
+      "khối lượng của vật rất lớn"
     ],
     "answer": 0,
-    "subject": "Địa lí",
+    "subject": "Vật lí",
+    "explanation": "Vật nổi khi trọng lượng riêng của vật nhỏ hơn trọng lượng riêng của chất lỏng.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Khí hậu nóng ẩm làm đồi núi bị xâm thực, bào mòn mạnh; vật liệu bị cuốn xuống bồi tụ thành đồng bằng."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 35,
-    "question": "Tác động của khí hậu nhiệt đới gió mùa tới địa hình Việt Nam là",
+    "question": "Một vật đã chìm hoàn toàn trong nước. Đưa vật xuống sâu hơn nữa thì lực đẩy Archimedes",
     "options": [
-      "Quá trình xâm thực ở miền núi diễn ra mạnh",
-      "Địa hình hoàn toàn không bị biến đổi",
-      "Quá trình bồi tụ không xảy ra ở đồng bằng",
-      "Địa hình chỉ chịu tác động của nội lực"
+      "tăng lên",
+      "giảm đi",
+      "không thay đổi",
+      "lúc tăng lúc giảm"
     ],
-    "answer": 0,
-    "subject": "Địa lí",
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "F_A = d × V chỉ phụ thuộc chất lỏng và thể tích bị chiếm chỗ; khi đã chìm hoàn toàn thì V không đổi, nên F_A không đổi theo độ sâu.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Mưa nhiều, tập trung theo mùa làm đất đá miền núi bị xói mòn, cắt xẻ mạnh."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 36,
-    "question": "Địa hình nước ta được chia thành các khu vực lớn nào?",
+    "question": "Cùng một vật nhúng chìm hoàn toàn lần lượt trong nước (10 000 N/m³) và trong dầu (8 000 N/m³). Lực đẩy Archimedes",
     "options": [
-      "Đồi núi, đồng bằng, bờ biển và thềm lục địa",
-      "Đồi núi, đồng bằng, bờ biển",
-      "Đồng bằng, bờ biển, thềm lục địa",
-      "Đồi núi, bờ biển, thềm lục địa"
+      "trong dầu lớn hơn",
+      "trong nước lớn hơn",
+      "bằng nhau",
+      "không so sánh được"
     ],
-    "answer": 0,
-    "subject": "Địa lí",
+    "answer": 1,
+    "subject": "Vật lí",
+    "explanation": "Cùng thể tích chiếm chỗ, chất lỏng có trọng lượng riêng lớn hơn (nước) đẩy mạnh hơn.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Địa hình nước ta chia thành 4 khu vực: đồi núi, đồng bằng, bờ biển và thềm lục địa."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 37,
-    "question": "Có bao nhiêu nhận định ĐÚNG về khu vực đồng bằng? (a) ĐB sông Cửu Long rộng nhất, có hệ thống đê ven sông ngăn lũ; (b) ĐB ven biển miền Trung hẹp ngang, bị núi chia cắt thành nhiều đồng bằng nhỏ; (c) ĐB châu thổ gồm ĐB sông Hồng, ĐB sông Cửu Long và dải ĐB duyên hải miền Trung; (d) ĐB thuận lợi phát triển cây công nghiệp hằng năm, cây ăn quả, thủy sản.",
+    "question": "Một khối kim loại thể tích 0,002 m³ nhúng chìm hoàn toàn trong nước (d = 10 000 N/m³). Lực đẩy Archimedes tác dụng lên khối kim loại là",
     "options": [
-      "1",
-      "2",
-      "3",
-      "4"
+      "2 N",
+      "20 N",
+      "200 N",
+      "0,2 N"
     ],
     "answer": 1,
-    "subject": "Địa lí",
+    "subject": "Vật lí",
+    "explanation": "F_A = d × V = 10 000 × 0,002 = 20 N.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Đúng: đồng bằng miền Trung hẹp ngang; đồng bằng thuận lợi cho cây công nghiệp hằng năm, cây ăn quả, thủy sản. Sai: hệ thống đê là ở đồng bằng sông Hồng; duyên hải miền Trung không phải đồng bằng châu thổ."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 38,
-    "question": "Có bao nhiêu nhận định ĐÚNG về khu vực đồi núi? (a) Vùng núi Đông Bắc chủ yếu là núi cao với dãy Hoàng Liên Sơn; (b) Đồi núi chiếm ¾ diện tích, chủ yếu là đồi núi cao trên 2000 m; (c) Trường Sơn Nam nổi bật với các cao nguyên đất đỏ badan rộng lớn, bằng phẳng; (d) Địa hình các-xtơ phổ biến ở đồi núi, tạo nhiều hang động đẹp.",
+    "question": "Một vật thể tích 50 cm³ chìm hoàn toàn trong dầu có trọng lượng riêng 8 000 N/m³. Lực đẩy Archimedes là",
     "options": [
-      "1",
-      "2",
-      "3",
-      "4"
+      "0,4 N",
+      "4 N",
+      "40 N",
+      "400 N"
     ],
-    "answer": 1,
-    "subject": "Địa lí",
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "V = 50 cm³ = 0,00005 m³. F_A = 8 000 × 0,00005 = 0,4 N.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Đúng: Trường Sơn Nam có cao nguyên badan; các-xtơ tạo nhiều hang động. Sai: Hoàng Liên Sơn thuộc vùng Tây Bắc; đồi núi nước ta chủ yếu là đồi núi thấp."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 39,
-    "question": "Về ảnh hưởng của vị trí địa lí tới thiên nhiên nước ta, nhận định nào SAI?",
+    "question": "Một vật thể tích 0,01 m³ nổi trên mặt nước, phần nổi trên mặt nước có thể tích 0,004 m³. Lực đẩy Archimedes tác dụng lên vật là",
     "options": [
-      "Thiên nhiên nhiệt đới ẩm gió mùa, chịu ảnh hưởng sâu sắc của biển",
-      "Rừng nhiệt đới gió mùa trên đất phù sa là cảnh quan tiêu biểu",
-      "Khí hậu phân hóa theo bắc – nam, đông – tây và theo độ cao",
-      "Sinh vật và đất phong phú, đa dạng"
+      "100 N",
+      "40 N",
+      "60 N",
+      "140 N"
     ],
-    "answer": 1,
-    "subject": "Địa lí",
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "Phần chìm V = 0,01 − 0,004 = 0,006 m³. F_A = 10 000 × 0,006 = 60 N.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Cảnh quan tiêu biểu là rừng nhiệt đới ẩm gió mùa phát triển trên đất feralit đồi núi, không phải trên đất phù sa."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 40,
-    "question": "Về đặc điểm chung của địa hình Việt Nam, nhận định nào SAI?",
+    "question": "Một khúc gỗ hình hộp có diện tích đáy 0,02 m², nổi thẳng đứng trên mặt nước, phần chìm cao 10 cm. Lực đẩy Archimedes là",
     "options": [
-      "Địa hình đồi núi chiếm ưu thế",
-      "Có hai hướng chính là tây – nam, đông – bắc và vòng cung",
-      "Địa hình có tính chất phân bậc khá rõ rệt",
-      "Chịu tác động của khí hậu nhiệt đới ẩm gió mùa và con người"
+      "2 N",
+      "20 N",
+      "200 N",
+      "0,2 N"
     ],
     "answer": 1,
-    "subject": "Địa lí",
+    "subject": "Vật lí",
+    "explanation": "V(chìm) = S(đáy) × h = 0,02 × 0,1 = 0,002 m³. F_A = 10 000 × 0,002 = 20 N.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Hai hướng chính của địa hình là tây bắc – đông nam và vòng cung."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 41,
-    "question": "Diện tích phần đất liền của Việt Nam khoảng",
+    "question": "Tàu thủy làm bằng thép nặng hơn nước nhưng vẫn nổi được là vì",
     "options": [
-      "231 nghìn km²",
-      "331 nghìn km²",
-      "431 nghìn km²",
-      "1 triệu km²"
+      "thép nhẹ hơn nước",
+      "tàu rỗng nên trọng lượng riêng trung bình của cả con tàu nhỏ hơn của nước",
+      "nước biển đẩy mạnh hơn nước ngọt rất nhiều lần",
+      "tàu có động cơ đẩy lên"
     ],
     "answer": 1,
-    "subject": "Địa lí",
+    "subject": "Vật lí",
+    "explanation": "Tàu có khoang rỗng chứa không khí, chiếm chỗ một thể tích nước rất lớn, nên lực đẩy đủ cân bằng trọng lượng tàu.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Diện tích phần đất liền nước ta khoảng 331 nghìn km²."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 42,
-    "question": "Đỉnh núi cao nhất Việt Nam là",
+    "question": "Thả một viên bi sắt (d = 78 000 N/m³) vào chậu nước (d = 10 000 N/m³). Viên bi sẽ",
     "options": [
-      "Phan-xi-păng",
-      "Ngọc Linh",
-      "Pu Si Lung",
-      "Bà Đen"
+      "nổi trên mặt nước",
+      "lơ lửng trong nước",
+      "chìm xuống đáy",
+      "lúc nổi lúc chìm"
     ],
-    "answer": 0,
-    "subject": "Địa lí",
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "d(sắt) lớn hơn d(nước) nên viên bi chìm.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Phan-xi-păng cao khoảng 3 143 m, nằm trên dãy Hoàng Liên Sơn, được gọi là \"nóc nhà Đông Dương\"."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 43,
-    "question": "Những giá trị vật chất, tinh thần trong lịch sử lâu dài của một dân tộc, được truyền từ thế hệ này sang thế hệ khác là",
+    "question": "Thả một mẩu nến (d = 9 000 N/m³) vào dầu hỏa (d = 8 000 N/m³). Mẩu nến sẽ",
     "options": [
-      "Truyền thống dân tộc",
-      "Truyền thống dòng họ",
-      "Truyền thống gia đình",
-      "Truyền thống quê hương"
+      "nổi một nửa",
+      "chìm xuống",
+      "lơ lửng",
+      "nổi hoàn toàn trên mặt dầu"
     ],
-    "answer": 0,
-    "subject": "GDCD",
+    "answer": 1,
+    "subject": "Vật lí",
+    "explanation": "d(nến) lớn hơn d(dầu hỏa) nên nến chìm trong dầu (dù trong nước thì nến nổi).",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Truyền thống dân tộc là những giá trị vật chất, tinh thần hình thành trong lịch sử và được truyền từ đời này sang đời khác."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 44,
-    "question": "Cần tôn trọng sự đa dạng văn hóa của các dân tộc vì mỗi dân tộc đều",
+    "question": "Quả trứng chìm trong cốc nước ngọt. Hòa dần muối vào nước thì quả trứng nổi lên vì",
     "options": [
-      "giống nhau về văn hóa, ẩm thực, trang phục",
-      "có những nét đẹp văn hóa, truyền thống riêng",
-      "giống nhau về trang phục và lễ hội",
-      "có nghề thủ công truyền thống giống nhau"
+      "quả trứng nhẹ đi",
+      "trọng lượng riêng của nước muối tăng nên lực đẩy tăng",
+      "muối bám vào làm trứng to ra",
+      "nước muối làm trọng lực giảm"
     ],
     "answer": 1,
-    "subject": "GDCD",
+    "subject": "Vật lí",
+    "explanation": "Hòa muối làm trọng lượng riêng của nước tăng; khi lớn hơn trọng lượng riêng của trứng thì trứng nổi.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Mỗi dân tộc có nét đẹp văn hóa riêng; tôn trọng sự khác biệt giúp các dân tộc hiểu nhau và đoàn kết."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 45,
-    "question": "Biểu hiện nào KHÔNG thể hiện sự tự hào về truyền thống dân tộc?",
+    "question": "Một vật treo vào lực kế, ngoài không khí chỉ 10 N, nhúng chìm trong nước chỉ 6 N. Biết d(nước) = 10 000 N/m³. Thể tích của vật là",
     "options": [
-      "Học hành chăm chỉ, đạt nhiều giải thưởng",
-      "Chung tay xoa dịu mất mát cùng đồng bào gặp lũ lụt",
-      "Tham gia nghĩa vụ quân sự",
-      "Xuyên tạc, châm biếm các sự kiện lịch sử"
+      "600 cm³",
+      "1 000 cm³",
+      "400 cm³",
+      "40 cm³"
     ],
-    "answer": 3,
-    "subject": "GDCD",
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "F_A = 10 − 6 = 4 N. V = 4 : 10 000 = 0,0004 m³ = 400 cm³.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Xuyên tạc, châm biếm lịch sử là xúc phạm truyền thống dân tộc; các việc còn lại đều thể hiện lòng tự hào."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 46,
-    "question": "Ca dao \"Muốn no thì phải chăm làm / Một hạt thóc vàng, chín giọt mồ hôi\" phản ánh đức tính nào?",
+    "question": "Một vật treo vào lực kế, ngoài không khí chỉ 10 N, nhúng chìm trong nước chỉ 6 N. Biết d(nước) = 10 000 N/m³. Trọng lượng riêng của vật là",
     "options": [
-      "Tinh thần hiếu học",
-      "Lao động cần cù",
-      "Tinh thần đoàn kết",
-      "Lao động sáng tạo"
+      "25 000 N/m³",
+      "16 000 N/m³",
+      "40 000 N/m³",
+      "10 000 N/m³"
     ],
-    "answer": 1,
-    "subject": "GDCD",
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "F_A = 4 N nên V = 0,0004 m³. d(vật) = P : V = 10 : 0,0004 = 25 000 N/m³.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Câu ca dao nói phải chăm chỉ làm lụng, đổ mồ hôi mới có cái ăn: đó là đức tính lao động cần cù."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 47,
-    "question": "Tình huống nào thể hiện tôn trọng sự đa dạng của các dân tộc?",
+    "question": "Một vật có trọng lượng 12 N, thể tích 1 dm³ được thả vào nước (d = 10 000 N/m³). Vật sẽ",
     "options": [
-      "H sưu tầm tư liệu để giới thiệu truyền thống Việt Nam với bạn bè",
-      "M nói các nước đang phát triển không có gì đáng học vì lạc hậu",
-      "G nói chỉ nên học hỏi các nước châu Âu và châu Mỹ",
-      "K khuyên bạn chỉ xem giải trí Hàn Quốc thay vì của Việt Nam"
+      "nổi, vì lực đẩy lớn hơn trọng lượng",
+      "chìm, vì lực đẩy lớn nhất chỉ 10 N, nhỏ hơn trọng lượng 12 N",
+      "lơ lửng, vì lực đẩy bằng trọng lượng",
+      "nổi một nửa"
     ],
-    "answer": 0,
-    "subject": "GDCD",
+    "answer": 1,
+    "subject": "Vật lí",
+    "explanation": "Khi ngập hoàn toàn, F_A = 10 000 × 0,001 = 10 N < 12 N, nên vật chìm.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Tìm hiểu và giới thiệu văn hóa với bạn bè là tôn trọng sự đa dạng; chê bai hay chỉ thích một nền văn hóa là thiếu tôn trọng."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 48,
-    "question": "Lao động cần cù được thể hiện qua hành vi nào?",
+    "question": "Một khối gỗ thể tích 0,5 dm³ nổi trên nước, phần chìm có thể tích 0,3 dm³. Biết d(nước) = 10 000 N/m³. Trọng lượng riêng của gỗ là",
     "options": [
-      "Làm việc thường xuyên, không ngừng nỗ lực vượt khó",
-      "Cải tiến phương pháp để nâng cao hiệu quả",
-      "Tìm ra cách làm mới để có kết quả cao hơn",
-      "Tìm cách giải quyết tối ưu để nâng chất lượng"
+      "3 000 N/m³",
+      "5 000 N/m³",
+      "6 000 N/m³",
+      "8 000 N/m³"
     ],
-    "answer": 0,
-    "subject": "GDCD",
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "Vật nổi: d(gỗ) × V = d(nước) × V(chìm) → d(gỗ) = 10 000 × 0,3 : 0,5 = 6 000 N/m³.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Cần cù là chăm chỉ, làm việc thường xuyên, không ngại khó. Cải tiến cách làm, tìm cách mới là biểu hiện của sáng tạo."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 49,
-    "question": "Hùng và các bạn phân công hợp lí, thu gom rác nhanh hơn và phân loại để tái chế. Nhận định nào SAI?",
+    "question": "Phao bơi giúp người tập bơi dễ nổi hơn vì",
     "options": [
-      "Hùng và các bạn đã vận dụng sáng tạo để nâng cao hiệu quả lao động",
-      "Lao động dù đơn giản hay phức tạp đều cần nghiêm túc, trách nhiệm",
-      "Chỉ cần hoàn thành việc được giao, không cần quan tâm cách thức và hiệu quả",
-      "Phân công hợp lí, tìm cách làm hiệu quả là biểu hiện đáng khuyến khích"
+      "phao làm người nhẹ đi",
+      "phao có thể tích lớn nhưng rất nhẹ, làm tăng thể tích nước bị chiếm chỗ nên lực đẩy tăng",
+      "phao làm nước đặc lại",
+      "phao làm giảm trọng lực"
     ],
-    "answer": 2,
-    "subject": "GDCD",
+    "answer": 1,
+    "subject": "Vật lí",
+    "explanation": "Phao chiếm chỗ nhiều nước mà gần như không làm tăng trọng lượng, nên tổng lực đẩy lớn hơn.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Lao động cần quan tâm cả cách làm và hiệu quả; chỉ làm cho xong là thiếu trách nhiệm."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   },
   {
     "id": 50,
-    "question": "Về \"Ngày hội văn hóa các dân tộc\" ở trường Minh, nhận định nào SAI?",
+    "question": "Khinh khí cầu bay lên được là nhờ",
     "options": [
-      "Tìm hiểu văn hóa dân tộc khác thể hiện tôn trọng sự đa dạng văn hóa",
-      "Mỗi dân tộc có nét văn hóa riêng, tạo nên sự phong phú của cộng đồng",
-      "Chỉ những phong tục giống dân tộc mình mới đáng được tôn trọng",
-      "Tôn trọng sự đa dạng giúp tăng đoàn kết, hiểu biết giữa mọi người"
+      "lực hút của Mặt Trời",
+      "lực đẩy Archimedes của không khí lớn hơn trọng lượng của khí cầu",
+      "gió thổi từ dưới lên",
+      "khí cầu không có trọng lượng"
     ],
-    "answer": 2,
-    "subject": "GDCD",
+    "answer": 1,
+    "subject": "Vật lí",
+    "explanation": "Chất khí cũng tác dụng lực đẩy Archimedes; khí nóng hoặc khí nhẹ trong khí cầu làm trọng lượng nhỏ hơn lực đẩy của không khí.",
     "batch": 1,
-    "batchLabel": "Lớp 8 GK1 – Sử, Địa, GDCD",
-    "explanation": "Mọi phong tục của các dân tộc đều đáng tôn trọng, không chỉ những phong tục giống dân tộc mình."
+    "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
   }
 ]
