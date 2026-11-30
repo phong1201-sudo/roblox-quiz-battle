@@ -10,6 +10,10 @@ let timerInterval = null;
 let myAnswer = null;
 // The question on screen, as displayed (for the notebook and the explanation)
 let shownQuestion = null;
+// Index (0-based) of the question on screen and whether it has been answered:
+// a second delivery of the same question must not re-open it.
+let shownIndex = -1;
+let shownAnswered = false;
 
 // Helper: fade quiz card after answering
 function collapseQuizCard() {
@@ -28,6 +32,9 @@ export function init(gameState) {
   currentState = gameState;
   myAnswer = null;
   _answerLock = false;
+  shownIndex = -1;
+  shownAnswered = false;
+  shownQuestion = null;
   Notebook.hideExplanation();
   restoreQuizCard();
 
@@ -38,6 +45,7 @@ export function init(gameState) {
       // Use .onclick (direct assignment) — guarantees exactly ONE handler, never stacks
       btn.onclick = () => {
         if (_answerLock || btn.disabled) return;   // guard: block any double-tap/race
+        if (shownIndex < 0 && !shownQuestion) return;   // no question on screen yet (arena loading)
         _answerLock = true;
 
         // Immediately freeze ALL buttons (pointer-events:none on entire container too)
@@ -59,6 +67,7 @@ export function init(gameState) {
           evaluateSinglePlayerAnswer(opt);
         } else {
           socket.emit('submit_answer', { code: currentState.code, answer: opt });
+          shownAnswered = true;
         }
       };
     }
@@ -227,6 +236,14 @@ export function updateHpBars(hp, bossHp) {
 // ─────────────────────────────────────────────────────────────────────────────
 export function showQuestion(data) {
   try {
+    const idx = Number.isInteger(data?.index) ? data.index - 1 : -1;
+    if (idx >= 0 && idx === shownIndex && shownAnswered
+        && shownQuestion && shownQuestion.question === (data.question || '')) {
+      console.warn('[hud] Ignored a repeat of question', data.index);
+      return;
+    }
+    shownIndex    = idx;
+    shownAnswered = false;
     myAnswer     = null;
     _answerLock  = false;   // ← reset lock for new question
     restoreQuizCard();
@@ -287,6 +304,7 @@ export function showQuestion(data) {
           evaluateSinglePlayerAnswer(null);
         } else {
           socket.emit('submit_answer', { code: currentState.code, answer: null });
+          shownAnswered = true;
           disableButtons();
         }
       }
@@ -589,9 +607,13 @@ export function resetHudState() {
 export function evaluateSinglePlayerAnswer(selectedOpt) {
   if (!currentState || !currentState.isSinglePlayer) return;
 
-  const qIndex = window.gameState?.currentQuestionIndex ?? 0;
+  // Score the question that is actually on screen
+  if (shownIndex < 0 && !shownQuestion) return;   // nothing shown yet: nothing to score
+  const qIndex = shownIndex >= 0 ? shownIndex : (window.gameState?.currentQuestionIndex ?? 0);
   const q = window.gameState?.questions?.[qIndex];
   if (!q) return;
+  if (shownAnswered) return;          // one answer per question
+  shownAnswered = true;
 
   let correctAns = q.answer || 'A';
   if (typeof correctAns === 'number') {
