@@ -55,6 +55,14 @@ function _loadEquipped() {
 let equipment = _loadEquipped();
 
 function _syncEquippedState() {
+  // The armory saves the chosen outfit straight to storage, so re-read it first:
+  // syncing the copy loaded at page start would put the old outfit back.
+  try {
+    const saved = JSON.parse(localStorage.getItem(LS_EQUIPPED_KEY));
+    if (saved && (saved.outfit || saved.weapon)) {
+      equipment = { outfit: saved.outfit || 'default', weapon: saved.weapon || 'default' };
+    }
+  } catch (e) { /* storage unavailable: keep the in-memory choice */ }
   const outfitName = equipment?.outfit || 'default';
   try {
     sessionStorage.setItem('selectedOutfit', outfitName);
@@ -634,6 +642,33 @@ function shuffleArray(arr) {
   return a;
 }
 
+// Pick `count` questions, keeping look-alikes (same wording, a number or a few
+// words changed, different answer) out of the same match when the bank allows.
+function _bigrams(text) {
+  const t = String(text || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const grams = new Map();
+  for (let i = 0; i < t.length - 1; i++) grams.set(t.slice(i, i + 2), (grams.get(t.slice(i, i + 2)) || 0) + 1);
+  return { grams, size: Math.max(0, t.length - 1) };
+}
+function _similar(a, b) {
+  if (!a.size || !b.size) return 0;
+  let inter = 0;
+  for (const [g, n] of a.grams) inter += Math.min(n, b.grams.get(g) || 0);
+  return (2 * inter) / (a.size + b.size);
+}
+function pickDistinct(shuffled, count) {
+  const picked = [], held = [];
+  for (const q of shuffled) {
+    if (picked.length >= count) break;
+    const g = _bigrams(q.question);
+    if (picked.some(p => _similar(p.g, g) >= 0.9)) { held.push(q); continue; }
+    picked.push({ q, g });
+  }
+  const out = picked.map(p => p.q);
+  for (const q of held) { if (out.length >= count) break; out.push(q); }
+  return shuffleArray(out);
+}
+
 // Same question with its 4 options in a random order; `answer` follows the right one
 function shuffleOptions(q) {
   const LETTERS = ['A', 'B', 'C', 'D'];
@@ -678,7 +713,7 @@ export async function startSinglePlayerMatch({ bossElement = 'thunder', difficul
     // (multiplayer does the same on the server), so the right answer is never
     // in a fixed place.
     const limit = difficulty === 'easy' ? 20 : (difficulty === 'medium' ? 30 : 50);
-    questions = shuffleArray(questions).slice(0, Math.min(limit, questions.length)).map(shuffleOptions);
+    questions = pickDistinct(shuffleArray(questions), Math.min(limit, questions.length)).map(shuffleOptions);
 
     // 2. Build explicit single-player gameState
     window.gameState = {
@@ -773,8 +808,10 @@ export function presentSinglePlayerQuestion(qIndex) {
     timeLimit: 30,
   };
 
-  if (hud.showQuestion) hud.showQuestion(qData);
+  // The scene shows it (and holds it back while the 3D models are still loading);
+  // showing it here as well made the first question appear twice.
   if (scene.onQuestion) scene.onQuestion(qData);
+  else if (hud.showQuestion) hud.showQuestion(qData);
 }
 
 export function finishSinglePlayerMatch() {
@@ -1226,6 +1263,7 @@ function _buildStudentLobby(container, gameState) {
     launchBtn.onclick = () => {
       launchBtn.disabled = true;
       launchBtn.innerHTML = '⏳ Đang khởi tạo trận đấu...';
+      _syncEquippedState();   // pick up an outfit just changed in the armory
       const outfitName = equipment?.outfit || sessionStorage.getItem('selectedOutfit') || 'default';
       startSinglePlayerMatch({
         bossElement: selectedBoss || 'thunder',

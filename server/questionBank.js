@@ -104,6 +104,40 @@ function _norm(str) {
   return String(str || '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
+// ── Internal: don't put two look-alike questions in one match ─────────────────
+// Some pairs differ only by a number or a few words (e.g. "1 cm³" vs "1 kg",
+// "Thể tích của vật là" vs "Trọng lượng riêng của vật là") and have different
+// answers; in the same match they read as one question with two answers.
+const LOOKALIKE = 0.9;
+function _bigrams(text) {
+  const s = _norm(text);
+  const out = new Map();
+  for (let i = 0; i < s.length - 1; i++) {
+    const g = s.slice(i, i + 2);
+    out.set(g, (out.get(g) || 0) + 1);
+  }
+  return { grams: out, size: Math.max(0, s.length - 1) };
+}
+function _similarity(a, b) {
+  if (!a.size || !b.size) return 0;
+  let inter = 0;
+  for (const [g, n] of a.grams) inter += Math.min(n, b.grams.get(g) || 0);
+  return (2 * inter) / (a.size + b.size);
+}
+function _pickDistinct(shuffled, count, textOf = q => q.question || q.text) {
+  const picked = [], held = [];
+  for (const q of shuffled) {
+    if (picked.length >= count) break;
+    const g = _bigrams(textOf(q));
+    if (picked.some(p => _similarity(p.g, g) >= LOOKALIKE)) { held.push(q); continue; }
+    picked.push({ q, g });
+  }
+  const out = picked.map(p => p.q);
+  // A small bank may need the look-alikes to reach the question count
+  for (const q of held) { if (out.length >= count) break; out.push(q); }
+  return out;
+}
+
 // ── Public: index (0-3) of the correct option, whatever format the item uses ──
 // Accepts correctIndex, a numeric answer (0-3) or a letter answer ('A'-'D').
 function resolveCorrectIndex(q) {
@@ -243,7 +277,7 @@ function sampleQuestions(element, difficulty) {
   if (pool.length === 0) return [];   // caller falls back to demo questions
 
   // Sample up to cfg.count from the pool (without replacement)
-  const selected = _shuffle(pool).slice(0, Math.min(cfg.count, pool.length));
+  const selected = _pickDistinct(_shuffle(pool), Math.min(cfg.count, pool.length));
 
   // For each question, shuffle its options & update correctIndex
   return selected.map((q, qIdx) => {

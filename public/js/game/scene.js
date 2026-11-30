@@ -176,6 +176,9 @@ export async function startGame(gameState) {
   totalHp  = gameState.totalHp || 50;
   battleReady = false;
   isMatchInitiated = false;
+  // A question left from the previous match must never open this one
+  // (it showed up as a repeated question, scored against a different one).
+  queuedQuestion = null;
 
   const isPvP  = (gameMode === 'pvp_1v1' || gameMode === 'pvp');
   const isTeam = (gameMode === 'team_vs_boss' || gameMode === 'pve');
@@ -370,17 +373,13 @@ export async function startGame(gameState) {
 }
 
 export function onQuestion(data) {
-  queuedQuestion = data;
   if (!battleReady) {
+    queuedQuestion = data;
     console.log('[scene] Pre-battle gate active: Queuing Question 1 until models are ready');
     return;
   }
-  if (!isMatchInitiated) {
-    isMatchInitiated = true;
-    if (window.gameState) window.gameState.currentQuestionIndex = 0;
-    displayQuestion(0); // Strictly display Question 1 first!
-    return;
-  }
+  queuedQuestion = null;
+  isMatchInitiated = true;
   if (hud.showQuestion) hud.showQuestion(data);
   internalOnQuestion(data);
 }
