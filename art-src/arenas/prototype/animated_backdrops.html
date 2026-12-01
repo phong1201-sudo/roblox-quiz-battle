@@ -46,6 +46,49 @@ const ARENAS={
      for(let i=0;i<n;i++){a[i*6+1]-=620*dt;a[i*6+4]-=620*dt;a[i*6]-=120*dt;a[i*6+3]-=120*dt;
        if(a[i*6+4]<-H/2){const x=(rnd()-0.5)*W+60;a.set([x,H/2,0,x-4,H/2-18,0],i*6);}}
      g.attributes.position.needsUpdate=true;};},
+
+ async mutant(){quad(await tex('/assets/arenas/mutant.webp'));
+   const torch=quad(await tex('/assets/arenas/mutant_torch.webp'),{blending:THREE.AdditiveBlending,opacity:0.5});
+   const dna=quad(await tex('/assets/arenas/mutant_dna.webp'),{blending:THREE.AdditiveBlending,opacity:0.4});
+   // ── crowd: silhouettes on the empty stands ──
+   const SHIRTS=['#7a2e2e','#2e5e7a','#6b5a2a','#4b2e7a','#2e7a52','#7a4a2e','#556070'];
+   const sprite=(arms,shirt)=>{const c=document.createElement('canvas');c.width=64;c.height=96;const x=c.getContext('2d');
+     const skin='#c9a383',rim='rgba(190,220,255,0.7)';
+     if(arms){x.lineWidth=8;x.strokeStyle=shirt;x.lineCap='round';x.beginPath();x.moveTo(18,54);x.lineTo(8,12);x.moveTo(46,54);x.lineTo(56,12);x.stroke();
+       x.fillStyle=skin;x.beginPath();x.arc(8,10,4.5,0,7);x.arc(56,10,4.5,0,7);x.fill();}
+     x.fillStyle=shirt;x.strokeStyle=rim;x.lineWidth=2;
+     x.beginPath();x.moveTo(12,96);x.quadraticCurveTo(12,46,32,44);x.quadraticCurveTo(52,46,52,96);x.closePath();x.fill();x.stroke();   // body
+     x.fillStyle=skin;x.beginPath();x.arc(32,28,12,0,7);x.fill();x.stroke();                                                       // head
+     x.fillStyle='#2a1d14';x.beginPath();x.arc(32,24,12,Math.PI*1.05,Math.PI*1.95);x.fill();                                         // hair
+     const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;};
+   const SIT=SHIRTS.map(c=>sprite(false,c)),UP=SHIRTS.map(c=>sprite(true,c));
+   const top=xd=>{const u=(xd-1000)/1000;return 318-140*u*u;}, bot=xd=>{const u=(xd-1000)/1000;return 468-48*u*u;};
+   const aisles=[[960,1045],[560,650],[1355,1445]];
+   const people=[];const rows=7;
+   for(let r=0;r<rows;r++){const f=r/(rows-1);                       // 0 = back row, 1 = front row
+     for(let xd=250;xd<1800;xd+=30+rnd()*12){if(aisles.some(([a,b])=>xd>a&&xd<b))continue;if(rnd()<0.18)continue;
+       const yd=top(xd)+(bot(xd)-top(xd))*(0.16+0.8*f);const size=(30+14*f);const shirt=Math.floor(rnd()*SHIRTS.length);
+       const m=new THREE.Mesh(new THREE.PlaneGeometry(size*0.66*W/1600,size*W/1600),new THREE.MeshBasicMaterial({map:SIT[shirt],transparent:true,depthWrite:false,color:0xb8c4dd}));
+       const [x,y]=px(xd*0.8,yd*0.794);m.position.set(x,y+size*W/1600*0.3,0);m.renderOrder=1+r;scene.add(m);
+       people.push({m,x,y,xd,shirt,ph:rnd()*6.28,size:size*W/1600});}}
+   // falling snow + drifting green mist
+   const n=180;const snow=points(n,3,0xffffff,{opacity:0.7});const sa=snow.geometry.attributes.position.array;
+   for(let i=0;i<n;i++){sa[i*3]=(rnd()-0.5)*W;sa[i*3+1]=(rnd()-0.5)*H;}
+   const mist=[];for(let i=0;i<7;i++){const p=points(1,160,i%2?0x7a4dff:0x3dff9a,{add:true,opacity:0.07});const [x,y]=px(200+i*200,690);
+     p.geometry.attributes.position.array.set([x,y,0]);mist.push({p,x0:x,y,v:6+rnd()*8});}
+   // demo timeline: section cheer (correct answer), boo (wrong), whole arena (PERFECT)
+   const cheerL=[1.0,2.4], boo=[2.9,3.9], perfect=[4.5,6.8];
+   return (t,dt)=>{torch.material.opacity=0.45+0.18*Math.sin(t*9.1)+0.1*Math.sin(t*23.3);
+     dna.material.opacity=0.35+0.3*(0.5+0.5*Math.sin(t*2.2));
+     const inC=t>cheerL[0]&&t<cheerL[1], inB=t>boo[0]&&t<boo[1], inP=t>perfect[0]&&t<perfect[1];
+     for(const q of people){let up=false,dy=Math.sin(t*1.5+q.ph)*0.4,rot=0;
+       if(inC&&q.xd<960){up=true;dy=4+Math.abs(Math.sin(t*9+q.ph))*q.size*0.25;}
+       if(inB){rot=Math.sin(t*14+q.ph)*0.18;dy-=1;}
+       if(inP){up=true;dy=4+Math.max(0,Math.sin(t*8-q.xd*0.01))*q.size*0.35;}
+       q.m.material.map=up?UP[q.shirt]:SIT[q.shirt];q.m.position.y=q.y+dy;q.m.rotation.z=rot;}
+     for(let i=0;i<n;i++){sa[i*3+1]-=30*dt;sa[i*3]+=Math.sin(t+i)*8*dt;if(sa[i*3+1]<-H/2){sa[i*3+1]=H/2;sa[i*3]=(rnd()-0.5)*W;}}
+     snow.geometry.attributes.position.needsUpdate=true;
+     for(const mi of mist){const a=mi.p.geometry.attributes.position.array;a[0]=mi.x0+Math.sin(t*0.6+mi.v)*30;mi.p.geometry.attributes.position.needsUpdate=true;}};},
  async fire(){quad(await tex('/assets/arenas/fire.webp'));
    const glow=quad(await tex('/assets/arenas/fire_glow.webp'),{blending:THREE.AdditiveBlending,opacity:0.5});
    const [cx,cy]=px(786,206);
