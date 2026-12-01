@@ -3,7 +3,8 @@
 
 import { socket } from './socket.js';
 import * as Multiplayer from './multiplayer.js';
-import { buildRig } from './game/rigSplit.js';
+import { buildRig, applyPose } from './game/rigSplit.js';
+import { getRiggedIdlePose } from './game/player.js';
 
 // Outfits whose card preview is the drawing-derived rigged model
 // (docs/AG_NHAN_VAT_3D.md section 4) instead of the old idle .glb.
@@ -409,8 +410,12 @@ function loadRiggedPreviewModel(key) {
         return resolve();
       }
       // buildRig already normalises height to 3.2 and centres feet at y=0,
-      // same convention as the old pivot above — left at rest pose (== idle).
+      // same convention as the old pivot above. Apply the real idle pose
+      // (fire's is a stance now, not the model's raw rest pose — doc
+      // AG_DON_DANH_V2.md section 2a).
       const r = buildRig(gltf.scene, rigJson, 3.2);
+      const idle = getRiggedIdlePose(key);
+      applyPose(r, idle, idle, 0);
       r.root.visible = false;
       VIEW.scene.add(r.root);
       VIEW.models.set(key, r.root);
