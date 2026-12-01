@@ -1,3 +1,4 @@
+import * as Backdrops from './backdrops.js';
 // ─────────────────────────────────────────────────────────────────────────────
 // Three Rich Thematic Arenas: Thunder Cloud Sanctuary, Frost, and Fire
 // ─────────────────────────────────────────────────────────────────────────────
@@ -118,6 +119,27 @@ export function setArenaTheme(element) {
   } else {
     _applyThunderTheme();
   }
+
+  // Arenas with an animated 2D picture: keep the theme's lights for the fighters,
+  // hide the 3D floor and scenery, and draw the picture behind everything.
+  if (Backdrops.hasBackdrop(currentElement)) {
+    _useBackdrop();
+  } else {
+    Backdrops.setBackdrop(null);
+  }
+}
+
+function _useBackdrop() {
+  while (sceneryGroup.children.length) sceneryGroup.remove(sceneryGroup.children[0]);
+  flameParticles = []; emberParticles = []; snowflakeParticles = []; cloudClusters = [];
+  lightningRods = []; circuitLines = []; runeCracks = []; lavaCracks = [];
+  dnaHelices = []; bubbleParticles = []; floatingCells = []; labGlowLines = [];
+  if (floorMesh) floorMesh.visible = false;
+  if (trimMesh) trimMesh.visible = false;
+  if (backWallMesh) backWallMesh.visible = false;
+  sceneRef.background = null;
+  sceneRef.fog = null;
+  Backdrops.setBackdrop(currentElement);
 }
 
 /**
