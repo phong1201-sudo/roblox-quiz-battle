@@ -129,6 +129,7 @@ function _pickDistinct(shuffled, count, textOf = q => q.question || q.text) {
   for (const q of shuffled) {
     if (picked.length >= count) break;
     const g = _bigrams(textOf(q));
+    if (q.group && picked.some(p => p.q.group === q.group)) { held.push(q); continue; }
     if (picked.some(p => _similarity(p.g, g) >= LOOKALIKE)) { held.push(q); continue; }
     picked.push({ q, g });
   }
@@ -176,6 +177,7 @@ function _normalise(q, i) {
     batchLabel:   q.batchLabel || '',
     subject:      q.subject || '',
     explanation:  explanationOf(q),
+    group:        q.group || '',   // same-knowledge questions: at most one per match
   };
 }
 
