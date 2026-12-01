@@ -60,7 +60,11 @@ function parseText(rawText) {
   //    single-line quizzes parse identically to multi-line ones.
   //    Handles no-space (A.Nước), upper+lower, all separator styles.
   // Guard: letter must not be immediately preceded by a digit (avoids "1.A" in answer keys)
-  const OPTION_SEP = /(?<!\d)(\*?\s*[\[(]?\b([A-Da-d])[.\]):])(?=\S|\s)/g;
+  // The letter must stand on its own (start of text, after a space or "*", or after a
+  // "(" / "[" that itself follows a space): m(B) is not an option.
+  // JS \b treats accented letters and symbols as non-word, so "khác.", "trước)" or
+  // "37 °C)" used to be cut as an option "c."/"C)".
+  const OPTION_SEP = /(?<!\d)(\*?\s*[\[(]?(?<=^|[\s*]|(?:^|[\s*])[\[(])([A-Da-d])[.\]):])(?=\S|\s)/gu;
   text = text.replace(OPTION_SEP, (match, full, letter) => '\n' + full + ' ');
 
   // ── Question-start regex ─────────────────────────────────────────────────
