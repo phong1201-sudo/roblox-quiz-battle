@@ -392,6 +392,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const isVictory = (data.verdict !== 'DEFEAT' || data.mode === 'pvp');
+        if (data.verdict === 'PERFECT') { try { window.__arenaReact?.('perfect'); } catch (e) {} }
         const showVictoryScreen = () => {
             // Stop battle BGM and play Victory fanfare once — DO NOT auto-chain to lobby
             try {

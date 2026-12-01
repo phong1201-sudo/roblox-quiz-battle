@@ -837,6 +837,7 @@ export function finishSinglePlayerMatch() {
   } catch(e) {}
 
   if (verdict === 'PERFECT') {
+    try { window.__arenaReact?.('perfect'); } catch (e) {}
     if (window.gameState.bossElement === 'mutant') {
       // The special boss gives a phone-time card instead of outfit pieces
       const gs = window.gameState;

@@ -395,6 +395,7 @@ function explainAndRecord(data) {
     correctIndex: correctIdx, chosenIndex: chosenIdx, correct: isCorrect,
   });
   const saved = reported && !isCorrect;
+  try { window.__arenaReact?.(isCorrect ? 'correct' : 'wrong'); } catch (e) { /* no crowd here */ }
   const isSingle = Boolean(currentState && currentState.isSinglePlayer);
   explanationGate = Notebook.showExplanation({
     isCorrect,

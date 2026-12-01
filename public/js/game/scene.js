@@ -1,4 +1,5 @@
 import * as Arena         from './arena.js';
+import * as Backdrops     from './backdrops.js';
 import * as Player        from './player.js';
 import * as PlayerManager from './playerManager.js';
 import * as AnswerPads    from './answerPads.js';
@@ -82,6 +83,7 @@ export function initScene(canvas) {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(W, H);
+  Backdrops.resize(W, H);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type    = THREE.PCFSoftShadowMap;
 
@@ -470,6 +472,7 @@ export function onWindowResize() {
   camera.aspect = W / H;
   camera.updateProjectionMatrix();
   renderer.setSize(W, H);
+  Backdrops.resize(W, H);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -502,6 +505,7 @@ export function getCombatTimeScale() {
 // ─────────────────────────────────────────────────────────────────────────────
 // RENDER LOOP
 // ─────────────────────────────────────────────────────────────────────────────
+const _feet = new THREE.Vector3();
 function animate(time) {
   requestAnimationFrame(animate);
   if (typeof TWEEN !== 'undefined' && TWEEN.update) {
@@ -531,7 +535,18 @@ function animate(time) {
       camera.lookAt(ARENA_CENTER);
     }
     if (renderer && scene && camera) {
-      renderer.render(scene, camera);
+      if (Backdrops.isActive()) {
+        // 2D animated arena picture first, then the 3D fighters on top of it
+        _feet.set(0, 0, 0).project(camera);
+        renderer.autoClear = false;
+        renderer.clear();
+        Backdrops.render(renderer, dt, _feet.y);
+        renderer.clearDepth();
+        renderer.render(scene, camera);
+      } else {
+        renderer.autoClear = true;
+        renderer.render(scene, camera);
+      }
     }
   } catch (err) {
     console.error("Render loop error:", err);
