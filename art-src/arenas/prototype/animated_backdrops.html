@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head><body>
+<script>
+// Animated 2D backdrops: picture + moving layers drawn by code.
+const W=800,H=446;const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);document.body.appendChild(R.domElement);
+R.outputEncoding=THREE.sRGBEncoding;
+const scene=new THREE.Scene();const cam=new THREE.OrthographicCamera(-W/2,W/2,H/2,-H/2,-10,10);
+const TL=new THREE.TextureLoader();
+const tex=async(u)=>{const t=await TL.loadAsync(u);t.encoding=THREE.sRGBEncoding;return t;};
+const quad=(t,o={})=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,...o}));scene.add(m);return m;};
+const px=(x,y)=>[x/1600*W-W/2, H/2-y/893*H];      // backdrop pixel -> screen
+let rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+function points(n,size,color,opts={}){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(n*3),3));
+  const m=new THREE.PointsMaterial({size,color,transparent:true,opacity:opts.opacity??1,depthWrite:false,blending:opts.add?THREE.AdditiveBlending:THREE.NormalBlending,map:dot()});
+  const p=new THREE.Points(g,m);scene.add(p);return p;}
+let _dot;function dot(){if(_dot)return _dot;const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
+  const gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(0.4,'rgba(255,255,255,0.8)');gr.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=gr;x.fillRect(0,0,64,64);return _dot=new THREE.CanvasTexture(c);}
+const ARENAS={
+ async frost(){quad(await tex('/assets/arenas/frost.webp'));
+   // three depths of snow, drifting with a light wind
+   const layers=[[260,3,0.55,22],[160,5,0.8,40],[60,8,0.95,70]].map(([n,s,o,v])=>{const p=points(n,s,0xffffff,{opacity:o});
+     const a=p.geometry.attributes.position.array;const st=[];for(let i=0;i<n;i++){a[i*3]=(rnd()-0.5)*W;a[i*3+1]=(rnd()-0.5)*H;st.push(rnd()*6.28);}return {p,a,st,v,n};});
+   return (t,dt)=>{for(const L of layers){for(let i=0;i<L.n;i++){L.a[i*3+1]-=L.v*dt;L.a[i*3]+=(Math.sin(t*1.3+L.st[i])*12+L.v*0.35)*dt;
+       if(L.a[i*3+1]<-H/2){L.a[i*3+1]=H/2;L.a[i*3]=(rnd()-0.5)*W;} if(L.a[i*3]>W/2)L.a[i*3]-=W;}
+     L.p.geometry.attributes.position.needsUpdate=true;}};},
+ async thunder(){quad(await tex('/assets/arenas/thunder.webp'));
+   const bt=await tex('/assets/arenas/thunder_bolts.webp');
+   // the picture's own lightning, split left / right so they strike independently
+   const mk=(side)=>{const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+       uniforms:{map:{value:bt},k:{value:0},side:{value:side}},
+       vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+       fragmentShader:'uniform sampler2D map;uniform float k,side;varying vec2 vUv;void main(){vec4 c=texture2D(map,vUv);float s=side<0.5?step(vUv.x,0.5):step(0.5,vUv.x);gl_FragColor=vec4(c.rgb*1.6*k*s,c.a*k*s);}'});
+     const q=new THREE.Mesh(new THREE.PlaneGeometry(W,H),m);scene.add(q);return m;};
+   const L=mk(0),Rr=mk(1);
+   const flash=quad(null,{color:0xbfd4ff,opacity:0,blending:THREE.AdditiveBlending});
+   // rain streaks
+   const n=320;const g=new THREE.BufferGeometry();const a=new Float32Array(n*6);
+   for(let i=0;i<n;i++){const x=(rnd()-0.5)*W,y=(rnd()-0.5)*H;a.set([x,y,0,x-4,y-18,0],i*6);}
+   g.setAttribute('position',new THREE.BufferAttribute(a,3));scene.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xaabbe0,transparent:true,opacity:0.35})));
+   // strike schedule: a few strikes, each = quick double flicker
+   const strikes=[[0.5,0],[1.6,1],[2.3,0],[2.45,1],[3.4,1]];
+   const env=(t,t0)=>{const d=t-t0;if(d<0||d>0.45)return 0;return d<0.06?1:d<0.1?0.25:d<0.16?0.9:Math.max(0,1-(d-0.16)/0.29);};
+   return (t,dt)=>{let l=0,r=0;for(const [t0,s] of strikes){const e=env(t,t0);if(s===0)l=Math.max(l,e);else r=Math.max(r,e);}
+     L.uniforms.k.value=l;Rr.uniforms.k.value=r;flash.material.opacity=Math.max(l,r)*0.18;
+     for(let i=0;i<n;i++){a[i*6+1]-=620*dt;a[i*6+4]-=620*dt;a[i*6]-=120*dt;a[i*6+3]-=120*dt;
+       if(a[i*6+4]<-H/2){const x=(rnd()-0.5)*W+60;a.set([x,H/2,0,x-4,H/2-18,0],i*6);}}
+     g.attributes.position.needsUpdate=true;};},
+ async fire(){quad(await tex('/assets/arenas/fire.webp'));
+   const glow=quad(await tex('/assets/arenas/fire_glow.webp'),{blending:THREE.AdditiveBlending,opacity:0.5});
+   const [cx,cy]=px(786,206);
+   // eruption: flare at the crater + a fountain of lava bombs
+   const flare=points(1,90,0xffb040,{add:true,opacity:0});flare.geometry.attributes.position.array.set([cx,cy+6,0]);
+   const n=140;const bombs=points(n,7,0xffa030,{add:true});const ba=bombs.geometry.attributes.position.array;const bv=[];
+   for(let i=0;i<n;i++){ba[i*3+1]=-9999;bv.push([0,0,0]);}
+   const erupt=[0.4,2.2];
+   // embers rising everywhere
+   const m=120;const emb=points(m,4,0xff7a20,{add:true,opacity:0.9});const ea=emb.geometry.attributes.position.array;
+   for(let i=0;i<m;i++){ea[i*3]=(rnd()-0.5)*W;ea[i*3+1]=(rnd()-0.5)*H;}
+   let fired=new Set();
+   return (t,dt)=>{glow.material.opacity=0.45+0.25*Math.sin(t*3.1)+0.12*Math.sin(t*11.7);
+     let f=0;for(const t0 of erupt){const d=t-t0;if(d>=0&&d<1.2)f=Math.max(f,d<0.15?d/0.15:1-(d-0.15)/1.05);
+       if(d>=0&&!fired.has(t0)){fired.add(t0);for(let i=0;i<n;i++){ba[i*3]=cx+(rnd()-0.5)*14;ba[i*3+1]=cy;bv[i]=[(rnd()-0.5)*190,140+rnd()*230,1];}}}
+     flare.material.opacity=f;flare.material.size=90+f*120;glow.material.opacity+=f*0.5;
+     for(let i=0;i<n;i++){if(!bv[i][2])continue;bv[i][1]-=330*dt;ba[i*3]+=bv[i][0]*dt;ba[i*3+1]+=bv[i][1]*dt;if(ba[i*3+1]<cy-200){bv[i][2]=0;ba[i*3+1]=-9999;}}
+     bombs.geometry.attributes.position.needsUpdate=true;
+     for(let i=0;i<m;i++){ea[i*3+1]+=(40+(i%7)*9)*dt;ea[i*3]+=Math.sin(t*2+i)*15*dt;if(ea[i*3+1]>H/2){ea[i*3+1]=-H/2;ea[i*3]=(rnd()-0.5)*W;}}
+     emb.geometry.attributes.position.needsUpdate=true;};},
+};
+window.__run=async(name,secs=3.6,fps=25)=>{const step=await ARENAS[name]();const out=[];const dt=1/fps;
+  for(let t=0;t<secs;t+=dt){step(t,dt);R.render(scene,cam);out.push(R.domElement.toDataURL('image/jpeg',0.85));}return out;};
+window.__ready=true;
+</script></body></html>
