@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="/v/build/three.min.js"></script><script src="/v/examples/js/loaders/GLTFLoader.js"></script><script src="/v/examples/js/loaders/DRACOLoader.js"></script></head><body>
+<script type="module">
+import { MeshoptSimplifier as MS } from './meshopt_simplifier.js';
+const b64=(ta)=>{const u=new Uint8Array(ta.buffer,ta.byteOffset,ta.byteLength);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);};
+window.__decimate=async(name,targetTris,err)=>{await MS.ready;
+  const L=new THREE.GLTFLoader();const D=new THREE.DRACOLoader();D.setDecoderPath('/v/examples/js/libs/draco/');L.setDRACOLoader(D);
+  const g=await L.loadAsync(name+'.glb');let mesh;g.scene.traverse(o=>{if(o.isMesh)mesh=o;});
+  const geo=mesh.geometry;const pos=geo.attributes.position.array,nor=geo.attributes.normal.array,uv=geo.attributes.uv.array;
+  let idx=geo.index?new Uint32Array(geo.index.array):Uint32Array.from({length:pos.length/3},(_,i)=>i);
+  const nv=pos.length/3;
+  // attributes: uv (weight high) + normal (low) so texture seams stay put
+  const attr=new Float32Array(nv*5);for(let i=0;i<nv;i++){attr[i*5]=uv[i*2];attr[i*5+1]=uv[i*2+1];attr[i*5+2]=nor[i*3];attr[i*5+3]=nor[i*3+1];attr[i*5+4]=nor[i*3+2];}
+  const t0=performance.now();
+  const [ni,e]=MS.simplifyWithAttributes(idx,pos,3,attr,5,[1,1,0.3,0.3,0.3],null,targetTris*3,err,[]);
+  const ms=performance.now()-t0;
+  const [remap,unique]=MS.compactMesh(ni);           // ni rewritten to the compact vertex numbering
+  const P=new Float32Array(unique*3),N=new Float32Array(unique*3),U=new Float32Array(unique*2);
+  for(let i=0;i<nv;i++){const r=remap[i];if(r===0xffffffff||r>=unique)continue;P.set(pos.subarray(i*3,i*3+3),r*3);N.set(nor.subarray(i*3,i*3+3),r*3);U.set(uv.subarray(i*2,i*2+2),r*2);}
+  return {tris:ni.length/3,verts:unique,origTris:idx.length/3,err:e,ms,P:b64(P),N:b64(N),U:b64(U),I:b64(unique<65536?new Uint16Array(ni):ni),i16:unique<65536};
+};
+window.__ready=true;
+</script></body></html>
