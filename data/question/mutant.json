@@ -12,7 +12,8 @@
     "subject": "Sinh học chuyên",
     "explanation": "Ribôxôm tổng hợp prôtêin; ti thể giải phóng năng lượng, Gôngi hoàn thiện và phân phối sản phẩm, trung thể tham gia phân chia tế bào.",
     "batch": 1,
-    "batchLabel": "Ôn tập HSG Sinh 8"
+    "batchLabel": "Ôn tập HSG Sinh 8",
+    "group": "ribosome"
   },
   {
     "id": 2,
@@ -42,7 +43,8 @@
     "subject": "Sinh học chuyên",
     "explanation": "Tế bào động vật có trung thể và dự trữ glicôgen; tế bào thực vật có vách xenlulôzơ, lục lạp, không bào lớn và dự trữ tinh bột.",
     "batch": 1,
-    "batchLabel": "Ôn tập HSG Sinh 8"
+    "batchLabel": "Ôn tập HSG Sinh 8",
+    "group": "te-bao-dv-tv"
   },
   {
     "id": 4,
@@ -57,7 +59,8 @@
     "subject": "Sinh học chuyên",
     "explanation": "Cơ vân: nhiều nhân sát màng, có vân ngang, co theo ý muốn. Cơ trơn: 1 nhân, không vân. Cơ tim: nhiều nhân ở giữa, có vân, không theo ý muốn.",
     "batch": 1,
-    "batchLabel": "Ôn tập HSG Sinh 8"
+    "batchLabel": "Ôn tập HSG Sinh 8",
+    "group": "co-van"
   },
   {
     "id": 5,
@@ -72,7 +75,8 @@
     "subject": "Sinh học chuyên",
     "explanation": "Môi trường ngoài đặc hơn nên nước đi ra khỏi tế bào: tế bào co nguyên sinh và khí khổng đóng lại. Thêm nước cất thì phản co nguyên sinh.",
     "batch": 1,
-    "batchLabel": "Ôn tập HSG Sinh 8"
+    "batchLabel": "Ôn tập HSG Sinh 8",
+    "group": "co-nguyen-sinh"
   },
   {
     "id": 6,
@@ -87,7 +91,8 @@
     "subject": "Sinh học chuyên",
     "explanation": "Catalaza phân giải H₂O₂ thành O₂ và nước (sủi bọt). Đun sôi làm enzim biến tính nên không còn phản ứng.",
     "batch": 1,
-    "batchLabel": "Ôn tập HSG Sinh 8"
+    "batchLabel": "Ôn tập HSG Sinh 8",
+    "group": "catalaza"
   },
   {
     "id": 7,
@@ -102,7 +107,8 @@
     "subject": "Sinh học chuyên",
     "explanation": "Xương người lớn có khoảng 1/3 chất hữu cơ (làm xương mềm dẻo) và 2/3 chất vô cơ (làm xương cứng chắc).",
     "batch": 1,
-    "batchLabel": "Ôn tập HSG Sinh 8"
+    "batchLabel": "Ôn tập HSG Sinh 8",
+    "group": "xuong-ti-le"
   },
   {
     "id": 8,
@@ -132,7 +138,8 @@
     "subject": "Sinh học chuyên",
     "explanation": "Xương to ra nhờ màng xương, dài ra nhờ sụn tăng trưởng. Người trưởng thành sụn này không còn hóa xương nên không cao thêm.",
     "batch": 1,
-    "batchLabel": "Ôn tập HSG Sinh 8"
+    "batchLabel": "Ôn tập HSG Sinh 8",
+    "group": "xuong-dai"
   },
   {
     "id": 10,
@@ -748,5 +755,766 @@
     "explanation": "Hoocmôn không đặc trưng cho loài nên có thể dùng hoocmôn của loài này cho loài khác.",
     "batch": 1,
     "batchLabel": "Ôn tập HSG Sinh 8"
+  },
+  {
+    "id": 51,
+    "question": "Hệ cơ quan nào sau đây có chức năng vận chuyển chất dinh dưỡng, oxi tới các tế bào và vận chuyển chất thải, CO₂ từ tế bào tới cơ quan bài tiết?",
+    "options": [
+      "Hệ hô hấp",
+      "Hệ tiêu hóa",
+      "Hệ tuần hoàn",
+      "Hệ bài tiết"
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Hệ tuần hoàn gồm tim và hệ mạch có chức năng vận chuyển chất dinh dưỡng, oxi tới các tế bào và vận chuyển chất thải, CO₂ từ tế bào tới cơ quan bài tiết.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 52,
+    "question": "Cơ quan nào sau đây KHÔNG thuộc hệ bài tiết?",
+    "options": [
+      "Thận",
+      "Ống dẫn nước tiểu",
+      "Phổi",
+      "Bóng đái"
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Hệ bài tiết gồm thận, ống dẫn nước tiểu và bóng đái. Phổi thuộc hệ hô hấp (mặc dù phổi cũng thải CO₂ nhưng không được xếp vào hệ bài tiết theo cấu trúc cơ quan).",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 53,
+    "question": "Chức năng của mô biểu bì là gì?",
+    "options": [
+      "Co dãn, tạo sự chuyển động.",
+      "Bảo vệ, hấp thụ, bài tiết.",
+      "Nâng đỡ, bảo vệ nội quan.",
+      "Tiếp nhận và xử lí thông tin."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Mô biểu bì gồm các tế bào xếp sát nhau, phủ ngoài cơ thể hoặc lót trong các cơ quan rỗng, có chức năng bảo vệ (da), hấp thụ (niêm mạc ruột), bài tiết (ống dẫn chất tiết).",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 54,
+    "question": "Đặc điểm nào sau đây đúng với tế bào nhân sơ?",
+    "options": [
+      "Nhân hoàn chỉnh, có màng bao bọc.",
+      "Có hệ thống màng nội bào chia tế bào thành nhiều xoang.",
+      "Nhân chưa hoàn chỉnh (không có màng), chưa có màng nội bào.",
+      "Kích thước lớn, cấu tạo phức tạp."
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Tế bào nhân sơ có nhân chưa hoàn chỉnh (chỉ là vùng nhân không có màng), chưa có màng nội bào, bào quan không có màng bao bọc. Kích thước rất nhỏ (1–5 µm).",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2",
+    "group": "nhan-so"
+  },
+  {
+    "id": 55,
+    "question": "Điểm khác biệt cơ bản giữa tế bào thực vật và tế bào động vật là:",
+    "options": [
+      "Tế bào thực vật có trung thể, tế bào động vật không có.",
+      "Tế bào thực vật dự trữ glicogen, tế bào động vật dự trữ tinh bột.",
+      "Tế bào thực vật có vách xenlulôzơ và lục lạp, tế bào động vật không có.",
+      "Tế bào thực vật dị dưỡng, tế bào động vật tự dưỡng."
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Tế bào thực vật có vách xenlulôzơ và lục lạp (tự dưỡng, dự trữ tinh bột), tế bào động vật không có vách xenlulôzơ và lục lạp (dị dưỡng, dự trữ glicogen, có trung thể).",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2",
+    "group": "te-bao-dv-tv"
+  },
+  {
+    "id": 56,
+    "question": "Trong thí nghiệm co nguyên sinh, khi cho dung dịch muối vào tiêu bản, hiện tượng gì xảy ra?",
+    "options": [
+      "Môi trường ngoài nhược trương, nước thấm vào tế bào làm tế bào trương lên.",
+      "Môi trường ngoài ưu trương, nước thấm từ tế bào ra ngoài làm màng sinh chất tách khỏi thành tế bào.",
+      "Môi trường ngoài đẳng trương, tế bào giữ nguyên hình dạng.",
+      "Khí khổng mở ra do tế bào no nước."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Dung dịch muối tạo môi trường ưu trương, nước từ trong tế bào thấm ra ngoài làm tế bào mất nước, màng sinh chất tách khỏi thành tế bào (co nguyên sinh) và khí khổng đóng lại.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2",
+    "group": "co-nguyen-sinh"
+  },
+  {
+    "id": 57,
+    "question": "Khi tế bào mất nước, hiện tượng gì sẽ xảy ra với khí khổng?",
+    "options": [
+      "Khí khổng mở ra.",
+      "Khí khổng đóng lại.",
+      "Khí khổng giữ nguyên trạng thái.",
+      "Khí khổng mở to hơn bình thường."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Lỗ khí đóng hay mở phụ thuộc vào lượng nước trong tế bào. Tế bào no nước (trương nước) → lỗ khí mở; tế bào mất nước → lỗ khí đóng.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 58,
+    "question": "Trong thí nghiệm về enzim catalaza ở khoai tây, tại sao lát khoai tây luộc chín lại không có hiện tượng sủi bọt khí khi nhỏ H₂O₂?",
+    "options": [
+      "Vì khoai tây chín không còn cơ chất H₂O₂.",
+      "Vì enzim catalaza đã bị biến tính và bất hoạt do nhiệt độ cao.",
+      "Vì nhiệt độ cao làm tăng hoạt tính của enzim.",
+      "Vì khoai tây chín không có nước."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Enzim catalaza có trong khoai tây sống phân giải H₂O₂ thành O₂ và nước gây sủi bọt. Khi luộc chín, enzim bị biến tính, bất hoạt do nhiệt độ cao nên không còn phản ứng.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2",
+    "group": "catalaza"
+  },
+  {
+    "id": 59,
+    "question": "Trong thí nghiệm tách chiết ADN từ gan gà, nước rửa chén có vai trò gì?",
+    "options": [
+      "Phá hủy protein histon.",
+      "Phá vỡ màng tế bào và màng nhân.",
+      "Kết tủa ADN.",
+      "Tạo môi trường axit."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Nước rửa chén (xà phòng) tạo môi trường kiềm phân giải photpholipit - thành phần chính của màng tế bào và màng nhân, giúp giải phóng ADN ra khỏi tế bào.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2",
+    "group": "xa-phong"
+  },
+  {
+    "id": 60,
+    "question": "Đặc điểm nào sau đây là của pha lũy thừa trong nuôi cấy không liên tục?",
+    "options": [
+      "Vi khuẩn thích nghi với môi trường, số lượng tế bào chưa tăng.",
+      "Vi khuẩn sinh trưởng với tốc độ lớn nhất và không đổi, số lượng tế bào tăng rất nhanh.",
+      "Số lượng vi khuẩn đạt cực đại và không đổi theo thời gian.",
+      "Số lượng tế bào giảm dần do chất dinh dưỡng cạn kiệt."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Pha lũy thừa (pha log) là pha vi khuẩn sinh trưởng với tốc độ lớn nhất và không đổi, số lượng tế bào trong quần thể tăng rất nhanh.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 61,
+    "question": "Cơ thể người gồm mấy phần chính?",
+    "options": [
+      "2 phần: Đầu và thân.",
+      "2 phần: Thân và tay chân.",
+      "3 phần: Đầu, thân, tay chân.",
+      "4 phần: Đầu, cổ, thân, tay chân."
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Cơ thể gồm 3 phần chính: đầu, thân, tay chân. Cơ thể được da bao bọc, trên da có các sản phẩm như lông, móng, tóc.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 62,
+    "question": "Khoang ngực của cơ thể người chứa những cơ quan nào?",
+    "options": [
+      "Dạ dày, ruột, gan.",
+      "Gan, tụy, thận.",
+      "Tim, phổi.",
+      "Bóng đái, cơ quan sinh sản."
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Khoang ngực chứa tim và phổi. Khoang bụng chứa dạ dày, ruột, gan, tụy, thận, bóng đái, cơ quan sinh sản.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 63,
+    "question": "Thành phần hóa học nào sau đây là chất hữu cơ của tế bào?",
+    "options": [
+      "Muối khoáng chứa Ca, K, Na.",
+      "Protein, gluxit, lipit, axit nucleic.",
+      "Nước và muối khoáng.",
+      "Vitamin và chất khoáng."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Chất hữu cơ gồm: Protein, gluxit, lipit, axit nucleic. Chất vô cơ gồm các loại muối khoáng chứa Ca, K, Na, Mg, Fe, Cu...",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 64,
+    "question": "Loại axit nucleic nào sau đây thực hiện chức năng di truyền?",
+    "options": [
+      "Chỉ có ADN.",
+      "Chỉ có ARN.",
+      "Cả ADN và ARN.",
+      "Protein."
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Axit nucleic (ADN, ARN) đều thực hiện chức năng di truyền. ADN lưu giữ thông tin di truyền, ARN truyền đạt và dịch mã thông tin di truyền.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 65,
+    "question": "Mô nào sau đây có các tế bào nằm rải rác trong chất nền và chức năng do chất nền trực tiếp thực hiện?",
+    "options": [
+      "Mô biểu bì.",
+      "Mô liên kết.",
+      "Mô cơ.",
+      "Mô thần kinh."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Mô liên kết gồm các tế bào nằm rải rác trong chất nền. Chức năng của mô do chất nền trực tiếp thực hiện như nâng đỡ, bảo vệ, dinh dưỡng, vận chuyển.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 66,
+    "question": "Loại mô cơ nào có tế bào có nhiều nhân, ở phía ngoài sát màng và có vân ngang?",
+    "options": [
+      "Mô cơ vân.",
+      "Mô cơ trơn.",
+      "Mô cơ tim.",
+      "Mô cơ trơn và mô cơ tim."
+    ],
+    "answer": 0,
+    "subject": "Sinh học chuyên",
+    "explanation": "Mô cơ vân có tế bào dạng sợi, nhiều nhân nằm sát màng, có vân ngang, hoạt động theo ý muốn. Mô cơ trơn có 1 nhân ở giữa, không vân. Mô cơ tim có nhiều nhân ở giữa, có vân, hoạt động không theo ý muốn.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2",
+    "group": "co-van"
+  },
+  {
+    "id": 67,
+    "question": "Bào quan nào có chức năng tham gia hoạt động hô hấp giải phóng năng lượng?",
+    "options": [
+      "Ribôxôm.",
+      "Bộ máy Gôngi.",
+      "Ti thể.",
+      "Lưới nội chất."
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Ti thể là bào quan tham gia hoạt động hô hấp, giải phóng năng lượng cho tế bào. Ribôxôm tổng hợp protein, Gôngi phân phối sản phẩm.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 68,
+    "question": "Loại tế bào nào sau đây có nhân hoàn chỉnh?",
+    "options": [
+      "Vi khuẩn.",
+      "Tế bào động vật.",
+      "Tế bào nhân sơ.",
+      "Vi khuẩn lam."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Tế bào động vật là tế bào nhân thực, có nhân hoàn chỉnh (vật chất di truyền được bao bọc bởi màng nhân). Vi khuẩn và vi khuẩn lam là tế bào nhân sơ.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 69,
+    "question": "Trong thí nghiệm tách chiết ADN, etanol có vai trò gì?",
+    "options": [
+      "Phân hủy protein.",
+      "Phá vỡ màng tế bào.",
+      "Đẩy ADN kết tụ lại với nhau (do có ái lực với nước mạnh hơn).",
+      "Tạo môi trường kiềm."
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Etanol có ái lực với nước mạnh hơn với ADN, nó giúp tạo ra xu hướng đẩy ADN kết tụ lại với nhau trong dung dịch, giúp ADN kết tủa và dễ quan sát.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 70,
+    "question": "Nuôi cấy không liên tục là môi trường nuôi cấy:",
+    "options": [
+      "Không được bổ sung chất dinh dưỡng mới và không được lấy đi các sản phẩm chuyển hóa.",
+      "Thường xuyên bổ sung chất dinh dưỡng mới và lấy đi các sản phẩm chuyển hóa.",
+      "Chỉ bổ sung chất dinh dưỡng mới.",
+      "Chỉ lấy đi các sản phẩm chuyển hóa."
+    ],
+    "answer": 0,
+    "subject": "Sinh học chuyên",
+    "explanation": "Nuôi cấy không liên tục là môi trường nuôi cấy không được bổ sung chất dinh dưỡng mới và không được lấy đi các sản phẩm chuyển hóa vật chất. Đường cong sinh trưởng gồm 4 pha.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 71,
+    "question": "Thành phần nào của tế bào có chức năng điều khiển mọi hoạt động sống của tế bào?",
+    "options": [
+      "Màng sinh chất.",
+      "Chất tế bào.",
+      "Nhân.",
+      "Ti thể."
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Nhân tế bào điều khiển mọi hoạt động sống của tế bào, là cấu trúc quy định sự hình thành protein, có vai trò quyết định trong di truyền.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 72,
+    "question": "Trong thí nghiệm phản co nguyên sinh, khi cho thêm nước cất vào tiêu bản, hiện tượng gì xảy ra?",
+    "options": [
+      "Tế bào tiếp tục co nguyên sinh.",
+      "Nước thấm vào tế bào, tế bào trở lại trạng thái bình thường.",
+      "Màng sinh chất tách khỏi thành tế bào.",
+      "Khí khổng đóng lại."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Khi cho thêm nước cất, môi trường ngoài nhược trương, nước lại thấm vào trong tế bào, tế bào từ trạng thái co nguyên sinh trở lại trạng thái bình thường (phản co nguyên sinh) và khí khổng mở.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 73,
+    "question": "Tế bào nhân thực được đặc trưng bởi:",
+    "options": [
+      "Vùng nhân không có màng bao bọc.",
+      "Vật chất di truyền được bao bọc bởi màng nhân.",
+      "Không có bào quan có màng bao bọc.",
+      "Kích thước rất nhỏ (1–5 µm)."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Tế bào nhân thực có nhân hoàn chỉnh (vật chất di truyền được bao bọc bởi màng nhân), có hệ thống màng nội bào, bào quan có màng bao bọc, kích thước lớn và cấu tạo phức tạp.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 74,
+    "question": "Bào quan nào có chức năng tổng hợp prôtêin?",
+    "options": [
+      "Ribôxôm.",
+      "Trung thể.",
+      "Lưới nội chất.",
+      "Bộ máy Gôngi."
+    ],
+    "answer": 0,
+    "subject": "Sinh học chuyên",
+    "explanation": "Ribôxôm là nơi tổng hợp prôtêin. Trung thể tham gia phân chia tế bào, Gôngi hoàn thiện và phân phối sản phẩm.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2",
+    "group": "ribosome"
+  },
+  {
+    "id": 75,
+    "question": "Mô thần kinh gồm những loại tế bào nào?",
+    "options": [
+      "Tế bào biểu bì và tế bào đệm.",
+      "Tế bào cơ và tế bào thần kinh.",
+      "Tế bào thần kinh (nơron) và tế bào thần kinh đệm.",
+      "Tế bào sợi và tế bào thần kinh."
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Mô thần kinh gồm các tế bào thần kinh (nơron) và các tế bào thần kinh đệm, có chức năng tiếp nhận, xử lí thông tin và điều khiển hoạt động các cơ quan.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 76,
+    "question": "Bộ xương người có khoảng bao nhiêu chiếc?",
+    "options": [
+      "200 chiếc.",
+      "206 chiếc.",
+      "210 chiếc.",
+      "300 chiếc."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Bộ xương người có khoảng 206 chiếc gắn với nhau nhờ các khớp (khớp bất động, khớp bán động, khớp động).",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 77,
+    "question": "Khớp bất động có đặc điểm cấu tạo như thế nào?",
+    "options": [
+      "Diện khớp tròn và lớn, có sụn trơn bóng.",
+      "Diện khớp phẳng và hẹp.",
+      "Giữa 2 xương có hình răng cưa xếp khít với nhau.",
+      "Giữa 2 xương có bao chứa dịch khớp."
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Khớp bất động có giữa 2 xương có hình răng cưa xếp khít với nhau, không cử động được, giúp tạo thành hộp, thành khối để bảo vệ nội quan.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 78,
+    "question": "Khớp động có vai trò gì?",
+    "options": [
+      "Đảm bảo sự hoạt động linh hoạt của tay, chân phù hợp với chức năng vận động.",
+      "Tạo thành khoang bảo vệ các nội quan.",
+      "Giúp xương tạo thành hộp bảo vệ não.",
+      "Giúp cơ thể mềm dẻo trong dáng đi đứng."
+    ],
+    "answer": 0,
+    "subject": "Sinh học chuyên",
+    "explanation": "Khớp động có khả năng hoạt động rộng, chiếm phần lớn trong cơ thể, đảm bảo sự hoạt động linh hoạt của tay, chân phù hợp với chức năng vận động.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 79,
+    "question": "Xương dài ra là nhờ sự phân chia tế bào của bộ phận nào?",
+    "options": [
+      "Màng xương.",
+      "Mô xương cứng.",
+      "Sụn tăng trưởng.",
+      "Mô xương xốp."
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Xương dài ra là do sự phân chia tế bào của sụn tăng trưởng tạo thành các tế bào xương làm cho xương dài ra.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2",
+    "group": "xuong-dai"
+  },
+  {
+    "id": 80,
+    "question": "Xương to ra là nhờ sự phân chia các tế bào của bộ phận nào?",
+    "options": [
+      "Màng xương.",
+      "Sụn tăng trưởng.",
+      "Tủy đỏ.",
+      "Mô xương xốp."
+    ],
+    "answer": 0,
+    "subject": "Sinh học chuyên",
+    "explanation": "Xương to ra là nhờ sự phân chia các tế bào màng xương tạo ra những tế bào mới đẩy vào trong để hóa xương.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 81,
+    "question": "Ở người trưởng thành, xương không dài thêm nữa vì:",
+    "options": [
+      "Màng xương không còn khả năng sinh sản.",
+      "Xương đã đạt kích thước tối đa.",
+      "Sụn tăng trưởng không có khả năng hóa xương.",
+      "Tủy đỏ không còn khả năng sinh ra tế bào máu."
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Ở người trưởng thành, sụn tăng trưởng không có khả năng hóa xương nên người không cao thêm nữa.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 82,
+    "question": "Thành phần hóa học của xương ở người lớn gồm tỉ lệ nào sau đây?",
+    "options": [
+      "1/2 chất hữu cơ, 1/2 chất vô cơ.",
+      "1/3 chất hữu cơ, 2/3 chất vô cơ.",
+      "2/3 chất hữu cơ, 1/3 chất vô cơ.",
+      "1/4 chất hữu cơ, 3/4 chất vô cơ."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Ở người lớn, xương được cấu tạo bởi khoảng 1/3 chất hữu cơ, 2/3 chất vô cơ (tỉ lệ này thay đổi theo độ tuổi).",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2",
+    "group": "xuong-ti-le"
+  },
+  {
+    "id": 83,
+    "question": "Chất nào trong xương làm cho xương có tính mềm dẻo và đàn hồi?",
+    "options": [
+      "Chất vô cơ.",
+      "Chất hữu cơ.",
+      "Muối khoáng canxi.",
+      "Nước."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Chất hữu cơ làm cho xương có tính đàn hồi, mềm dẻo, chống lại các lực tác động, làm cho xương không bị giòn, bị gãy.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 84,
+    "question": "Cấu trúc nào của xương giúp xương vững chắc và nhẹ?",
+    "options": [
+      "Mô xương xốp.",
+      "Tủy đỏ.",
+      "Cấu trúc hình ống của xương dài.",
+      "Màng xương."
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Cấu trúc hình ống của xương dài giúp cho xương vững chắc và nhẹ. Thân xương dài cấu tạo bằng mô xương cứng.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 85,
+    "question": "Các nan xương trong mô xương xốp được sắp xếp như thế nào?",
+    "options": [
+      "Xếp ngẫu nhiên để chịu lực tốt.",
+      "Xếp theo hướng của áp lực mà xương phải chịu.",
+      "Xếp vòng tròn quanh tủy xương.",
+      "Xếp thành từng bó song song với trục xương."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Mô xương xốp cấu tạo bởi các nan xương xếp theo hướng của áp lực mà xương phải chịu, giúp xương có sức chịu đựng cao.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 86,
+    "question": "Tại sao nói xương là một cơ quan sống?",
+    "options": [
+      "Vì xương được cấu tạo từ các mô liên kết.",
+      "Vì trong xương có chứa tế bào xương, có đầy đủ các đặc tính sống như dinh dưỡng, lớn lên, sinh sản.",
+      "Vì xương có thể tự phục hồi khi bị gãy.",
+      "Vì xương có chứa tủy đỏ."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Xương cấu tạo bởi các phiến vôi do mô liên kết biến thành, trong chứa các tế bào xương. Tế bào xương có đầy đủ các đặc tính của sự sống: dinh dưỡng, lớn lên, hô hấp, bài tiết, sinh sản, cảm ứng.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 87,
+    "question": "Vai trò của khớp bán động là gì?",
+    "options": [
+      "Đảm bảo sự hoạt động linh hoạt của tay chân.",
+      "Giúp xương tạo thành khoang bảo vệ các nội quan và giúp cơ thể mềm dẻo trong dáng đi đứng.",
+      "Giúp xương tạo thành hộp bảo vệ não.",
+      "Không có vai trò vận động."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Khớp bán động có khả năng hoạt động hạn chế để bảo vệ các cơ quan như tim, phổi (tạo khoang ngực), ngoài ra còn giúp cơ thể mềm dẻo trong dáng đi đứng.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 88,
+    "question": "Bộ phận nào trong xương có khả năng sinh ra tế bào máu?",
+    "options": [
+      "Màng xương.",
+      "Sụn tăng trưởng.",
+      "Tủy đỏ.",
+      "Mô xương cứng."
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Tủy đỏ có khả năng sinh ra tế bào máu (ở trẻ em tủy đỏ có trong ống xương và mô xương xốp; ở người lớn chủ yếu ở mô xương xốp đầu xương). Màng xương sinh sản tạo ra mô xương.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 89,
+    "question": "Khớp nào sau đây là khớp động?",
+    "options": [
+      "Khớp xương chi.",
+      "Khớp ở cột sống.",
+      "Khớp hộp sọ.",
+      "Khớp lồng ngực."
+    ],
+    "answer": 0,
+    "subject": "Sinh học chuyên",
+    "explanation": "Khớp xương chi là khớp động (linh hoạt). Khớp ở cột sống, lồng ngực là khớp bán động. Khớp hộp sọ là khớp bất động.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 90,
+    "question": "Tại sao lứa tuổi thanh thiếu niên cần chú ý rèn luyện và giữ gìn để bộ xương phát triển cân đối?",
+    "options": [
+      "Vì ở lứa tuổi này xương đã cố định, không thể thay đổi.",
+      "Vì ở lứa tuổi này sụn tăng trưởng vẫn còn khả năng hóa xương, xương có thể phát triển cả về chiều dài và chiều ngang.",
+      "Vì ở lứa tuổi này xương đã ngừng phát triển.",
+      "Vì ở lứa tuổi này xương rất dễ bị gãy."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Ở lứa tuổi thanh thiếu niên, sụn tăng trưởng vẫn còn khả năng hóa xương nên xương có thể phát triển cả về chiều dài và chiều ngang. Do đó cần rèn luyện để có bộ xương khỏe mạnh, cân đối.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 91,
+    "question": "Chức năng của hệ vận động là gì?",
+    "options": [
+      "Tiếp nhận và biến đổi thức ăn.",
+      "Vận động cơ thể.",
+      "Trao đổi khí O₂ và CO₂.",
+      "Lọc thải các chất dư thừa."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Hệ vận động gồm cơ và xương, có chức năng vận động cơ thể, giúp cơ thể di chuyển và thực hiện các hoạt động.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 92,
+    "question": "Hệ cơ quan nào sau đây có sự phối hợp hoạt động nhờ cơ chế thần kinh và thể dịch?",
+    "options": [
+      "Chỉ hệ vận động.",
+      "Chỉ hệ tuần hoàn và hô hấp.",
+      "Tất cả các hệ cơ quan trong cơ thể.",
+      "Chỉ hệ nội tiết và thần kinh."
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Các hệ cơ quan trong cơ thể có sự phối hợp hoạt động nhờ cơ chế thần kinh và thể dịch để đảm bảo cơ thể là một khối thống nhất.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 93,
+    "question": "Tế bào nhân thực có kích thước như thế nào so với tế bào nhân sơ?",
+    "options": [
+      "Nhỏ hơn.",
+      "Lớn hơn và cấu tạo phức tạp hơn.",
+      "Bằng nhau.",
+      "Nhỏ hơn nhưng cấu tạo phức tạp hơn."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Tế bào nhân thực có kích thước lớn, cấu tạo phức tạp hơn (có hệ thống màng nội bào, bào quan có màng) so với tế bào nhân sơ (kích thước 1–5 µm, cấu tạo đơn giản).",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 94,
+    "question": "Trong thí nghiệm về enzim catalaza, cơ chất của enzim này là gì?",
+    "options": [
+      "Nước (H₂O).",
+      "H₂O₂ (nước oxi già).",
+      "Oxi (O₂).",
+      "Tinh bột."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Cơ sở khoa học: H₂O₂ + enzim catalaza → Oxi + Nước. Vậy cơ chất của enzim catalaza là H₂O₂.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 95,
+    "question": "Thí nghiệm dùng enzim bromelain trong quả dứa tươi để tách chiết ADN của gan nhằm mục đích gì?",
+    "options": [
+      "Phá vỡ màng tế bào.",
+      "Phân hủy protein histon để dễ thu ADN trần.",
+      "Kết tủa ADN.",
+      "Tạo môi trường kiềm."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Nước cốt dứa chứa enzim bromelain (và axit hữu cơ) làm biến tính và phân hủy protein trong tế bào (phân hủy protein histon) → dễ thu ADN trần.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 96,
+    "question": "Pha cân bằng trong nuôi cấy không liên tục có đặc điểm gì?",
+    "options": [
+      "Số lượng tế bào tăng nhanh nhất.",
+      "Số lượng tế bào giảm dần.",
+      "Số lượng tế bào đạt cực đại và không đổi theo thời gian (sinh bằng chết).",
+      "Vi khuẩn thích nghi với môi trường."
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Pha cân bằng: số lượng VK trong quần thể đạt cực đại và không đổi theo thời gian, do số lượng tế bào sinh ra bằng tế bào chết đi.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 97,
+    "question": "Trong thí nghiệm tách chiết ADN, xà phòng (C₁₇H₃₅COONa) có tác dụng gì?",
+    "options": [
+      "Phân hủy protein histon.",
+      "Tạo môi trường kiềm phân giải photpholipit của màng tế bào.",
+      "Kết tủa ADN.",
+      "Làm biến tính ADN."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Xà phòng (C₁₇H₃₅COONa) tạo môi trường kiềm phân giải photpholipit - thành phần chính của màng tế bào và màng nhân, giúp phá vỡ tế bào.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2",
+    "group": "xa-phong"
+  },
+  {
+    "id": 98,
+    "question": "Loại mô nào có chức năng co dãn, tạo sự chuyển động?",
+    "options": [
+      "Mô biểu bì.",
+      "Mô liên kết.",
+      "Mô cơ.",
+      "Mô thần kinh."
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Mô cơ gồm các tế bào dạng sợi, có chức năng co dãn, tạo sự chuyển động cho cơ thể và các nội quan.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
+  },
+  {
+    "id": 99,
+    "question": "Đặc điểm nào sau đây thuộc tế bào nhân sơ?",
+    "options": [
+      "Có màng nhân bao bọc vật chất di truyền.",
+      "Chưa có màng nội bào, bào quan không có màng bao bọc.",
+      "Có lục lạp để quang hợp.",
+      "Có trung thể tham gia phân bào."
+    ],
+    "answer": 1,
+    "subject": "Sinh học chuyên",
+    "explanation": "Tế bào nhân sơ có nhân chưa hoàn chỉnh (không có màng), chưa có màng nội bào, bào quan không có màng bao bọc. Kích thước 1–5 µm.",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2",
+    "group": "nhan-so"
+  },
+  {
+    "id": 100,
+    "question": "Xương có tính vững chắc và mềm dẻo là nhờ sự kết hợp của:",
+    "options": [
+      "Chất hữu cơ và nước.",
+      "Chất vô cơ và muối khoáng.",
+      "Chất hữu cơ và chất vô cơ.",
+      "Mô xương cứng và mô xương xốp."
+    ],
+    "answer": 2,
+    "subject": "Sinh học chuyên",
+    "explanation": "Xương vừa có tính vững chắc, vừa có tính mềm dẻo nhờ sự kết hợp của chất hữu cơ (làm xương mềm dẻo, đàn hồi) và chất vô cơ (làm xương cứng rắn).",
+    "batch": 2,
+    "batchLabel": "Ôn tập HSG Sinh 8 – phần 2"
   }
 ]

@@ -661,6 +661,7 @@ function pickDistinct(shuffled, count) {
   for (const q of shuffled) {
     if (picked.length >= count) break;
     const g = _bigrams(q.question);
+    if (q.group && picked.some(p => p.q.group === q.group)) { held.push(q); continue; }
     if (picked.some(p => _similar(p.g, g) >= 0.9)) { held.push(q); continue; }
     picked.push({ q, g });
   }
