@@ -752,12 +752,18 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
       setPose(poseB);
       if (outfit === 'frost') {
         fx = createFrostBeamFX(targetScene || scene);
+        // Beam starts at the orb on the STAFF TIP, not the hand/weapon-joint
+        // origin — same orbLocal trick as frost_cast_proof.html: an
+        // absolute-model-space point re-based into the weapon joint's local
+        // space by subtracting the weapon part's own pivot.
+        const weaponPivot = new THREE.Vector3(...(rigJson.parts.find(p => p.name === 'weapon')?.pivot || [0, 0, 0]));
+        const orbLocal = new THREE.Vector3(-0.25, 1.0, 0).sub(weaponPivot);
         const start = performance.now();
         const grow = () => {
           const k = Math.min(1, (performance.now() - start) / 150);
-          r.joints.weapon?.updateMatrixWorld(true);
           const wj = r.joints.weapon || r.joints.armR;
-          const from = wj.getWorldPosition(new THREE.Vector3());
+          wj.updateMatrixWorld(true);
+          const from = wj.localToWorld(orbLocal.clone());
           fx.set(from, bossHeadPos().add(new THREE.Vector3(0, -0.6, 0)), k);
           if (k < 1) requestAnimationFrame(grow); else holdBeam();
         };
@@ -768,7 +774,7 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
             const el = performance.now() - holdStart;
             const wj = r.joints.weapon || r.joints.armR;
             wj.updateMatrixWorld(true);
-            const from = wj.getWorldPosition(new THREE.Vector3());
+            const from = wj.localToWorld(orbLocal.clone());
             if (el < ATTACK.holdMs) {
               fx.set(from, bossHeadPos().add(new THREE.Vector3(0, -0.6, 0)), 1);
               requestAnimationFrame(step);

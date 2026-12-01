@@ -973,6 +973,31 @@ export function executeCombatTurn(ev, onDone) {
       triggerCinematicShot();
     }
 
+    // Rigged frost/fire/thunder (docs/AG_NHAN_VAT_3D.md): the character stays
+    // home and plays its own attack (pose + VFX travelling to the boss), so
+    // skip the old leap-and-slash choreography and 2-hit elemental follow-up
+    // entirely — the rig's own playSlash is the one hit.
+    const p1 = getFighterInstance();
+    if (p1 && p1._rig) {
+      if (isPlayerMilestone) setCombatTimeScale(1.0);
+      p1.playSlash({
+        onHit: () => {
+          try { Audio.playSlash?.(); } catch (e) {}
+          if (context.applyHit1Damage) context.applyHit1Damage();
+          const bossObj = Boss.getBossObject?.();
+          const targetPos = (bossObj && bossObj.position) ? bossObj.position : BOSS_VFX_POS;
+          Effects.spawnHitSpark(targetPos);
+          Effects.triggerShake(isPlayerMilestone ? 0.5 : 0.25, isPlayerMilestone ? 0.4 : 0.25);
+          Effects.spawnDamageNumber(targetPos, '-1 HP', '#ffee44', isPlayerMilestone ? 36 : 28);
+        },
+        onDone: () => {
+          setCombatTimeScale(1.0);
+          resetCameraToDefault(600, doneWrapper);
+        },
+      });
+      return;
+    }
+
     handleCorrectAnswer(selectedElement, isFullSet, () => {
       setCombatTimeScale(1.0);
       resetCameraToDefault(600, doneWrapper);
@@ -982,6 +1007,11 @@ export function executeCombatTurn(ev, onDone) {
   const executeBossBranch = () => {
     const bossObj = Boss.getBossObject();
     const playerObj = Player.getPlayerObject();
+    // Rigged frost/fire/thunder (docs/AG_NHAN_VAT_3D.md): plays its own
+    // playHurt/playDodge pose in place instead of the old setPlayerPose +
+    // position-tween choreography (the rig doesn't leap, it just moves joints).
+    const p1Rig = getFighterInstance();
+    const isRig = !!(p1Rig && p1Rig._rig);
     Boss.setBossPositionOverride(true);
 
     if (isBossMilestone) {
@@ -991,7 +1021,8 @@ export function executeCombatTurn(ev, onDone) {
       triggerCinematicShot(3, 2800);
 
       // Player in dodge pose trying to evade
-      Player.setPlayerPose('dodge');
+      if (isRig) p1Rig.playDodge({ onDone: () => {} });
+      else Player.setPlayerPose('dodge');
       Boss.setBossPose('angry');
 
       // Spawn ground wave / projectile creeping toward player during the 2.8s hyper slow-mo!
@@ -1037,27 +1068,7 @@ export function executeCombatTurn(ev, onDone) {
         // Full-body damage VFX upon hit (Fire: burning, Frost: frozen ice block, Thunder: lightning explosion)
         Effects.triggerPlayerHitVFX(bossElement, playerPos);
 
-        Player.setPlayerPose('hit');
-        if (playerObj && typeof TWEEN !== 'undefined') {
-          new TWEEN.Tween(playerObj.position)
-            .to({ x: -5.4, y: 0.0, z: 0.0 }, 150)
-            .easing(TWEEN.Easing.Quadratic.Out)
-            .start();
-        }
-
-        setTimeout(() => {
-          if (playerObj && typeof TWEEN !== 'undefined') {
-            new TWEEN.Tween(playerObj.position)
-              .to({ x: -4.5, y: 0.0, z: 0.0 }, 250)
-              .easing(TWEEN.Easing.Quadratic.Out)
-              .onComplete(() => {
-                Player.setPlayerPose('idle');
-              })
-              .start();
-          } else {
-            Player.setPlayerPose('idle');
-          }
-
+        const finishMilestoneHit = () => {
           Boss.setBossPositionOverride(false);
           Boss.setBossPose('idle');
           if (ev.remainingPlayerHp !== undefined && hud.updateHpBars) {
@@ -1066,7 +1077,34 @@ export function executeCombatTurn(ev, onDone) {
             hud.updateHpBars(hpMap, ev.currentBossHp);
           }
           resetCameraToDefault(500, doneWrapper);
-        }, 500);
+        };
+
+        if (isRig) {
+          p1Rig.playHurt({ onDone: finishMilestoneHit });
+        } else {
+          Player.setPlayerPose('hit');
+          if (playerObj && typeof TWEEN !== 'undefined') {
+            new TWEEN.Tween(playerObj.position)
+              .to({ x: -5.4, y: 0.0, z: 0.0 }, 150)
+              .easing(TWEEN.Easing.Quadratic.Out)
+              .start();
+          }
+
+          setTimeout(() => {
+            if (playerObj && typeof TWEEN !== 'undefined') {
+              new TWEEN.Tween(playerObj.position)
+                .to({ x: -4.5, y: 0.0, z: 0.0 }, 250)
+                .easing(TWEEN.Easing.Quadratic.Out)
+                .onComplete(() => {
+                  Player.setPlayerPose('idle');
+                })
+                .start();
+            } else {
+              Player.setPlayerPose('idle');
+            }
+            finishMilestoneHit();
+          }, 500);
+        }
 
       }, 2800);
 
@@ -1098,27 +1136,7 @@ export function executeCombatTurn(ev, onDone) {
           // Full-body damage VFX upon hit (Fire: burning, Frost: frozen ice block, Thunder: lightning explosion)
           Effects.triggerPlayerHitVFX(bossElement, playerPos);
 
-          Player.setPlayerPose('hit');
-          if (playerObj && typeof TWEEN !== 'undefined') {
-            new TWEEN.Tween(playerObj.position)
-              .to({ x: -5.2, y: 0.0, z: 0.0 }, 150)
-              .easing(TWEEN.Easing.Quadratic.Out)
-              .start();
-          }
-
-          setTimeout(() => {
-            if (playerObj && typeof TWEEN !== 'undefined') {
-              new TWEEN.Tween(playerObj.position)
-                .to({ x: -4.5, y: 0.0, z: 0.0 }, 250)
-                .easing(TWEEN.Easing.Quadratic.Out)
-                .onComplete(() => {
-                  Player.setPlayerPose('idle');
-                })
-                .start();
-            } else {
-              Player.setPlayerPose('idle');
-            }
-
+          const finishNormalHit = () => {
             if (bossObj && typeof TWEEN !== 'undefined') {
               new TWEEN.Tween(bossObj.position)
                 .to({ x: 4.5, y: 0.0, z: 0.0 }, 300)
@@ -1139,7 +1157,34 @@ export function executeCombatTurn(ev, onDone) {
               Boss.setBossPose('idle');
               resetCameraToDefault(500, doneWrapper);
             }
-          }, 500);
+          };
+
+          if (isRig) {
+            p1Rig.playHurt({ onDone: finishNormalHit });
+          } else {
+            Player.setPlayerPose('hit');
+            if (playerObj && typeof TWEEN !== 'undefined') {
+              new TWEEN.Tween(playerObj.position)
+                .to({ x: -5.2, y: 0.0, z: 0.0 }, 150)
+                .easing(TWEEN.Easing.Quadratic.Out)
+                .start();
+            }
+
+            setTimeout(() => {
+              if (playerObj && typeof TWEEN !== 'undefined') {
+                new TWEEN.Tween(playerObj.position)
+                  .to({ x: -4.5, y: 0.0, z: 0.0 }, 250)
+                  .easing(TWEEN.Easing.Quadratic.Out)
+                  .onComplete(() => {
+                    Player.setPlayerPose('idle');
+                  })
+                  .start();
+              } else {
+                Player.setPlayerPose('idle');
+              }
+              finishNormalHit();
+            }, 500);
+          }
         }, () => {});
       }, 1100);
     }
