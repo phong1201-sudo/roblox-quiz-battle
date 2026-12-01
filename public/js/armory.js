@@ -3,6 +3,11 @@
 
 import { socket } from './socket.js';
 import * as Multiplayer from './multiplayer.js';
+import { buildRig } from './game/rigSplit.js';
+
+// Outfits whose card preview is the drawing-derived rigged model
+// (docs/AG_NHAN_VAT_3D.md section 4) instead of the old idle .glb.
+const RIGGED_OUTFITS = ['frost', 'fire', 'thunder'];
 
 export const OUTFITS = [
   {
@@ -305,8 +310,15 @@ function setSlotStatus(key, msg) {
   });
 }
 
-/** Download the idle model of one outfit: /assets/character/player_<id>_idle.glb */
+/**
+ * Download the idle model of one outfit.
+ * frost/fire/thunder: the drawing-derived rigged model, cut by buildRig()
+ * and left at its rest pose (== "idle", doc section 4).
+ * default (no drawing yet): the old /assets/character/player_<id>_idle.glb.
+ */
 function loadIdleModel(key) {
+  if (RIGGED_OUTFITS.includes(key)) return loadRiggedPreviewModel(key);
+
   return new Promise((resolve) => {
     const T = getTHREE();
     const GLTFLoaderClass = T?.GLTFLoader || window.THREE?.GLTFLoader;
@@ -372,6 +384,46 @@ function loadIdleModel(key) {
         resolve();
       }
     );
+  });
+}
+
+/** Rigged frost/fire/thunder preview: /assets/characters3d/<key>.glb + .rig.json. */
+function loadRiggedPreviewModel(key) {
+  return new Promise((resolve) => {
+    const T = getTHREE();
+    const GLTFLoaderClass = T?.GLTFLoader || window.THREE?.GLTFLoader;
+    if (!GLTFLoaderClass) {
+      setSlotStatus(key, 'Chưa nạp xong thư viện 3D');
+      VIEW.requested.delete(key);
+      return resolve();
+    }
+    const loader = new GLTFLoaderClass();
+    // No Draco on these GLBs (doc section 0): no DRACOLoader needed.
+    const generation = VIEW.generation;
+    Promise.all([
+      new Promise((res, rej) => loader.load(`/assets/characters3d/${key}.glb`, res, undefined, rej)),
+      fetch(`/assets/characters3d/${key}.rig.json`).then(r => r.json()),
+    ]).then(([gltf, rigJson]) => {
+      if (generation !== VIEW.generation || !VIEW.scene) {
+        disposeObject3D(gltf.scene);
+        return resolve();
+      }
+      // buildRig already normalises height to 3.2 and centres feet at y=0,
+      // same convention as the old pivot above — left at rest pose (== idle).
+      const r = buildRig(gltf.scene, rigJson, 3.2);
+      r.root.visible = false;
+      VIEW.scene.add(r.root);
+      VIEW.models.set(key, r.root);
+      setSlotStatus(key, '');
+      resolve();
+    }).catch((err) => {
+      console.warn(`[armory] Could not load rigged model for "${key}"`, err);
+      if (generation === VIEW.generation) {
+        setSlotStatus(key, 'Không tải được mô hình 3D');
+        VIEW.requested.delete(key);
+      }
+      resolve();
+    });
   });
 }
 

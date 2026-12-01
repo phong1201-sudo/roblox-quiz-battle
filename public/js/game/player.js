@@ -1,6 +1,9 @@
 // Pure 3D GLB Character & Combat Pipeline with 4-Pose Swapping
 // Uses global window.THREE loaded via CDN
 import { playerPosesToLoad, loadPoses } from './deviceProfile.js';
+import { buildRig, aim, applyPose } from './rigSplit.js';
+import { getBossObject } from './boss.js';
+import * as Effects from './effects.js';
 
 const THREE = (typeof window !== 'undefined' && window.THREE) ? window.THREE : null;
 
@@ -54,6 +57,9 @@ export function getPlayerPose() {
 
 export function setPlayerPose(poseName = 'idle') {
   // poseName: 'idle' | 'dodge' | 'slash' | 'hit'
+  // Rigged frost/fire/thunder player 1 (doc section 1.3): redirect instead of
+  // touching the legacy pose-visibility meshes, which don't exist for it.
+  if (activeRiggedP1) { activeRiggedP1.setPose(poseName === 'slash' ? activeRiggedP1.attackPoseName : poseName); return; }
   const targetMesh = playerPoses[poseName] || playerPoses.idle;
   for (const k of ['idle', 'dodge', 'slash', 'hit']) {
     if (playerPoses[k]) {
@@ -283,6 +289,17 @@ export async function createPlayerInstance(scene, outfit = 'default', homePos = 
   const clean = (typeof outfit === 'string') ? outfit.toLowerCase().trim() : 'default';
   const activeOutfit = ['default', 'thunder', 'fire', 'frost'].includes(clean) ? clean : 'default';
 
+  // Rigged 3D character (doc AG_NHAN_VAT_3D.md section 1.2): frost/fire/thunder
+  // use the child's drawing-derived model instead of the old 4-pose GLB set.
+  // "default" keeps the legacy path below until it has its own drawing.
+  if (RIGGED_OUTFITS.includes(activeOutfit)) {
+    // Face the boss but turned 35° towards the camera so the drawing reads
+    // clearly (doc section 1.1). Mirrored for the player on the right (P2).
+    const towardCamera = homePos.x <= -4.0 ? -0.6 : 0.6;
+    const riggedInst = await createRiggedPlayerInstance(scene, activeOutfit, homePos, facingY + towardCamera);
+    return riggedInst;
+  }
+
   const GLTFLoaderClass = currentTHREE.GLTFLoader || (typeof window !== 'undefined' ? window.THREE?.GLTFLoader : null);
   const DracoLoaderClass = currentTHREE.DRACOLoader || (typeof window !== 'undefined' ? window.THREE?.DRACOLoader : null);
   const loader = GLTFLoaderClass ? new GLTFLoaderClass() : null;
@@ -495,6 +512,328 @@ export async function createPlayerInstance(scene, outfit = 'default', homePos = 
     playHurt,
     playDodge,
   };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// RIGGED 3D CHARACTERS (docs/AG_NHAN_VAT_3D.md) — frost / fire / thunder
+// Single GLB per outfit, cut into rigid parts by rigSplit.buildRig(). Replaces
+// the old 4-GLB pose-swap system for these 3 outfits only; "default" is
+// untouched until a drawing exists for it (see doc section 1.2).
+// ─────────────────────────────────────────────────────────────────────────────
+
+// outfit -> Promise<{ scene: THREE.Object3D, rigJson: object }>, shared so two
+// players wearing the same outfit load the GLB once and each call buildRig()
+// again from the same gltf.scene (cheap: same vertex buffers, see doc section 5).
+const riggedSourceCache = new Map();
+// Outfits with a drawing-based GLB + rig today. Extend this list as more are added.
+const RIGGED_OUTFITS = ['frost', 'fire', 'thunder'];
+// Rigged instances currently in the scene, ticked from updatePlayer(dt) for
+// idle breathing + pose-blend animation. Self-prunes when its group is
+// detached (battle reset removes player1Instance.group / player2Instance.group
+// from the scene without calling back into player.js).
+const activeRiggedInstances = new Set();
+// When the rigged instance is player 1 (home x <= -4), the legacy global
+// Player.setPlayerPose(...) that combat.js already calls must reach it.
+let activeRiggedP1 = null;
+
+function loadRiggedSource(outfit) {
+  let p = riggedSourceCache.get(outfit);
+  if (p) return p;
+  const currentTHREE = THREE || (typeof window !== 'undefined' ? window.THREE : null);
+  const GLTFLoaderClass = currentTHREE.GLTFLoader || (typeof window !== 'undefined' ? window.THREE?.GLTFLoader : null);
+  const loader = GLTFLoaderClass ? new GLTFLoaderClass() : null;
+  if (loader && !loader.loadAsync) {
+    loader.loadAsync = function (url) {
+      return new Promise((resolve, reject) => loader.load(url, resolve, undefined, reject));
+    };
+  }
+  // No Draco on these GLBs (doc section 0), so no DRACOLoader needed here.
+  p = Promise.all([
+    loader.loadAsync(`/assets/characters3d/${outfit}.glb`),
+    fetch(`/assets/characters3d/${outfit}.rig.json`).then(r => r.json()),
+  ]).then(([gltf, rigJson]) => ({ scene: gltf.scene, rigJson }));
+  riggedSourceCache.set(outfit, p);
+  return p;
+}
+
+// Rest direction of the holding hand (shoulder -> hand) and of the weapon,
+// at rig rest pose, from docs/AG_NHAN_VAT_3D.md section 0. Used with aim()
+// to point the arm/weapon at a world-space direction for a pose.
+const REST_DIR = {
+  frost:   { armJoint: 'armR', arm: [-0.22, -0.15, 0], weapon: [0.095, 0.55, 0] },
+  fire:    { armJoint: 'armL', arm: [0.17, -0.01, 0], weapon: [-0.43, 0.36, 0] },
+  thunder: { armJoint: 'armL', arm: [0.13, -0.24, 0], weapon: [0.30, 0.31, 0] },
+};
+
+let _poseDefsCache = null;
+function getPoseDefs() {
+  if (_poseDefsCache) return _poseDefsCache;
+  const T = THREE || (typeof window !== 'undefined' ? window.THREE : null);
+  const E = (x, y, z) => new T.Quaternion().setFromEuler(new T.Euler(x, y, z));
+  const V = (x, y, z) => new T.Vector3(x, y, z);
+  // Shared hit/dodge: same joints exist on all 3 rigs, so one template fits
+  // all three characters (doc section 2: "dùng chung cho cả ba nhân vật").
+  const HIT = {
+    torso: E(-0.3, 0, 0.08), head: E(-0.35, 0, 0),
+    armR: E(-0.5, 0, -0.3), armL: E(-0.5, 0, 0.3),
+    legL: E(0.2, 0, 0), $offset: V(0, 0, -0.12),
+  };
+  const DODGE = {
+    torso: E(-0.15, 0, 0.35), head: E(0, 0, 0.2),
+    armR: E(-0.9, 0, -0.5), armL: E(-0.9, 0, 0.5),
+    legR: E(0, 0, -0.25), legL: E(0, 0, 0.15), $offset: V(-0.06, -0.08, -0.25),
+  };
+  // Bare-hand swing used when the outfit has no weapon piece (doc section 3).
+  const UNARMED = { torso: E(0, 0.3, 0), armR: E(0.6, 0, -0.4), armL: E(-0.2, 0, 0.2) };
+
+  const local = (qArm, weaponRestDir, worldDir) =>
+    qArm.clone().invert().multiply(aim(weaponRestDir, worldDir));
+
+  const defs = {};
+
+  // ❄️ Frost — one-hand staff, ported verbatim from the approved prototype
+  // (art-src/prototypes/frost_cast_proof.html), which is the "mẫu chuẩn".
+  {
+    const { arm, weapon } = REST_DIR.frost;
+    const qUp = aim(arm, [0.15, 1, 0.35]);
+    const qFwd = aim(arm, [0.05, 0.12, 1]);
+    defs.frost = {
+      idle: {},
+      raise: { armR: qUp, weapon: local(qUp, weapon, [0, 1, 0.1]), torso: E(-0.08, -0.15, 0), head: E(-0.1, 0, 0), armL: E(-0.3, 0, 0.2) },
+      cast: { armR: qFwd, weapon: local(qFwd, weapon, [0, 0.25, 1]), torso: E(0.12, 0.2, 0), head: E(0.05, 0.1, 0), armL: E(0.4, 0, 0.35), legR: E(-0.25, 0, 0), legL: E(0.2, 0, 0), $offset: V(0, -0.02, 0.04) },
+      hit: HIT, dodge: DODGE, unarmed: UNARMED,
+    };
+  }
+
+  // 🔥 Fire — two-hand hammer held in armL, armR mirrors the grip (no weapon child).
+  {
+    const { arm, weapon } = REST_DIR.fire;
+    const qUp = aim(arm, [-0.1, 1, -0.3]);     // overhead, leaning back
+    const qDown = aim(arm, [0.05, -0.3, 1]);   // smashed down in front
+    defs.fire = {
+      idle: {},
+      raise: { armL: qUp, weapon: local(qUp, weapon, [0, 1, -0.15]), armR: E(-1.1, 0, -0.25), torso: E(-0.35, 0, 0), head: E(-0.2, 0, 0) },
+      smash: { armL: qDown, weapon: local(qDown, weapon, [0, -1, 0.3]), armR: E(0.9, 0, 0.25), torso: E(0.5, 0, 0), head: E(0.3, 0, 0), legR: E(-0.15, 0, 0), legL: E(0.15, 0, 0), $offset: V(0, -0.03, 0.05) },
+      hit: HIT, dodge: DODGE, unarmed: UNARMED,
+    };
+  }
+
+  // ⚡ Thunder — one-hand sword held in armL.
+  {
+    const { arm, weapon } = REST_DIR.thunder;
+    const qUp = aim(arm, [0.3, 1, 0.15]);           // raised overhead
+    const qChop = aim(arm, [-0.2, -0.6, 0.9]);      // diagonal downward chop
+    defs.thunder = {
+      idle: {},
+      raise: { armL: qUp, weapon: local(qUp, weapon, [0.1, 1, 0.3]), armR: E(-0.25, 0, 0.1), torso: E(-0.08, 0, -0.1), head: E(-0.05, 0, -0.05) },
+      chop: { armL: qChop, weapon: local(qChop, weapon, [-0.3, -0.8, 0.6]), armR: E(0.3, 0, -0.15), torso: E(0.25, 0, 0.15), head: E(0.15, 0, 0.1), legR: E(-0.1, 0, 0), legL: E(0.1, 0, 0) },
+      hit: HIT, dodge: DODGE, unarmed: UNARMED,
+    };
+  }
+
+  _poseDefsCache = defs;
+  return defs;
+}
+
+const EASE = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+function bossFeetPos() {
+  const b = getBossObject && getBossObject();
+  return b ? b.position.clone() : new THREE.Vector3(4.8, 0, 0);
+}
+function bossHeadPos() {
+  return bossFeetPos().add(new THREE.Vector3(0, 3.0, 0));
+}
+
+/**
+ * ❄️ Frost beam: staff tip -> boss, lifted as-is from frost_cast_proof.html
+ * (trụ sáng + lõi trắng + mảnh băng chạy dọc + quả cầu sáng ở boss).
+ */
+function createFrostBeamFX(scene) {
+  const T = THREE;
+  const beamMat = new T.MeshBasicMaterial({ color: 0x9fe8ff, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false });
+  const beam = new T.Mesh(new T.CylinderGeometry(0.12, 0.22, 1, 16, 1, true), beamMat);
+  const coreMat = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false });
+  const core = new T.Mesh(new T.CylinderGeometry(0.05, 0.08, 1, 8, 1, true), coreMat);
+  const N = 90;
+  const shardsMat = new T.PointsMaterial({ color: 0xd8f6ff, size: 0.18, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false });
+  const shards = new T.Points(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(new Float32Array(N * 3), 3)), shardsMat);
+  const burstMat = new T.MeshBasicMaterial({ color: 0xbff0ff, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false });
+  const burst = new T.Mesh(new T.SphereGeometry(1, 20, 14), burstMat);
+  scene.add(beam, core, shards, burst);
+  const tmp = new T.Vector3(); const up = new T.Vector3(0, 1, 0);
+  let tAcc = 0;
+  function set(fromWorld, targetWorld, k) {
+    tAcc += 1 / 60;
+    const dir = tmp.copy(targetWorld).sub(fromWorld); const len = Math.max(0.01, dir.length()); dir.normalize();
+    for (const m of [beam, core]) {
+      m.position.copy(fromWorld).addScaledVector(dir, len / 2);
+      m.quaternion.setFromUnitVectors(up, dir);
+      const w = 1 + 0.15 * Math.sin(tAcc * 40);
+      m.scale.set(w, len, w);
+    }
+    beamMat.opacity = 0.55 * k; coreMat.opacity = 0.9 * k;
+    const a = shards.geometry.attributes.position.array;
+    for (let i = 0; i < N; i++) {
+      const f = ((i / N) + tAcc * 2.2) % 1;
+      const p = fromWorld.clone().addScaledVector(dir, len * f);
+      p.x += Math.sin(i * 7.1 + tAcc * 20) * 0.18;
+      p.y += Math.cos(i * 3.3 + tAcc * 17) * 0.18;
+      a.set([p.x, p.y, p.z], i * 3);
+    }
+    shards.geometry.attributes.position.needsUpdate = true; shardsMat.opacity = k;
+    burst.position.copy(targetWorld); burst.scale.setScalar(0.4 + 0.9 * k + 0.1 * Math.sin(tAcc * 30)); burstMat.opacity = 0.45 * k;
+  }
+  function dispose() {
+    scene.remove(beam, core, shards, burst);
+    beam.geometry.dispose(); core.geometry.dispose(); shards.geometry.dispose(); burst.geometry.dispose();
+    beamMat.dispose(); coreMat.dispose(); shardsMat.dispose(); burstMat.dispose();
+  }
+  return { set, dispose };
+}
+
+/**
+ * Creates a rigged (single-GLB, puppet-cut) character instance for the
+ * frost/fire/thunder outfits. Returns the same shape as createPlayerInstance
+ * so scene.js / combat.js do not need to change (doc section 1.1).
+ */
+async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y: 0, z: 0 }, facingY = Math.PI / 2) {
+  const { scene: srcScene, rigJson } = await loadRiggedSource(outfit);
+  const r = buildRig(srcScene, rigJson, 3.2);
+  const group = r.root;
+
+  const inv = (typeof window !== 'undefined') ? window.gameState?.inventory?.[outfit] : null;
+  // No inventory info at all (normal equip flow outside the test-gear switch):
+  // treat as a fully-owned set, matching current damage rules (doc section 3).
+  const hasOutfit = !inv || inv.includes('outfit');
+  const hasWeapon = !inv || inv.includes('weapon');
+  if (r.parts.weapon) r.parts.weapon.visible = hasWeapon;
+
+  const P = getPoseDefs()[outfit];
+  let fromName = 'idle', toName = 'idle', blendT = 1, blendDur = 0.15;
+  const setPose = (name = 'idle') => {
+    const target = P[name] ? name : 'idle';
+    if (target === toName && blendT >= 1) return;
+    fromName = toName; toName = target; blendT = 0;
+  };
+  const tick = (dt) => {
+    blendT = Math.min(1, blendT + dt / Math.max(0.001, blendDur));
+    applyPose(r, P[fromName] || P.idle, P[toName] || P.idle, EASE(blendT));
+    // Idle "breathing" — applied every frame, as in frost_cast_proof.html.
+    r.joints.torso.position.y += Math.sin(performance.now() * 0.003) * 0.004;
+  };
+  tick(0);
+
+  group.position.set(homePos.x, homePos.y, homePos.z);
+  group.rotation.y = facingY;
+  const targetScene = scene || (typeof window !== 'undefined' ? window.gameScene : null);
+  if (targetScene && !targetScene.children.includes(group)) targetScene.add(group);
+
+  const isP1 = homePos.x <= -4.0 && Math.abs(homePos.z) < 2.0;
+
+  const ATTACK = {
+    frost: { seq: ['raise', 0.35, 'cast', 0.15], holdMs: 1000 },
+    fire: { seq: ['raise', 0.40, 'smash', 0.15], holdMs: 100 },
+    thunder: { seq: ['raise', 0.30, 'chop', 0.12], holdMs: 150 },
+  }[outfit];
+
+  const playSlash = ({ onHit, onDone } = {}) => {
+    const weaponless = hasOutfit && !hasWeapon;
+    if (weaponless || !ATTACK) {
+      setPose('unarmed');
+      setTimeout(() => { if (onHit) onHit(); }, 180);
+      setTimeout(() => { setPose('idle'); if (onDone) onDone(); }, 420);
+      return;
+    }
+    const [poseA, msA, poseB, msB] = ATTACK.seq;
+    setPose(poseA);
+    let fx = null;
+    setTimeout(() => {
+      setPose(poseB);
+      if (outfit === 'frost') {
+        fx = createFrostBeamFX(targetScene || scene);
+        // Beam starts at the orb on the STAFF TIP, not the hand/weapon-joint
+        // origin — same orbLocal trick as frost_cast_proof.html: an
+        // absolute-model-space point re-based into the weapon joint's local
+        // space by subtracting the weapon part's own pivot.
+        const weaponPivot = new THREE.Vector3(...(rigJson.parts.find(p => p.name === 'weapon')?.pivot || [0, 0, 0]));
+        const orbLocal = new THREE.Vector3(-0.25, 1.0, 0).sub(weaponPivot);
+        const start = performance.now();
+        const grow = () => {
+          const k = Math.min(1, (performance.now() - start) / 150);
+          const wj = r.joints.weapon || r.joints.armR;
+          wj.updateMatrixWorld(true);
+          const from = wj.localToWorld(orbLocal.clone());
+          fx.set(from, bossHeadPos().add(new THREE.Vector3(0, -0.6, 0)), k);
+          if (k < 1) requestAnimationFrame(grow); else holdBeam();
+        };
+        const holdBeam = () => {
+          if (onHit) onHit();
+          const holdStart = performance.now();
+          const step = () => {
+            const el = performance.now() - holdStart;
+            const wj = r.joints.weapon || r.joints.armR;
+            wj.updateMatrixWorld(true);
+            const from = wj.localToWorld(orbLocal.clone());
+            if (el < ATTACK.holdMs) {
+              fx.set(from, bossHeadPos().add(new THREE.Vector3(0, -0.6, 0)), 1);
+              requestAnimationFrame(step);
+            } else {
+              const fadeStart = performance.now();
+              const fade = () => {
+                const fk = 1 - Math.min(1, (performance.now() - fadeStart) / 120);
+                fx.set(from, bossHeadPos().add(new THREE.Vector3(0, -0.6, 0)), fk);
+                if (fk > 0) requestAnimationFrame(fade); else { fx.dispose(); fx = null; finish(); }
+              };
+              fade();
+            }
+          };
+          step();
+        };
+        requestAnimationFrame(grow);
+      } else if (outfit === 'fire') {
+        const from = bossFeetPos();
+        const to = from.clone();
+        const start = group.position.clone().add(new THREE.Vector3(homePos.x < to.x ? 1.6 : -1.6, 0, 0));
+        Effects.spawnBossFireWave?.(start, to, () => { if (onHit) onHit(); setTimeout(finish, ATTACK.holdMs); });
+      } else if (outfit === 'thunder') {
+        const head = bossHeadPos();
+        Effects.spawnSkyThunderbolt?.(head);
+        Effects.screenFlash?.('#ffffff', 0.18);
+        setTimeout(() => {
+          Effects.spawnSkyThunderbolt?.(head);
+          if (onHit) onHit();
+          setTimeout(finish, ATTACK.holdMs);
+        }, 130);
+      } else {
+        if (onHit) onHit();
+        setTimeout(finish, ATTACK.holdMs);
+      }
+    }, msA * 1000);
+
+    function finish() {
+      setPose('idle');
+      setTimeout(() => { if (onDone) onDone(); }, blendDur * 1000);
+    }
+  };
+
+  const playHurt = ({ onDone } = {}) => {
+    setPose('hit');
+    setTimeout(() => { setPose('idle'); if (onDone) onDone(); }, 400);
+  };
+  const playDodge = ({ onDone } = {}) => {
+    setPose('dodge');
+    setTimeout(() => { setPose('idle'); if (onDone) onDone(); }, 500);
+  };
+
+  const inst = {
+    group, poses: null, setPose, homePos: { ...homePos }, facingY, outfit,
+    playSlash, playHurt, playDodge, _rig: r, _tick: tick,
+    attackPoseName: ATTACK ? ATTACK.seq[2] : 'unarmed',
+  };
+  activeRiggedInstances.add(inst);
+  if (isP1) activeRiggedP1 = inst;
+  return inst;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1234,6 +1573,7 @@ export function getActiveElement() {
 }
 
 export function resetPlayerState() {
+  activeRiggedP1 = null;
   if (playerGroup) {
     playerGroup.position.set(HOME_X, HOME_Y, HOME_Z);
     playerGroup.rotation.y = FACE_ROT_Y;
@@ -1254,6 +1594,18 @@ export function updatePlayer(deltaTime) {
     } catch (e) {
       console.warn('[player] Error updating weapon aura:', e);
     }
+  }
+
+  // Rigged frost/fire/thunder instances: idle breathing + smooth pose blend
+  // (doc section 1.3). Self-prunes once its group is removed from the scene
+  // (battle reset / new match in scene.js, which doesn't call back here).
+  for (const inst of activeRiggedInstances) {
+    if (!inst.group.parent) {
+      activeRiggedInstances.delete(inst);
+      if (activeRiggedP1 === inst) activeRiggedP1 = null;
+      continue;
+    }
+    try { inst._tick(deltaTime || 0.016); } catch (e) { console.warn('[player] rigged tick error:', e); }
   }
 }
 
