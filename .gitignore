@@ -13,3 +13,7 @@ uploads/
 
 # Environment
 .env
+
+# Remote-control bot (removed — do not reintroduce)
+antigravity_telegram_bot*.py
+cloudflared.exe
