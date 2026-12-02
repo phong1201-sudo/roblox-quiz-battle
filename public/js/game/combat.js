@@ -850,6 +850,7 @@ export function executeCombatTurn(ev, onDone) {
       return;
     } else if (ev.attackerId === 'boss' || ev.victimId) {
       const victim = getFighterInstance(ev.victimId || ev.targetId);
+      const victimObj = victim?._rig ? victim._rig.root : victim?.group;
       const bElem = visualElement(ev.element || ev.bossElement || Boss.getBossElement() || 'thunder');
       triggerCinematicShot();
 
@@ -866,7 +867,8 @@ export function executeCombatTurn(ev, onDone) {
           const textPos = new THREE.Vector3(vPos.x, vPos.y + 2.0, vPos.z);
           spawnIncomingDamageNumbers(textPos, incomingDmg, bElem, 32);
 
-          Effects.triggerPlayerHitVFX(bElem, vPos);
+          // Fire already engulfed via spawnBossFireWave's own onImpact (don't run twice).
+          Effects.triggerPlayerHitVFX(bElem, victimObj, 3.2, { skipEngulf: bElem === 'fire' });
           victim?.playHurt?.({ onDone: () => {} });
 
           if (ev.remainingPlayerHp !== undefined && hud.updateHpBars) {
@@ -879,7 +881,7 @@ export function executeCombatTurn(ev, onDone) {
             Boss.setBossPose('idle');
             resetCameraToDefault(300, doneWrapper);
           }, 450);
-        }, () => {});
+        }, () => {}, { playerObject: victimObj, playerHeight: 3.2, playerPos: victimObj?.position });
       }, 500);
       return;
     }
@@ -994,6 +996,12 @@ export function executeCombatTurn(ev, onDone) {
           Effects.spawnHitSpark(targetPos);
           Effects.triggerShake(isPlayerMilestone ? 0.5 : 0.25, isPlayerMilestone ? 0.4 : 0.25);
           Effects.spawnDamageNumber(targetPos, '-1 HP', '#ffee44', isPlayerMilestone ? 36 : 28);
+          // Doc AG_HIEU_UNG_TRUNG_DON.md section 3: the boss reacts the same
+          // way a character would. Fire already engulfed the boss via the
+          // player's own spawnBossFireWave call — don't run it twice.
+          if (p1.outfit && p1.outfit !== 'default') {
+            Effects.applyElementHit(p1.outfit, Boss.getBossRigRoot?.() || bossObj, 6.4, { skipEngulf: p1.outfit === 'fire' });
+          }
         },
         onDone: () => {
           setCombatTimeScale(1.0);
@@ -1024,6 +1032,7 @@ export function executeCombatTurn(ev, onDone) {
     // back to BOSS_HOME — so both branches below just feed it onPeak/onComplete
     // instead of duplicating boss choreography here.
     const victimPos = (isRig && p1Rig?.group) ? p1Rig.group.position : Player.getPosition();
+    const victimObj = isRig ? p1Rig._rig.root : playerObj;
 
     const onPeak = (isBarrage) => {
       try { Audio.playHit?.(); } catch (e) {}
@@ -1037,7 +1046,8 @@ export function executeCombatTurn(ev, onDone) {
       const playerPos = new THREE.Vector3().copy(victimPos);
       const textPos = new THREE.Vector3(playerPos.x, playerPos.y + 2.0, playerPos.z);
       spawnIncomingDamageNumbers(textPos, incomingDamage, bossElement, isBarrage ? 40 : 32, isBarrage ? '💥 BARRAGE ' : '');
-      Effects.triggerPlayerHitVFX(bossElement, playerPos);
+      // Fire already engulfed via spawnBossFireWave's own onImpact (don't run twice).
+      Effects.triggerPlayerHitVFX(bossElement, victimObj, 3.2, { skipEngulf: bossElement === 'fire' });
 
       if (isRig) {
         p1Rig.playHurt({ onDone: () => {} });
@@ -1086,13 +1096,15 @@ export function executeCombatTurn(ev, onDone) {
         isMilestone: true,
         setTimeScale: setCombatTimeScale,
         playerPos: victimPos,
+        playerObject: victimObj,
+        playerHeight: 3.2,
       });
 
     } else {
       // Normal wrong answer:
       triggerCinematicShot();
       setTimeout(() => {
-        Boss.playBossAttack(bossElement, () => onPeak(false), onBossDone, { playerPos: victimPos });
+        Boss.playBossAttack(bossElement, () => onPeak(false), onBossDone, { playerPos: victimPos, playerObject: victimObj, playerHeight: 3.2 });
       }, 1100);
     }
   };
