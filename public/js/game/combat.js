@@ -264,7 +264,11 @@ export function playCutInBanner({ type = 'player', element = 'fire', onDone }) {
     // Sharp metallic slice sound effect
     try { Audio.playMetallicSlice?.(); } catch (e) {}
 
-    const playerAsset = '/assets/ui/cutin_player.png';
+    // One eye cut-in per character (outfit): default / frost / fire / thunder
+    let outfit = 'default';
+    try { outfit = (getActivePlayerOutfit() || 'default').toLowerCase(); } catch (e) {}
+    if (!['default', 'frost', 'fire', 'thunder'].includes(outfit)) outfit = 'default';
+    const playerAsset = `/assets/ui/cutin_player_${outfit}.webp`;
     if (slashBar) slashBar.style.backgroundImage = `url('${playerAsset}')`;
     if (eyeArt) eyeArt.style.backgroundImage = `url('${playerAsset}')`;
 
@@ -287,7 +291,11 @@ export function playCutInBanner({ type = 'player', element = 'fire', onDone }) {
     try { Audio.playMetallicSlice?.(); } catch (e) {}
     try { Audio.playBassDropRoar?.(); } catch (e) {}
 
-    const bossAsset = '/assets/ui/cutin_boss.png';
+    // One eye cut-in per boss: frost / fire / thunder / mutant
+    let bossId = 'frost';
+    try { bossId = (Boss.getBossElement() || element || 'frost').toLowerCase(); } catch (e) {}
+    if (!['frost', 'fire', 'thunder', 'mutant'].includes(bossId)) bossId = 'frost';
+    const bossAsset = `/assets/ui/cutin_boss_${bossId}.webp`;
     if (slashBar) slashBar.style.backgroundImage = `url('${bossAsset}')`;
     if (eyeArt) eyeArt.style.backgroundImage = `url('${bossAsset}')`;
 
