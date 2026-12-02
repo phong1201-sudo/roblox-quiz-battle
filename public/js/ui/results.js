@@ -21,6 +21,15 @@ export function init(data, gameState) {
     } else if (verdictBanner) {
         verdictBanner.style.display = 'none';
     }
+    // PERFECT with one wrong answer: a running warning line above the banner
+    let nearMissEl = document.getElementById('near-miss-marquee');
+    if (!nearMissEl && verdictBanner && verdictBanner.parentNode) {
+        nearMissEl = document.createElement('div');
+        nearMissEl.id = 'near-miss-marquee';
+        nearMissEl.innerHTML = '<span>May nhé...Bạn suýt mất perfect đấy!!!</span>';
+        verdictBanner.parentNode.insertBefore(nearMissEl, verdictBanner);
+    }
+    if (nearMissEl) nearMissEl.style.display = (data.mode === 'pve' && data.verdict === 'PERFECT' && data.nearMiss) ? 'block' : 'none';
 
     // Special boss (Băng nhân đột biến): its reward is a card, revealed separately
     const isMutant = (data.element || data.stage || gameState?.bossElement) === 'mutant';

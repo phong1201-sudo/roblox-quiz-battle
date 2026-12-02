@@ -2164,3 +2164,25 @@ button[disabled] {
     min-height: 0 !important;
     font-size: clamp(12px, 1.3vmin + 6px, 20px) !important;
 }
+
+/* PERFECT with one wrong answer: running warning line above the verdict */
+#near-miss-marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    width: 100%;
+    margin: 4px 0 6px;
+    padding: 6px 0;
+    background: linear-gradient(90deg, rgba(250,204,21,0), rgba(250,204,21,0.18), rgba(250,204,21,0));
+    border-top: 1px solid rgba(250,204,21,0.5);
+    border-bottom: 1px solid rgba(250,204,21,0.5);
+}
+#near-miss-marquee span {
+    display: inline-block;
+    padding-left: 100%;
+    font-weight: 900;
+    font-size: clamp(15px, 1.6vmin + 9px, 24px);
+    color: #fde047;
+    text-shadow: 0 0 8px rgba(250,204,21,0.8), 0 2px 0 #000;
+    animation: near-miss-run 7s linear infinite;
+}
+@keyframes near-miss-run { from { transform: translateX(0); } to { transform: translateX(-100%); } }
