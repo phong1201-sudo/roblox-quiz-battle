@@ -549,8 +549,8 @@ function loadRiggedSource(outfit) {
   }
   // No Draco on these GLBs (doc section 0), so no DRACOLoader needed here.
   p = Promise.all([
-    loader.loadAsync(`/assets/characters3d/${outfit}.glb`),
-    fetch(`/assets/characters3d/${outfit}.rig.json`).then(r => r.json()),
+    loader.loadAsync(`/assets/characters3d/${outfit}.glb?v=2`),
+    fetch(`/assets/characters3d/${outfit}.rig.json?v=2`).then(r => r.json()),
   ]).then(([gltf, rigJson]) => ({ scene: gltf.scene, rigJson }));
   riggedSourceCache.set(outfit, p);
   return p;
@@ -564,12 +564,13 @@ const REST_DIR = {
   // doc AG_DON_DANH_V2.md section 2a: weapon rest re-measured from the model
   // ([-0.43,0.36,0] was the old approximation); armR now has its own rest
   // direction too, for the new idle stance.
-  fire:    { armJoint: 'armL', arm: [0.17, -0.01, 0], weapon: [-0.75, 0.62, -0.22], armR: [-0.49, -0.86, -0.15] },
+  // Child's redraw (art-src/drawings/fire_v2.png): hammer held upright in one
+  // hand, arm out to the side — the rest pose already IS the idle stance.
+  fire:    { armJoint: 'armL', arm: [0.18, -0.13, 0], weapon: [0, 1, 0] },
   thunder: { armJoint: 'armL', arm: [0.13, -0.24, 0], weapon: [0.30, 0.31, 0] },
 };
 
-/** The idle pose for a rigged outfit (fire's is a real pose now, not {} — doc
- * AG_DON_DANH_V2.md section 2a). Used by armory.js so the wardrobe card shows
+/** The idle pose for a rigged outfit. Used by armory.js so the wardrobe card shows
  * the same stance as the game, not the model's raw rest pose. */
 export function getRiggedIdlePose(outfit) {
   return getPoseDefs()[outfit]?.idle || {};
@@ -615,27 +616,18 @@ function getPoseDefs() {
     };
   }
 
-  // 🔥 Fire — two-hand hammer held in armL. New idle stance (doc section 2a,
-  // hướng chốt từ docs/img/fire_idle_stance.png): hammer held crossed in front
-  // of the body. armR now also has its own rest direction, aimed the same way.
+  // 🔥 Fire — one-hand hammer held upright in armL (child's redraw, v2).
+  // Idle is the drawing itself; the attack still leaps, raises the hammer
+  // overhead and slams it into the ground in front.
   {
-    const { arm, weapon, armR: armRRest } = REST_DIR.fire;
+    const { arm, weapon } = REST_DIR.fire;
     const qUp = aim(arm, [-0.1, 1, -0.3]);     // overhead, leaning back
     const qDown = aim(arm, [0.05, -0.3, 1]);   // smashed down in front
-    const qIdleArmL = aim(arm, [0.3, -0.95, 0.1]);
-    const idleWeapon = local(qIdleArmL, weapon, [-0.6, 0.6, 0.55]);
-    const qIdleArmR = aim(armRRest, [0.3, -0.75, 0.6]);
-    const idle = { armL: qIdleArmL, weapon: idleWeapon, armR: qIdleArmR };
     defs.fire = {
-      idle,
+      idle: {},
       raise: { armL: qUp, weapon: local(qUp, weapon, [0, 1, -0.15]), armR: E(-1.1, 0, -0.25), torso: E(-0.35, 0, 0), head: E(-0.2, 0, 0) },
       smash: { armL: qDown, weapon: local(qDown, weapon, [0, -1, 0.3]), armR: E(0.9, 0, 0.25), torso: E(0.5, 0, 0), head: E(0.3, 0, 0), legR: E(-0.15, 0, 0), legL: E(0.15, 0, 0), $offset: V(0, -0.03, 0.05) },
-      // Hit/dodge keep the new idle grip (armL/weapon/armR) so the hammer
-      // never snaps back to the drawing's resting pose; only torso/head/legs
-      // and $offset come from the shared HIT/DODGE template (doc section 2a).
-      hit: { ...HIT, armL: idle.armL, weapon: idle.weapon, armR: idle.armR },
-      dodge: { ...DODGE, armL: idle.armL, weapon: idle.weapon, armR: idle.armR },
-      unarmed: UNARMED,
+      hit: HIT, dodge: DODGE, unarmed: UNARMED,
     };
   }
 
