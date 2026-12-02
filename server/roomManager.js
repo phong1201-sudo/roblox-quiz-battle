@@ -755,6 +755,15 @@ class RoomManager {
     if (!room) return 'DEFEAT';
     const allDead = Array.from(room.players.values()).every(p => (p.hp ?? 0) <= 0);
     if (allDead) return 'DEFEAT';
+    // PERFECT allows ONE wrong answer per player ("suýt mất perfect");
+    // room.perfectNearMiss tells the client to show the warning line.
+    room.perfectNearMiss = false;
+    const n = room.questions?.length || room.totalHp || 0;
+    const players = Array.from(room.players.values());
+    if (n > 0 && players.length && players.every(p => (p.correctAnswerCount || 0) >= n - 1)) {
+      room.perfectNearMiss = players.some(p => (p.correctAnswerCount || 0) < n);
+      return 'PERFECT';
+    }
     if (room.bossHp === 0) return 'PERFECT';
     if (room.bossHp <= Math.floor((room.bossMaxHp || room.totalHp) * 0.5)) return 'VICTORY';
     return 'DEFEAT';

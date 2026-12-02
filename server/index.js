@@ -1493,7 +1493,7 @@ const resolveQuestion = (code) => {
         // The special boss gives phone-time cards instead of outfit pieces
         for (const p of room.players.values()) {
           if (!p.userId) continue;
-          if ((p.correctAnswerCount || 0) < room.questions.length) continue;
+          if ((p.correctAnswerCount || 0) < room.questions.length - 1) continue;   // 1 miss allowed
           cardGrants.push(cards.grant(p.userId, room.matchDifficulty || 'hard', {
             questions: room.questions.length, mode: room.mode,
           }).then(r => (r.ok ? { playerId: p.id, card: r.card } : null)).catch(() => null));
@@ -1502,8 +1502,8 @@ const resolveQuestion = (code) => {
         const elem = room.bossElement;
         for (const p of room.players.values()) {
           if (!p.userId) continue;
-          // Only a player who answered every question correctly keeps the reward
-          if ((p.correctAnswerCount || 0) < room.questions.length) continue;
+          // A player keeps the reward with at most one wrong answer
+          if ((p.correctAnswerCount || 0) < room.questions.length - 1) continue;
           // Same rule as single player: easy -> weapon, medium -> outfit, hard -> full set
           const piecesToGrant = PERFECT_REWARD_PIECES[room.matchDifficulty] || [];
           if (piecesToGrant.length === 0) continue;
@@ -1530,6 +1530,7 @@ const resolveQuestion = (code) => {
         mvp,
         scores,
         verdict,
+        nearMiss: verdict === 'PERFECT' && !!room.perfectNearMiss,
         mode: room.mode,
         stage: room.stage || room.bossElement || 'thunder',
         element: room.bossElement || room.stage || 'thunder',

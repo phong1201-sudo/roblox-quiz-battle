@@ -5,6 +5,8 @@ import * as PlayerManager from './playerManager.js';
 import * as AnswerPads    from './answerPads.js';
 import * as Effects       from './effects.js';
 import * as Boss          from './boss.js';
+// PERFECT with one miss leaves the boss on its last HP: knock it out anyway.
+window.__nearMissBossDefeat = () => { try { Boss.triggerBossDefeat(Boss.getBossElement()); } catch (e) {} };
 import { socket }         from '../socket.js';
 import * as hud           from '../ui/hud.js';
 import * as Audio         from '../audio.js';

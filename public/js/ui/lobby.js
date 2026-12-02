@@ -817,8 +817,16 @@ export function presentSinglePlayerQuestion(qIndex) {
 
 export function finishSinglePlayerMatch() {
   if (!window.gameState || !window.gameState.isSinglePlayer) return;
-  const isVictory = (window.gameState.bossHp <= 0);
-  const verdict = isVictory ? (window.gameState.playerHp === window.gameState.totalHp ? 'PERFECT' : 'VICTORY') : 'DEFEAT';
+  // The boss loses 1 HP per correct answer, so what is left = answers missed.
+  // PERFECT allows one miss ("May nhé... Bạn suýt mất perfect đấy!!!").
+  const missed = Math.max(0, window.gameState.bossHp || 0);
+  const alive = (window.gameState.playerHp || 0) > 0;
+  const nearMiss = alive && missed === 1;
+  const isVictory = (window.gameState.bossHp <= 0) || nearMiss;
+  const verdict = (alive && missed <= 1)
+    ? 'PERFECT'
+    : (isVictory ? (window.gameState.playerHp === window.gameState.totalHp ? 'PERFECT' : 'VICTORY') : 'DEFEAT');
+  if (nearMiss) { try { window.__nearMissBossDefeat?.(); } catch (e) {} }
 
   const resultsData = {
     verdict,
@@ -828,6 +836,7 @@ export function finishSinglePlayerMatch() {
     scores: { single_player: window.gameState.playerHp * 100 },
     hp: { single_player: window.gameState.playerHp },
     bossHp: window.gameState.bossHp,
+    nearMiss: verdict === 'PERFECT' && nearMiss,
   };
 
   Audio.setInBattle(false);
@@ -856,7 +865,7 @@ export function finishSinglePlayerMatch() {
   }, 1200);
 }
 
-// Only a PERFECT match (boss defeated without a single wrong answer) is remembered.
+// Only a PERFECT match (at most one wrong answer) is remembered.
 //   Easy   (20/20) -> weapon piece  (20/50)
 //   Medium (30/30) -> outfit piece  (30/50)
 //   Hard   (50/50) -> weapon + outfit = full set

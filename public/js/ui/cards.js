@@ -172,7 +172,7 @@ function renderCollection(body, cards, userId) {
     : 'Em chưa có lá bài nào chưa dùng.';
   body.appendChild(sum);
   body.appendChild(el('p', 'lbt-howto',
-    'Đánh bại 🧬 Băng nhân đột biến mà không sai câu nào (PERFECT): Dễ → Trùm bé 10\', Trung bình → Trùm nhỡ 20\', Khó → Trùm cuối 30\'.'));
+    'Đánh bại 🧬 Băng nhân đột biến với PERFECT (sai tối đa 1 câu): Dễ → Trùm bé 10\', Trung bình → Trùm nhỡ 20\', Khó → Trùm cuối 30\'.'));
 
   if (!cards.length) return;
   const grid = el('div', 'lbt-grid');
