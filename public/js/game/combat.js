@@ -1032,7 +1032,9 @@ export function executeCombatTurn(ev, onDone) {
 
       const outfit = getActivePlayerOutfit();
       const incomingDamage = (outfit === 'default') ? 2 : 1;
-      const playerPos = Player.getPosition();
+      // Hit VFX and damage numbers go on the fighter actually on screen (the
+      // rigged instance when there is one, not the hidden legacy playerGroup).
+      const playerPos = new THREE.Vector3().copy(victimPos);
       const textPos = new THREE.Vector3(playerPos.x, playerPos.y + 2.0, playerPos.z);
       spawnIncomingDamageNumbers(textPos, incomingDamage, bossElement, isBarrage ? 40 : 32, isBarrage ? '💥 BARRAGE ' : '');
       Effects.triggerPlayerHitVFX(bossElement, playerPos);
