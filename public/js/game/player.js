@@ -561,9 +561,19 @@ function loadRiggedSource(outfit) {
 // to point the arm/weapon at a world-space direction for a pose.
 const REST_DIR = {
   frost:   { armJoint: 'armR', arm: [-0.22, -0.15, 0], weapon: [0.095, 0.55, 0] },
-  fire:    { armJoint: 'armL', arm: [0.17, -0.01, 0], weapon: [-0.43, 0.36, 0] },
+  // doc AG_DON_DANH_V2.md section 2a: weapon rest re-measured from the model
+  // ([-0.43,0.36,0] was the old approximation); armR now has its own rest
+  // direction too, for the new idle stance.
+  fire:    { armJoint: 'armL', arm: [0.17, -0.01, 0], weapon: [-0.75, 0.62, -0.22], armR: [-0.49, -0.86, -0.15] },
   thunder: { armJoint: 'armL', arm: [0.13, -0.24, 0], weapon: [0.30, 0.31, 0] },
 };
+
+/** The idle pose for a rigged outfit (fire's is a real pose now, not {} — doc
+ * AG_DON_DANH_V2.md section 2a). Used by armory.js so the wardrobe card shows
+ * the same stance as the game, not the model's raw rest pose. */
+export function getRiggedIdlePose(outfit) {
+  return getPoseDefs()[outfit]?.idle || {};
+}
 
 let _poseDefsCache = null;
 function getPoseDefs() {
@@ -605,16 +615,27 @@ function getPoseDefs() {
     };
   }
 
-  // 🔥 Fire — two-hand hammer held in armL, armR mirrors the grip (no weapon child).
+  // 🔥 Fire — two-hand hammer held in armL. New idle stance (doc section 2a,
+  // hướng chốt từ docs/img/fire_idle_stance.png): hammer held crossed in front
+  // of the body. armR now also has its own rest direction, aimed the same way.
   {
-    const { arm, weapon } = REST_DIR.fire;
+    const { arm, weapon, armR: armRRest } = REST_DIR.fire;
     const qUp = aim(arm, [-0.1, 1, -0.3]);     // overhead, leaning back
     const qDown = aim(arm, [0.05, -0.3, 1]);   // smashed down in front
+    const qIdleArmL = aim(arm, [0.3, -0.95, 0.1]);
+    const idleWeapon = local(qIdleArmL, weapon, [-0.6, 0.6, 0.55]);
+    const qIdleArmR = aim(armRRest, [0.3, -0.75, 0.6]);
+    const idle = { armL: qIdleArmL, weapon: idleWeapon, armR: qIdleArmR };
     defs.fire = {
-      idle: {},
+      idle,
       raise: { armL: qUp, weapon: local(qUp, weapon, [0, 1, -0.15]), armR: E(-1.1, 0, -0.25), torso: E(-0.35, 0, 0), head: E(-0.2, 0, 0) },
       smash: { armL: qDown, weapon: local(qDown, weapon, [0, -1, 0.3]), armR: E(0.9, 0, 0.25), torso: E(0.5, 0, 0), head: E(0.3, 0, 0), legR: E(-0.15, 0, 0), legL: E(0.15, 0, 0), $offset: V(0, -0.03, 0.05) },
-      hit: HIT, dodge: DODGE, unarmed: UNARMED,
+      // Hit/dodge keep the new idle grip (armL/weapon/armR) so the hammer
+      // never snaps back to the drawing's resting pose; only torso/head/legs
+      // and $offset come from the shared HIT/DODGE template (doc section 2a).
+      hit: { ...HIT, armL: idle.armL, weapon: idle.weapon, armR: idle.armR },
+      dodge: { ...DODGE, armL: idle.armL, weapon: idle.weapon, armR: idle.armR },
+      unarmed: UNARMED,
     };
   }
 
@@ -737,7 +758,42 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
     thunder: { seq: ['raise', 0.30, 'chop', 0.12], holdMs: 150 },
   }[outfit];
 
-  const playSlash = ({ onHit, onDone } = {}) => {
+  // Pure vertical offset back to homePos, arcing like the old playLeapBack
+  // (doc section 1.4 / 2b.4: "giống playLeapBack cũ").
+  const leapArcBack = (durationMs, arcHeight, onDone) => {
+    const from = group.position.clone();
+    const startTime = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - startTime) / durationMs);
+      group.position.set(
+        THREE.MathUtils.lerp(from.x, homePos.x, t),
+        THREE.MathUtils.lerp(from.y, homePos.y, t) + Math.sin(t * Math.PI) * arcHeight,
+        THREE.MathUtils.lerp(from.z, homePos.z, t)
+      );
+      if (t < 1) requestAnimationFrame(step);
+      else { group.position.set(homePos.x, homePos.y, homePos.z); if (onDone) onDone(); }
+    };
+    requestAnimationFrame(step);
+  };
+  // "Straight at the boss" facing, before the 35°-towards-camera tilt added
+  // in createPlayerInstance (doc section 1.5: only Sét re-faces mid-leap).
+  const towardCameraTilt = homePos.x <= -4.0 ? -0.6 : 0.6;
+  const straightFacingY = facingY - towardCameraTilt;
+  // One guarded tween helper for every leap/strike step below, so a missing
+  // TWEEN library (shouldn't happen — it's loaded on every page) degrades to
+  // an instant position set + callback at every step, not just the first.
+  const tweenGroupTo = (target, ms, easingOut, cb) => {
+    const TWEEN_LIB = (typeof TWEEN !== 'undefined' && TWEEN) ? TWEEN : (typeof window !== 'undefined' ? window.TWEEN : null);
+    if (TWEEN_LIB && TWEEN_LIB.Tween) {
+      const ease = easingOut ? TWEEN_LIB.Easing.Quadratic.Out : TWEEN_LIB.Easing.Quadratic.In;
+      new TWEEN_LIB.Tween(group.position).to(target, ms).easing(ease).onComplete(cb).start();
+    } else {
+      group.position.set(target.x, target.y, target.z);
+      if (cb) cb();
+    }
+  };
+
+  const playSlash = ({ onHit, onDone, isMilestone, setTimeScale } = {}) => {
     const weaponless = hasOutfit && !hasWeapon;
     if (weaponless || !ATTACK) {
       setPose('unarmed');
@@ -745,76 +801,134 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
       setTimeout(() => { setPose('idle'); if (onDone) onDone(); }, 420);
       return;
     }
-    const [poseA, msA, poseB, msB] = ATTACK.seq;
+
+    if (outfit === 'thunder') return thunderSlash({ onHit, onDone, isMilestone, setTimeScale });
+    if (outfit === 'fire') return fireSlash({ onHit, onDone });
+
+    // ❄️ Frost: stays home, casts (unchanged — "giữ nguyên Băng").
+    const [poseA, msA, poseB] = ATTACK.seq;
     setPose(poseA);
-    let fx = null;
     setTimeout(() => {
       setPose(poseB);
-      if (outfit === 'frost') {
-        fx = createFrostBeamFX(targetScene || scene);
-        // Beam starts at the orb on the STAFF TIP, not the hand/weapon-joint
-        // origin — same orbLocal trick as frost_cast_proof.html: an
-        // absolute-model-space point re-based into the weapon joint's local
-        // space by subtracting the weapon part's own pivot.
-        const weaponPivot = new THREE.Vector3(...(rigJson.parts.find(p => p.name === 'weapon')?.pivot || [0, 0, 0]));
-        const orbLocal = new THREE.Vector3(-0.25, 1.0, 0).sub(weaponPivot);
-        const start = performance.now();
-        const grow = () => {
-          const k = Math.min(1, (performance.now() - start) / 150);
+      const fx = createFrostBeamFX(targetScene || scene);
+      // Beam starts at the orb on the STAFF TIP, not the hand/weapon-joint
+      // origin — same orbLocal trick as frost_cast_proof.html: an
+      // absolute-model-space point re-based into the weapon joint's local
+      // space by subtracting the weapon part's own pivot.
+      const weaponPivot = new THREE.Vector3(...(rigJson.parts.find(p => p.name === 'weapon')?.pivot || [0, 0, 0]));
+      const orbLocal = new THREE.Vector3(-0.25, 1.0, 0).sub(weaponPivot);
+      const start = performance.now();
+      const grow = () => {
+        const k = Math.min(1, (performance.now() - start) / 150);
+        const wj = r.joints.weapon || r.joints.armR;
+        wj.updateMatrixWorld(true);
+        const from = wj.localToWorld(orbLocal.clone());
+        fx.set(from, bossHeadPos().add(new THREE.Vector3(0, -0.6, 0)), k);
+        if (k < 1) requestAnimationFrame(grow); else holdBeam();
+      };
+      const holdBeam = () => {
+        if (onHit) onHit();
+        const holdStart = performance.now();
+        const step = () => {
+          const el = performance.now() - holdStart;
           const wj = r.joints.weapon || r.joints.armR;
           wj.updateMatrixWorld(true);
           const from = wj.localToWorld(orbLocal.clone());
-          fx.set(from, bossHeadPos().add(new THREE.Vector3(0, -0.6, 0)), k);
-          if (k < 1) requestAnimationFrame(grow); else holdBeam();
+          if (el < ATTACK.holdMs) {
+            fx.set(from, bossHeadPos().add(new THREE.Vector3(0, -0.6, 0)), 1);
+            requestAnimationFrame(step);
+          } else {
+            const fadeStart = performance.now();
+            const fade = () => {
+              const fk = 1 - Math.min(1, (performance.now() - fadeStart) / 120);
+              fx.set(from, bossHeadPos().add(new THREE.Vector3(0, -0.6, 0)), fk);
+              if (fk > 0) requestAnimationFrame(fade); else { fx.dispose(); finish(); }
+            };
+            fade();
+          }
         };
-        const holdBeam = () => {
-          if (onHit) onHit();
-          const holdStart = performance.now();
-          const step = () => {
-            const el = performance.now() - holdStart;
-            const wj = r.joints.weapon || r.joints.armR;
-            wj.updateMatrixWorld(true);
-            const from = wj.localToWorld(orbLocal.clone());
-            if (el < ATTACK.holdMs) {
-              fx.set(from, bossHeadPos().add(new THREE.Vector3(0, -0.6, 0)), 1);
-              requestAnimationFrame(step);
-            } else {
-              const fadeStart = performance.now();
-              const fade = () => {
-                const fk = 1 - Math.min(1, (performance.now() - fadeStart) / 120);
-                fx.set(from, bossHeadPos().add(new THREE.Vector3(0, -0.6, 0)), fk);
-                if (fk > 0) requestAnimationFrame(fade); else { fx.dispose(); fx = null; finish(); }
-              };
-              fade();
-            }
-          };
-          step();
-        };
-        requestAnimationFrame(grow);
-      } else if (outfit === 'fire') {
-        const from = bossFeetPos();
-        const to = from.clone();
-        const start = group.position.clone().add(new THREE.Vector3(homePos.x < to.x ? 1.6 : -1.6, 0, 0));
-        Effects.spawnBossFireWave?.(start, to, () => { if (onHit) onHit(); setTimeout(finish, ATTACK.holdMs); });
-      } else if (outfit === 'thunder') {
-        const head = bossHeadPos();
-        Effects.spawnSkyThunderbolt?.(head);
-        Effects.screenFlash?.('#ffffff', 0.18);
-        setTimeout(() => {
-          Effects.spawnSkyThunderbolt?.(head);
-          if (onHit) onHit();
-          setTimeout(finish, ATTACK.holdMs);
-        }, 130);
-      } else {
-        if (onHit) onHit();
-        setTimeout(finish, ATTACK.holdMs);
-      }
+        step();
+      };
+      requestAnimationFrame(grow);
     }, msA * 1000);
 
     function finish() {
       setPose('idle');
       setTimeout(() => { if (onDone) onDone(); }, blendDur * 1000);
     }
+  };
+
+  // ⚡ Sét (doc section 1): leap up facing the boss, chop down on hit, keep
+  // the existing double-thunderbolt + flash proc, leap back, re-tilt to the
+  // camera-facing angle. Numbers ported from combat.js's old single-player
+  // handleCorrectAnswer leap (same relative offsets from homePos so a
+  // mirrored teammate on the other side leaps the right way).
+  const thunderSlash = ({ onHit, onDone, isMilestone, setTimeScale }) => {
+    const bossPos = bossFeetPos();
+    const dir = Math.sign(bossPos.x - homePos.x) || 1;
+    const apex = { x: homePos.x + dir * 6.0, y: 3.8, z: homePos.z };
+    const strike = { x: homePos.x + dir * 7.7, y: 0.8, z: homePos.z };
+    const leapMs = isMilestone ? 2800 : 450;
+
+    group.rotation.y = straightFacingY;
+    setPose('raise');
+
+    const toApex = () => {
+      // Exactly when the strike starts at the apex: snap slow-mo back to
+      // normal speed (doc section 1.1's "lượt mốc có slow-mo thì theo đúng
+      // thời lượng cũ" — matching the old leap's timing exactly).
+      if (isMilestone) setTimeScale?.(1.0);
+      setPose('chop');
+      Effects.spawnSkyThunderbolt?.(bossHeadPos());
+      Effects.screenFlash?.('#ffffff', 0.18);
+      if (onHit) onHit();
+      setTimeout(() => {
+        Effects.spawnSkyThunderbolt?.(bossHeadPos());
+        tweenGroupTo(strike, 150, false, goBack);
+      }, 130);
+    };
+    const goBack = () => {
+      setPose('dodge');
+      leapArcBack(450, 1.8, () => {
+        group.rotation.y = facingY;
+        setPose('idle');
+        setTimeout(() => { if (onDone) onDone(); }, blendDur * 1000);
+      });
+    };
+
+    tweenGroupTo(apex, leapMs, true, toApex);
+  };
+
+  // 🔥 Lửa (doc section 2b): small hop forward, hammer smashes the ground in
+  // front (not the boss), fire catches at the impact point, then the ground
+  // fire-wave travels from there to the boss feet (reusing spawnBossFireWave).
+  const fireSlash = ({ onHit, onDone }) => {
+    const bossPos = bossFeetPos();
+    const dir = Math.sign(bossPos.x - homePos.x) || 1;
+    const hopX = homePos.x + dir * 1.0;
+    const apex = { x: hopX, y: 3.0, z: homePos.z };
+    const landed = { x: hopX, y: homePos.y, z: homePos.z };
+
+    setPose('raise');
+
+    const slam = () => {
+      setPose('smash');
+      tweenGroupTo(landed, 150, false, onImpact);
+    };
+    const onImpact = () => {
+      // The fire wave's own first step ignites right at this impact point
+      // (doc section 2b.3's "ngọn lửa bùng lên tại chỗ búa chạm").
+      const impactPos = group.position.clone();
+      Effects.triggerShake(0.3, 0.25);
+      const bossFeet = bossFeetPos();
+      Effects.spawnBossFireWave?.(impactPos, bossFeet, () => {
+        if (onHit) onHit();
+        setPose('dodge');
+        leapArcBack(450, 1.2, () => { setPose('idle'); setTimeout(() => { if (onDone) onDone(); }, blendDur * 1000); });
+      });
+    };
+
+    tweenGroupTo(apex, 400, true, slam);
   };
 
   const playHurt = ({ onDone } = {}) => {

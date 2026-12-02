@@ -973,14 +973,19 @@ export function executeCombatTurn(ev, onDone) {
       triggerCinematicShot();
     }
 
-    // Rigged frost/fire/thunder (docs/AG_NHAN_VAT_3D.md): the character stays
-    // home and plays its own attack (pose + VFX travelling to the boss), so
-    // skip the old leap-and-slash choreography and 2-hit elemental follow-up
-    // entirely — the rig's own playSlash is the one hit.
+    // Rigged frost/fire/thunder (docs/AG_NHAN_VAT_3D.md, AG_DON_DANH_V2.md):
+    // the rig's own playSlash drives its whole attack (pose, any leap, VFX
+    // travelling to the boss), so skip the old leap-and-slash choreography
+    // and 2-hit elemental follow-up entirely — the rig's attack is the one hit.
     const p1 = getFighterInstance();
     if (p1 && p1._rig) {
-      if (isPlayerMilestone) setCombatTimeScale(1.0);
+      // Sét's leap (doc AG_DON_DANH_V2.md section 1) takes 2.8s of real time
+      // during the milestone slow-mo, same as the old leap — so timeScale
+      // must stay at 0.03 through the leap and only snap to 1.0 at the apex,
+      // not before the leap starts. playSlash does that itself via setTimeScale.
       p1.playSlash({
+        isMilestone: isPlayerMilestone,
+        setTimeScale: setCombatTimeScale,
         onHit: () => {
           try { Audio.playSlash?.(); } catch (e) {}
           if (context.applyHit1Damage) context.applyHit1Damage();
