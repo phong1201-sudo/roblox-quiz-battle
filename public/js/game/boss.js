@@ -1,8 +1,8 @@
 const THREE = (typeof window !== 'undefined' && window.THREE) ? window.THREE : null;
 import * as Effects from './effects.js';
-import { bossActionPosesToLoad } from './deviceProfile.js';
 import * as Audio from '../audio.js';
 import { getVariant } from './bossVariants.js';
+import { buildRig, aim, applyPose } from './rigSplit.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Boss Roster — 3 elemental stages + 1 bonus
@@ -117,11 +117,24 @@ export function stopBossSuperSaiyanAura() {
 
 export function setBossPose(poseName = 'idle') {
   currentBossPose = poseName;
-  const targetMesh = bossPoses[poseName] || bossPoses.idle;
-  for (const name of BOSS_POSE_NAMES) {
-    const mesh = bossPoses[name];
-    if (mesh) {
-      mesh.visible = (mesh === targetMesh);
+  if (bossRig) {
+    // Rigged boss: 'angry' plays the boss's own weapon-raise pose, held
+    // briefly by playBossAttack's own timing (doc section 2.3); 'attack' has
+    // no pose of its own — playBossAttack drives raise->chop/cast/smash
+    // directly, so it's treated as idle if ever set on its own.
+    const key = poseName === 'angry' ? 'raise' : poseName;
+    const defs = getBossPoseDefs()[bossEl] || {};
+    const target = defs[key] ? key : 'idle';
+    if (!(target === toPoseName && poseBlendT >= 1)) {
+      fromPoseName = toPoseName; toPoseName = target; poseBlendT = 0;
+    }
+  } else {
+    const targetMesh = bossPoses[poseName] || bossPoses.idle;
+    for (const name of BOSS_POSE_NAMES) {
+      const mesh = bossPoses[name];
+      if (mesh) {
+        mesh.visible = (mesh === targetMesh);
+      }
     }
   }
 
@@ -224,6 +237,92 @@ const TWEEN = {
 
 let anim = { active:false, type:null, t:0, duration:0, dodgeDir:1 };
 const BOSS_HOME = { x:4.8, y:0.0, z:0.0 };   // face-to-face with player at x:-4.5
+
+// ─────────────────────────────────────────────────────────────────────────────
+// RIGGED 3D BOSSES (docs/AG_BOSS_3D.md) — fire / frost / thunder / mutant
+// Single GLB per boss, cut into rigid parts by rigSplit.buildRig(), same
+// pipeline as the player's characters3d. Replaces the old 4-GLB pose-swap
+// system for all 4 bosses.
+// ─────────────────────────────────────────────────────────────────────────────
+let bossRig = null;        // buildRig() result for the currently-loaded boss
+let bossEl = 'thunder';    // which model/rig is loaded: fire | frost | thunder | mutant
+let fromPoseName = 'idle', toPoseName = 'idle', poseBlendT = 1;
+const POSE_BLEND_DUR = 0.15;
+const BOSS_EASE = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+// Sword rest direction (shoulder->hand) and blade direction, at rig rest pose
+// — doc section 1. Thunder and "Băng nhân đột biến" share the same formula,
+// only the rest directions differ (mutant's sword sits slightly differently).
+const SWORD_REST = {
+  thunder: { arm: [-0.07, -0.24, 0.08], blade: [-0.01, 0.32, 0.5] },
+  mutant:  { arm: [-0.05, -0.22, 0.14], blade: [0.47, 0.32, 0.49] },
+};
+
+let _bossPoseDefsCache = null;
+function getBossPoseDefs() {
+  if (_bossPoseDefsCache) return _bossPoseDefsCache;
+  const T = THREE || (typeof window !== 'undefined' ? window.THREE : null);
+  const E = (x, y, z) => new T.Quaternion().setFromEuler(new T.Euler(x, y, z));
+  // L(qArm, from, to) = qArm⁻¹ · aim(from, to) — weapon direction in the arm's
+  // own frame, same formula as player.js's `local()` (doc section 1).
+  const L = (qArm, from, to) => qArm.clone().invert().multiply(aim(from, to));
+
+  // Shared across all 4 bosses (doc section 1): tilt back on hit, fling arms
+  // out if the rig has them (applyPose silently skips joints a rig lacks).
+  const HIT = {
+    torso: E(-0.35, 0, 0), head: E(-0.3, 0, 0),
+    armR: E(-0.4, 0, -0.3), armL: E(-0.4, 0, 0.3),
+  };
+
+  const defs = {};
+
+  defs.fire = {
+    idle: {},
+    raise: { weapon: E(-0.5, 0, -1.1), torso: E(-0.25, 0, 0), head: E(-0.15, 0, 0) },
+    smash: { weapon: E(1.7, 0, -1.1), torso: E(0.45, 0, 0), head: E(0.2, 0, 0), legR: E(-0.3, 0, 0), legL: E(0.25, 0, 0) },
+    hit: HIT,
+  };
+
+  defs.frost = {
+    idle: {},
+    raise: { armR: E(-2.6, 0, 0.15), weapon: E(2.6, 0, 0), torso: E(-0.1, 0, 0) },
+    cast: { armR: E(-1.3, 0, 0), weapon: E(2.55, 0, 0), torso: E(0.1, 0, 0), armL: E(-0.6, 0, 0.4) },
+    hit: HIT,
+  };
+
+  for (const key of ['thunder', 'mutant']) {
+    const { arm, blade } = SWORD_REST[key];
+    const qU = aim(arm, [-0.15, 1, -0.25]);
+    const qD = aim(arm, [0, -0.35, 1]);
+    defs[key] = {
+      idle: {},
+      raise: { armR: qU, weapon: L(qU, blade, [0.1, 0.5, -0.85]), torso: E(-0.2, 0, 0), head: E(-0.1, 0, 0), armL: E(-0.6, 0, 0.5) },
+      chop: { armR: qD, weapon: L(qD, blade, [0.05, -0.55, 1]), torso: E(0.4, 0, 0), head: E(0.15, 0, 0), legR: E(-0.4, 0, 0), legL: E(0.3, 0, 0), armL: E(0.3, 0, 0.3) },
+      hit: HIT,
+    };
+  }
+
+  _bossPoseDefsCache = defs;
+  return defs;
+}
+
+/** Advance the current boss's pose blend + idle breathing. Called from updateBoss(dt). */
+function tickBossPose(dt) {
+  if (!bossRig) return;
+  const defs = getBossPoseDefs()[bossEl] || {};
+  poseBlendT = Math.min(1, poseBlendT + dt / POSE_BLEND_DUR);
+  applyPose(bossRig, defs[fromPoseName] || {}, defs[toPoseName] || {}, BOSS_EASE(poseBlendT));
+  // "Thở" nhẹ: torso nhún theo sin, biên độ ~0.5% chiều cao (6.4 * 0.005).
+  bossRig.joints.torso.position.y += Math.sin(performance.now() * 0.003) * (6.4 * 0.005);
+}
+
+/** World-space point near the weapon's business end, for VFX anchoring. */
+function bossWeaponTip(localOffset) {
+  const wj = bossRig?.joints?.weapon;
+  if (!wj) return bossGroup ? bossGroup.position.clone() : new THREE.Vector3();
+  wj.updateMatrixWorld(true);
+  return wj.localToWorld(new THREE.Vector3(...localOffset));
+}
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 function makeMat(color, emissive) {
@@ -733,22 +832,6 @@ export function createFallbackBlockBoss(bossType = 'thunder') {
   return group;
 }
 
-// Recolour a mesh of a variant boss (works on single and multi-material meshes)
-function _tintMaterial(mesh, variant, T) {
-  const tint = new T.Color(variant.tint);
-  const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-  mesh.material = mats.map(m => {
-    const mat = m.clone();
-    if (mat.color) mat.color.lerp(tint, variant.tintAmount ?? 0.5);
-    if (mat.emissive) {
-      mat.emissive.setHex(variant.emissive);
-      if ('emissiveIntensity' in mat) mat.emissiveIntensity = 1;
-    }
-    return mat;
-  });
-  if (mesh.material.length === 1) mesh.material = mesh.material[0];
-}
-
 export function getCurrentBossData() { return currentBossData; }
 
 export async function loadBossPoses(scene, element = 'thunder') {
@@ -760,11 +843,12 @@ export async function loadBossPoses(scene, element = 'thunder') {
   }
   el = String(el).toLowerCase();
 
-  // A variant boss (e.g. 'mutant') loads its base boss's models, recoloured
+  // Doc section 2.1: mutant has its own model now — only variants that
+  // AREN'T one of the 4 real rigs would need to borrow another's model.
   const variant = getVariant(el);
-  if (variant) el = variant.base;
-  currentBossData = BOSS_ROSTER.find(b => b.element === el) || currentBossData;
-  if (variant) currentBossData = { ...currentBossData, name: variant.name, variant: true };
+  const modelEl = ['fire', 'frost', 'thunder', 'mutant'].includes(el) ? el : (variant ? variant.base : el);
+  currentBossData = BOSS_ROSTER.find(b => b.element === (variant ? variant.base : el)) || currentBossData;
+  currentBossData = { ...currentBossData, element: el, ...(variant ? { name: variant.name, variant: true } : {}) };
 
   const currentTHREE = (typeof window !== 'undefined' && window.THREE) ? window.THREE : THREE;
   if (!currentTHREE) {
@@ -775,111 +859,65 @@ export async function loadBossPoses(scene, element = 'thunder') {
   if (!bossGroup) {
     bossGroup = new currentTHREE.Group();
   }
-
-  // Reset boss pose meshes & clear children
   while (bossGroup.children.length > 0) {
     bossGroup.remove(bossGroup.children[0]);
   }
-
-  for (const p of BOSS_POSE_NAMES) {
-    bossPoses[p] = null;
-  }
+  for (const p of BOSS_POSE_NAMES) bossPoses[p] = null;
+  bossRig = null;
+  bossEl = modelEl;
+  fromPoseName = toPoseName = 'idle';
+  poseBlendT = 1;
 
   customBossMaterials = [];
   customBossOrigColors = [];
   customBossOrigEmissives = [];
 
   const GLTFLoaderClass = currentTHREE.GLTFLoader || (typeof window !== 'undefined' ? window.THREE?.GLTFLoader : null);
-  const DracoLoaderClass = currentTHREE.DRACOLoader || (typeof window !== 'undefined' ? window.THREE?.DRACOLoader : null);
   const loader = GLTFLoaderClass ? new GLTFLoaderClass() : null;
-  if (loader && DracoLoaderClass) {
-    try {
-      const dracoLoader = new DracoLoaderClass();
-      dracoLoader.setDecoderPath('https://www.gstatic.com/draco/v1/decoders/');
-      loader.setDRACOLoader(dracoLoader);
-    } catch (e) {
-      console.warn('[Boss] DRACOLoader init warning:', e);
-    }
-  }
+  // No Draco on these GLBs (doc section 0): no DRACOLoader needed.
   if (loader && !loader.loadAsync) {
     loader.loadAsync = function(url) {
       return new Promise((resolve, reject) => loader.load(url, resolve, undefined, reject));
     };
   }
 
-  const loadSingleBossPose = async (pose) => {
-    const primaryUrl = `/assets/boss/boss_${el}_${pose}.glb`;
-    const fallbackUrl = `/assets/boss/boss_${el}_idle.glb`;
-    const emergencyUrl = `/assets/boss/boss_thunder_idle.glb`;
-
-    let gltf = null;
-    if (loader) {
-      try {
-        gltf = await loader.loadAsync(primaryUrl);
-        console.log(`[Asset Success] Loaded boss model: ${primaryUrl}`);
-      } catch (err) {
-        console.warn(`[Asset Warning] Missing ${primaryUrl}, trying fallback...`);
-        try {
-          gltf = await loader.loadAsync(fallbackUrl);
-          console.log(`[Asset Success] Loaded boss fallback: ${fallbackUrl}`);
-        } catch (err2) {
-          try {
-            gltf = await loader.loadAsync(emergencyUrl);
-            console.log(`[Asset Success] Loaded boss emergency: ${emergencyUrl}`);
-          } catch (err3) {
-            console.error(`[Asset Error] FAILED loading boss pose ${pose}:`, err3);
-          }
-        }
-      }
+  let gltf = null, rigJson = null;
+  if (loader) {
+    try {
+      [gltf, rigJson] = await Promise.all([
+        loader.loadAsync(`/assets/bosses3d/${modelEl}_boss.glb`),
+        fetch(`/assets/bosses3d/${modelEl}_boss.rig.json`).then(r => r.json()),
+      ]);
+      console.log(`[Asset Success] Loaded rigged boss: ${modelEl}_boss.glb`);
+    } catch (err) {
+      console.error(`[Asset Error] FAILED loading rigged boss "${modelEl}":`, err);
     }
+  }
 
-    if (gltf && gltf.scene) {
-      const mesh = gltf.scene;
-      mesh.traverse((c) => {
-        if (c.isMesh) {
-          c.castShadow = true;
-          c.receiveShadow = true;
-          if (c.material) {
-            c.material.transparent = false;
-            c.material.opacity = 1.0;
-            if (variant) _tintMaterial(c, variant, currentTHREE);
-          }
-        }
-      });
+  if (gltf && gltf.scene && rigJson) {
+    const r = buildRig(gltf.scene, rigJson, 6.4);
+    bossRig = r;
+    // Lệch 35°-ish về phía camera (doc section 2.2); straightened to 0 by
+    // playBossAttack while jumping toward the player, restored afterwards.
+    r.root.rotation.y = 0.5;
+    bossGroup.add(r.root);
+    tickBossPose(0);
 
-      // Standardize height to 6.4 (exactly 2.0x of player)
-      mesh.updateMatrixWorld(true);
-      const box = new currentTHREE.Box3().setFromObject(mesh);
-      const size = box.getSize(new currentTHREE.Vector3());
-      const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      const targetBossHeight = 6.4; // Exactly 2.0x of player (2.0 * 3.2)
-      const scale = targetBossHeight / maxDim;
-      mesh.scale.set(scale, scale, scale);
-
-      // Anchor bottom vertices precisely at floor level y = 0
-      mesh.updateMatrixWorld(true);
-      const scaledBox = new currentTHREE.Box3().setFromObject(mesh);
-      mesh.position.y = -scaledBox.min.y;
-      mesh.position.x = 0;
-      mesh.position.z = 0;
-
-      const poseGroup = new currentTHREE.Group();
-      poseGroup.name = `BossPose_${pose}`;
-      poseGroup.add(mesh);
-
-      poseGroup.visible = (pose === 'idle');
-      bossGroup.add(poseGroup);
-      bossPoses[pose] = poseGroup;
-      return poseGroup;
+    // Hook the rig's material(s) into the existing hit/defeat colour-flash
+    // system (doc section 2.4). Every part shares one cloned material from
+    // the source mesh, so this is usually a single entry.
+    const seen = new Set();
+    for (const name of Object.keys(r.parts)) {
+      const m = r.parts[name].material;
+      if (!m || seen.has(m)) continue;
+      seen.add(m);
+      customBossMaterials.push(m);
+      customBossOrigColors.push(m.color ? m.color.getHex() : undefined);
+      customBossOrigEmissives.push(m.emissive ? m.emissive.getHex() : undefined);
     }
-    return null;
-  };
-
-  // 1. PRIMARY IDLE MODEL: Only wait for idle model (< 1s) to resolve Question 1 immediately
-  await loadSingleBossPose('idle');
-
-  if (!bossPoses.idle) {
-    const fallback = createFallbackBlockBoss(el);
+  } else {
+    // Doc section 2.6: fall back to the simple procedural block boss.
+    const fallback = createFallbackBlockBoss(modelEl === 'mutant' ? 'frost' : modelEl);
     bossPoses.idle = fallback;
     bossGroup.add(fallback);
   }
@@ -887,38 +925,16 @@ export async function loadBossPoses(scene, element = 'thunder') {
   isCustomBoss = true;
   is2DBoss = false;
   window.bossModel = bossGroup;
-
-  // Set explicit initial visibility
-  if (bossPoses['idle']) bossPoses['idle'].visible = true;
   currentBossPose = 'idle';
 
-  bossGroup.position.set(4.8, 0, 0);
+  bossGroup.position.set(BOSS_HOME.x, BOSS_HOME.y, BOSS_HOME.z);
   bossGroup.rotation.y = -Math.PI / 2; // Face towards Player (-X)
 
   const targetScene = scene || (typeof window !== 'undefined' ? window.gameScene : null);
+  bossScene = targetScene;
   if (targetScene && !targetScene.children.includes(bossGroup)) {
     targetScene.add(bossGroup);
   }
-
-  // 2. Silently fetch remaining action poses in the background asynchronously
-  //    (a low-memory device skips the dense 'angry' pose and shows idle instead)
-  const remainingPoses = ['angry', 'attack', 'hit'];
-  (async () => {
-    for (const pose of bossActionPosesToLoad()) {
-      try {
-        await loadSingleBossPose(pose);
-      } catch (e) {
-        console.warn(`[Boss] Background load error for ${pose}:`, e);
-      }
-    }
-    // Update any missing poses with idle fallback
-    for (const pose of remainingPoses) {
-      if (!bossPoses[pose] && bossPoses.idle) {
-        bossPoses[pose] = bossPoses.idle;
-      }
-    }
-    console.log(`[Boss Loader] All poses ready in background for ${el}`);
-  })();
 
   return bossGroup;
 }
@@ -985,6 +1001,7 @@ export function updateBoss(deltaTime) {
   if (!bossGroup) return;
   TWEEN.update();
   idleTime += deltaTime;
+  tickBossPose(deltaTime);
 
   if (bossAngryAura && typeof bossAngryAura.update === 'function') {
     bossAngryAura.update(deltaTime);
@@ -1109,157 +1126,10 @@ export function updateBoss(deltaTime) {
       if (prog<0.5) { baseY=BOSS_HOME.y+Math.sin(prog/0.5*Math.PI)*3.0; posX=BOSS_HOME.x+prog/0.5*3.0*anim.dodgeDir; }
       else { posX=BOSS_HOME.x+(1-(prog-0.5)/0.5)*3.0*anim.dodgeDir; }
       if (prog>=1.0) anim.active=false;
-    } else if (anim.type==='attack') {
-      const el = anim.attackElement || 'thunder';
-      // ALL BOSSES REMAIN STATIONARY AT BOSS_HOME (NO PHYSICAL RUSH / LEAP SLAM)
-      posX = BOSS_HOME.x;
-      posZ = BOSS_HOME.z;
-
-      if (el === 'frost') {
-        // ❄️ Boss Băng (Crawling Frost Trail & Ice Spikes)
-        // 1. Windup & Channel on ground (prog < 0.35): channels frost energy at ground level
-        if (prog < 0.35) {
-          const t = prog / 0.35;
-          baseY = BOSS_HOME.y - 0.25 * t; // subtle ground channel crouch
-          bossGroup.rotation.z = -0.15 * t;
-          if (bossArmRightPivot) bossArmRightPivot.rotation.x = THREE.MathUtils.lerp(-Math.PI / 4, 0.35, t);
-          if (bossArmLeftPivot) bossArmLeftPivot.rotation.x = THREE.MathUtils.lerp(0, 0.35, t);
-        } else if (prog < 0.70) {
-          // 2. Frost trail rapidly crawls along floor to player's feet & erupts ice spikes
-          baseY = BOSS_HOME.y - 0.25;
-          bossGroup.rotation.z = -0.15;
-          if (!anim.vfxFired) {
-            anim.vfxFired = true;
-            try { Audio.playFrost?.(); } catch(e) {}
-            Effects.spawnBossFrostTrailAndSpikes(
-              new THREE.Vector3(BOSS_HOME.x - 0.5, 0.05, 0),
-              new THREE.Vector3(-3.0, 0, 0),
-              () => {
-                if (!anim.peakFired) {
-                  anim.peakFired = true;
-                  if (anim.onPeak) anim.onPeak();
-                }
-              }
-            );
-          }
-        } else {
-          // 3. Return smoothly to ready stance
-          const t = (prog - 0.70) / 0.30;
-          baseY = THREE.MathUtils.lerp(BOSS_HOME.y - 0.25, BOSS_HOME.y, t);
-          bossGroup.rotation.z = THREE.MathUtils.lerp(-0.15, 0, t);
-          if (bossArmRightPivot) bossArmRightPivot.rotation.x = THREE.MathUtils.lerp(0.35, -Math.PI / 4, t);
-          if (bossArmLeftPivot) bossArmLeftPivot.rotation.x = THREE.MathUtils.lerp(0.35, 0, t);
-        }
-
-        if (prog >= 0.70 && !anim.peakFired) {
-          anim.peakFired = true;
-          if (anim.onPeak) anim.onPeak();
-        }
-
-        if (prog >= 1.0) {
-          anim.active = false;
-          baseY = BOSS_HOME.y;
-          bossGroup.rotation.z = 0;
-          if (bossArmRightPivot) bossArmRightPivot.rotation.x = -Math.PI / 4;
-          if (bossArmLeftPivot) bossArmLeftPivot.rotation.x = 0;
-          if (anim.onComplete) anim.onComplete();
-        }
-
-      } else if (el === 'fire') {
-        // 🔥 Boss Hỏa (Meteor Shower)
-        // 1. Windup & Summon Sky Aura (prog < 0.35): raises arms summoning fiery aura above
-        if (prog < 0.35) {
-          const t = prog / 0.35;
-          baseY = BOSS_HOME.y + 0.35 * t;
-          bossGroup.rotation.z = -0.15 * t;
-          if (bossArmRightPivot) bossArmRightPivot.rotation.x = THREE.MathUtils.lerp(-Math.PI / 4, -Math.PI * 0.75, t);
-          if (bossArmLeftPivot) bossArmLeftPivot.rotation.x = THREE.MathUtils.lerp(0, -Math.PI * 0.75, t);
-        } else if (prog < 0.70) {
-          // 2. Meteors rain down diagonally from top sky onto player position
-          baseY = BOSS_HOME.y + 0.35;
-          bossGroup.rotation.z = -0.15;
-          if (!anim.vfxFired) {
-            anim.vfxFired = true;
-            try { Audio.playFire?.(); } catch(e) {}
-            Effects.spawnBossMeteorShower(
-              new THREE.Vector3(-3.0, 0.5, 0),
-              () => {
-                if (!anim.peakFired) {
-                  anim.peakFired = true;
-                  if (anim.onPeak) anim.onPeak();
-                }
-              }
-            );
-          }
-        } else {
-          // 3. Return smoothly to ready stance
-          const t = (prog - 0.70) / 0.30;
-          baseY = THREE.MathUtils.lerp(BOSS_HOME.y + 0.35, BOSS_HOME.y, t);
-          bossGroup.rotation.z = THREE.MathUtils.lerp(-0.15, 0, t);
-          if (bossArmRightPivot) bossArmRightPivot.rotation.x = THREE.MathUtils.lerp(-Math.PI * 0.75, -Math.PI / 4, t);
-          if (bossArmLeftPivot) bossArmLeftPivot.rotation.x = THREE.MathUtils.lerp(-Math.PI * 0.75, 0, t);
-        }
-
-        if (prog >= 0.70 && !anim.peakFired) {
-          anim.peakFired = true;
-          if (anim.onPeak) anim.onPeak();
-        }
-
-        if (prog >= 1.0) {
-          anim.active = false;
-          baseY = BOSS_HOME.y;
-          bossGroup.rotation.z = 0;
-          if (bossArmRightPivot) bossArmRightPivot.rotation.x = -Math.PI / 4;
-          if (bossArmLeftPivot) bossArmLeftPivot.rotation.x = 0;
-          if (anim.onComplete) anim.onComplete();
-        }
-
-      } else {
-        // ⚡ Thunder Boss: Stationary charge and shoots direct linear lightning beam
-        if (prog < 0.30) {
-          // Windup raise staff/arm
-          const t = prog / 0.30;
-          baseY = BOSS_HOME.y + 0.35 * t;
-          bossGroup.rotation.z = -0.12 * t;
-        } else if (prog < 0.65) {
-          // Firing crackling beam directly across arena hitting player
-          baseY = BOSS_HOME.y + 0.35;
-          bossGroup.rotation.z = -0.12;
-          if (!anim.vfxFired) {
-            anim.vfxFired = true;
-            try { Audio.playThunder?.(); } catch(e) {}
-            Effects.spawnBossLightningBeam(
-              new THREE.Vector3(BOSS_HOME.x - 0.5, 3.8, 0),
-              new THREE.Vector3(-3.0, 1.5, 0),
-              380,
-              () => {
-                if (!anim.peakFired) {
-                  anim.peakFired = true;
-                  if (anim.onPeak) anim.onPeak();
-                }
-              }
-            );
-          }
-        } else {
-          // Return
-          const t = (prog - 0.65) / 0.35;
-          baseY = THREE.MathUtils.lerp(BOSS_HOME.y + 0.35, BOSS_HOME.y, t);
-          bossGroup.rotation.z = THREE.MathUtils.lerp(-0.12, 0, t);
-        }
-
-        if (prog >= 0.65 && !anim.peakFired) {
-          anim.peakFired = true;
-          if (anim.onPeak) anim.onPeak();
-        }
-
-        if (prog >= 1.0) {
-          anim.active = false;
-          baseY = BOSS_HOME.y;
-          bossGroup.rotation.z = 0;
-          if (anim.onComplete) anim.onComplete();
-        }
-      }
     }
+    // 'attack' is no longer driven here — playBossAttack (doc section 3)
+    // self-drives its own position tweens via the TWEEN engine above,
+    // independent of this idle-sway/hurt/dodge/defeat state machine.
   }
   if (!isBossPositionOverridden) {
     bossGroup.position.set(posX, baseY, BOSS_HOME.z);
@@ -1347,94 +1217,167 @@ export function playBossDodge() {
   anim.active=true; anim.type='dodge'; anim.t=0; anim.duration=0.6; anim.dodgeDir=1;
 }
 
-export function playBossAttack(element, onPeak, onComplete) {
+/**
+ * Boss attacks the player (doc AG_BOSS_3D.md section 3). The choreography is
+ * chosen by the boss's WEAPON (bossEl: the rig actually loaded), not by
+ * `element`/visualElement — "Băng nhân đột biến" fights with a sword like
+ * Sét, even though its sound/arena theme borrows from Frost.
+ *
+ * @param {string} element  visualElement-resolved stage, for audio cues only
+ * @param {Function} onPeak  called exactly when the attack lands on the player
+ * @param {Function} onComplete  called when the boss is back to idle
+ * @param {{isMilestone?:boolean, setTimeScale?:Function, playerPos?:{x,y,z}}} opts
+ */
+export function playBossAttack(element, onPeak, onComplete, opts = {}) {
   if (!bossGroup) {
     if (onPeak) onPeak();
     if (onComplete) onComplete();
     return;
   }
-  const el = element || currentBossData?.element || 'thunder';
+  const soundEl = element || currentBossData?.element || 'thunder';
+  const weapon = bossRig ? bossEl : 'thunder'; // fallback block boss: old thunder-beam feel
+  const pPos = (opts.playerPos && opts.playerPos.x !== undefined) ? opts.playerPos : { x: -4.5, y: 0, z: 0 };
+  const isMilestone = !!opts.isMilestone;
+  const setTimeScale = opts.setTimeScale;
 
-  // Step 1: Switch to 'angry' pose (~300ms)
-  setBossPose('angry');
-
+  setBossPositionOverride(true);
   let peakFired = false;
   let completeFired = false;
-
-  const safePeak = () => {
-    if (!peakFired) {
-      peakFired = true;
-      anim.peakFired = true;
-      if (onPeak) onPeak();
-    }
+  const safePeak = () => { if (!peakFired) { peakFired = true; if (onPeak) onPeak(); } };
+  const finish = () => {
+    if (completeFired) return;
+    completeFired = true;
+    clearTimeout(anim._safetyTimer);
+    safePeak();
+    setBossPose('idle');
+    if (bossRig) bossRig.root.rotation.y = 0.5;
+    setBossPositionOverride(false);
+    if (onComplete) onComplete();
   };
 
-  const safeComplete = () => {
-    if (!completeFired) {
-      completeFired = true;
-      safePeak();
-      anim.active = false;
-      setBossPose('idle');
-      if (onComplete) onComplete();
-    }
-  };
-
-  // Safety fallback timer to prevent combat turn freeze under any circumstance
+  // Doc section 3: safety timer raised from 1600ms to 3000ms (each attack
+  // can now run up to ~1.8s, plus the jump-back for sword wielders).
   clearTimeout(anim._safetyTimer);
   anim._safetyTimer = setTimeout(() => {
     console.warn('[boss] playBossAttack safety timeout triggered');
-    safeComplete();
-  }, 1600);
+    finish();
+  }, 3000);
+
+  setBossPose('angry'); // raise pose, held briefly
 
   setTimeout(() => {
-    // Step 2: Switch to 'attack' pose
-    setBossPose('attack');
+    if (weapon === 'frost') {
+      // ❄️ Stands still, points the staff, beam to the player's chest.
+      if (isMilestone) setTimeScale?.(1.0); // no jump to peak at — snap here instead
+      setBossPose('cast');
+      try { Audio.playFrost?.(); } catch (e) {}
+      const fx = Effects.createFrostBeamFX(bossScene);
+      const target = new THREE.Vector3(pPos.x, (pPos.y || 0) + 1.6, pPos.z);
+      const tipOffset = [0.02, 0.5, -0.01];
+      const start = performance.now();
+      const grow = () => {
+        const k = Math.min(1, (performance.now() - start) / 150);
+        fx.set(bossWeaponTip(tipOffset), target, k);
+        if (k < 1) requestAnimationFrame(grow); else hold();
+      };
+      const hold = () => {
+        safePeak();
+        const holdStart = performance.now();
+        const step = () => {
+          const el2 = performance.now() - holdStart;
+          if (el2 < 800) {
+            fx.set(bossWeaponTip(tipOffset), target, 1);
+            requestAnimationFrame(step);
+          } else {
+            const fadeStart = performance.now();
+            const fade = () => {
+              const fk = 1 - Math.min(1, (performance.now() - fadeStart) / 120);
+              fx.set(bossWeaponTip(tipOffset), target, fk);
+              if (fk > 0) requestAnimationFrame(fade);
+              else { fx.dispose(); setBossPose('idle'); setTimeout(finish, 150); }
+            };
+            fade();
+          }
+        };
+        step();
+      };
+      requestAnimationFrame(grow);
 
-    anim.active = true;
-    anim.type = 'attack';
-    anim.attackElement = el;
-    anim.t = 0;
-    anim.duration = (el === 'frost') ? 0.95 : (el === 'fire') ? 0.95 : 0.90;
-    anim.onPeak = safePeak;
-    anim.onComplete = () => {
-      clearTimeout(anim._safetyTimer);
-      safeComplete();
-    };
-    anim.peakFired = false;
-    anim.vfxFired = true;
+    } else if (weapon === 'fire') {
+      // 🔥 Jumps straight up in place, hammer smashes the ground, fire runs
+      // to the player's feet.
+      setBossPose('raise');
+      new TWEEN.Tween(bossGroup.position).to({ y: BOSS_HOME.y + 2.5 }, isMilestone ? 2800 : 400)
+        .easing(TWEEN.Easing.Quadratic.Out)
+        .onComplete(() => {
+          if (isMilestone) setTimeScale?.(1.0);
+          setBossPose('smash');
+          new TWEEN.Tween(bossGroup.position).to({ y: BOSS_HOME.y }, 150)
+            .easing(TWEEN.Easing.Quadratic.In)
+            .onComplete(() => {
+              try { Audio.playFire?.(); } catch (e) {}
+              Effects.triggerShake(0.3, 0.25);
+              const impact = bossWeaponTip([0, -0.3, 0.3]);
+              impact.y = 0;
+              const feet = { x: pPos.x, y: 0, z: pPos.z };
+              Effects.spawnBossFireWave?.(impact, feet, () => {
+                safePeak();
+                setBossPose('idle');
+                setTimeout(finish, 150);
+              });
+            }).start();
+        }).start();
 
-    // Instantly trigger elemental spell VFX
-    if (el === 'fire') {
-      try { Audio.playFire?.(); } catch(e) {}
-      Effects.spawnBossMoltenFlameWave(
-        new THREE.Vector3(BOSS_HOME.x - 0.5, 0.05, 0),
-        new THREE.Vector3(-4.5, 0.05, 0),
-        480,
-        () => {
-          safePeak();
-        }
-      );
-    } else if (el === 'frost') {
-      try { Audio.playFrost?.(); } catch(e) {}
-      Effects.spawnBossFrostSpikeWave(
-        new THREE.Vector3(BOSS_HOME.x - 0.5, 0.05, 0),
-        new THREE.Vector3(-4.5, 0.05, 0),
-        480,
-        () => {
-          safePeak();
-        }
-      );
     } else {
-      // thunder
-      try { Audio.playThunder?.(); } catch(e) {}
-      Effects.spawnBossLightningBeam(
-        new THREE.Vector3(BOSS_HOME.x - 0.5, 3.8, 0),
-        new THREE.Vector3(-4.5, 1.5, 0),
-        380,
-        () => {
-          safePeak();
-        }
-      );
+      // ⚡ Sét / 🧬 Băng nhân đột biến: jump to the player, chop down, jump
+      // back in an arc. Only the lightning proc differs.
+      if (bossRig) bossRig.root.rotation.y = 0; // face the player while airborne
+      setBossPose('raise');
+      const apex = { x: pPos.x + 3.5, y: 4.5, z: 0 };
+      const strike = { x: pPos.x + 2.2, y: 0.5, z: 0 };
+      const leapMs = isMilestone ? 2800 : 450;
+
+      const goBack = () => {
+        setBossPose('idle');
+        new TWEEN.Tween(bossGroup.position)
+          .to({ x: BOSS_HOME.x, y: BOSS_HOME.y, z: BOSS_HOME.z }, 450)
+          .easing(TWEEN.Easing.Quadratic.Out)
+          .onUpdate((k) => { bossGroup.position.y = BOSS_HOME.y + Math.sin(k * Math.PI) * 1.8; })
+          .onComplete(() => {
+            if (bossRig) bossRig.root.rotation.y = 0.5;
+            setTimeout(finish, 150);
+          }).start();
+      };
+
+      new TWEEN.Tween(bossGroup.position).to(apex, leapMs)
+        .easing(TWEEN.Easing.Quadratic.Out)
+        .onComplete(() => {
+          if (isMilestone) setTimeScale?.(1.0);
+          setBossPose('chop');
+          new TWEEN.Tween(bossGroup.position).to(strike, 150)
+            .easing(TWEEN.Easing.Quadratic.In)
+            .onComplete(() => {
+              if (weapon === 'thunder') {
+                try { Audio.playThunder?.(); } catch (e) {}
+                const headPos = new THREE.Vector3(pPos.x, (pPos.y || 0) + 2.2, pPos.z);
+                Effects.spawnSkyThunderbolt?.(headPos);
+                Effects.screenFlash?.('#ffffff', 0.18);
+                setTimeout(() => {
+                  Effects.spawnSkyThunderbolt?.(headPos);
+                  safePeak();
+                  goBack();
+                }, 130);
+              } else {
+                // mutant: no lightning — a short white flare + light shake only.
+                // Sound still follows visualElement (frost), per doc section 2.5.
+                try { Audio[`play${soundEl[0].toUpperCase()}${soundEl.slice(1)}`]?.(); } catch (e) {}
+                Effects.screenFlash?.('#ffffff', 0.1);
+                Effects.triggerShake(0.25, 0.2);
+                safePeak();
+                goBack();
+              }
+            }).start();
+        }).start();
     }
   }, 300);
 }
@@ -1508,15 +1451,20 @@ export function resetBossState() {
   defeatCompleteCallbacks = [];
   isBossPositionOverridden = false;
   stopBossSuperSaiyanAura();
+  clearTimeout(anim._safetyTimer);
   if (bossArmPivot) bossArmPivot.rotation.set(0, 0, 0);
   if (bossArmRightPivot) bossArmRightPivot.rotation.set(-Math.PI / 4, 0, 0);
   if (bossArmLeftPivot) bossArmLeftPivot.rotation.set(0, 0, 0);
   if (customBossBone && customBossBone._baseRotX !== undefined) {
     customBossBone.rotation.x = customBossBone._baseRotX;
   }
+  // Rigged boss: back to idle pose and the camera-facing tilt.
+  fromPoseName = toPoseName = 'idle';
+  poseBlendT = 1;
+  if (bossRig) bossRig.root.rotation.y = 0.5;
   if (bossGroup) {
     bossGroup.position.set(BOSS_HOME.x, BOSS_HOME.y, BOSS_HOME.z);
-    bossGroup.rotation.set(0, 0, 0);
+    bossGroup.rotation.set(0, -Math.PI / 2, 0);
     bossGroup.scale.set(1, 1, 1);
     bossGroup.visible = true;
     if (customBossRoot) {

@@ -667,53 +667,6 @@ function bossHeadPos() {
 }
 
 /**
- * ❄️ Frost beam: staff tip -> boss, lifted as-is from frost_cast_proof.html
- * (trụ sáng + lõi trắng + mảnh băng chạy dọc + quả cầu sáng ở boss).
- */
-function createFrostBeamFX(scene) {
-  const T = THREE;
-  const beamMat = new T.MeshBasicMaterial({ color: 0x9fe8ff, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false });
-  const beam = new T.Mesh(new T.CylinderGeometry(0.12, 0.22, 1, 16, 1, true), beamMat);
-  const coreMat = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false });
-  const core = new T.Mesh(new T.CylinderGeometry(0.05, 0.08, 1, 8, 1, true), coreMat);
-  const N = 90;
-  const shardsMat = new T.PointsMaterial({ color: 0xd8f6ff, size: 0.18, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false });
-  const shards = new T.Points(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(new Float32Array(N * 3), 3)), shardsMat);
-  const burstMat = new T.MeshBasicMaterial({ color: 0xbff0ff, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false });
-  const burst = new T.Mesh(new T.SphereGeometry(1, 20, 14), burstMat);
-  scene.add(beam, core, shards, burst);
-  const tmp = new T.Vector3(); const up = new T.Vector3(0, 1, 0);
-  let tAcc = 0;
-  function set(fromWorld, targetWorld, k) {
-    tAcc += 1 / 60;
-    const dir = tmp.copy(targetWorld).sub(fromWorld); const len = Math.max(0.01, dir.length()); dir.normalize();
-    for (const m of [beam, core]) {
-      m.position.copy(fromWorld).addScaledVector(dir, len / 2);
-      m.quaternion.setFromUnitVectors(up, dir);
-      const w = 1 + 0.15 * Math.sin(tAcc * 40);
-      m.scale.set(w, len, w);
-    }
-    beamMat.opacity = 0.55 * k; coreMat.opacity = 0.9 * k;
-    const a = shards.geometry.attributes.position.array;
-    for (let i = 0; i < N; i++) {
-      const f = ((i / N) + tAcc * 2.2) % 1;
-      const p = fromWorld.clone().addScaledVector(dir, len * f);
-      p.x += Math.sin(i * 7.1 + tAcc * 20) * 0.18;
-      p.y += Math.cos(i * 3.3 + tAcc * 17) * 0.18;
-      a.set([p.x, p.y, p.z], i * 3);
-    }
-    shards.geometry.attributes.position.needsUpdate = true; shardsMat.opacity = k;
-    burst.position.copy(targetWorld); burst.scale.setScalar(0.4 + 0.9 * k + 0.1 * Math.sin(tAcc * 30)); burstMat.opacity = 0.45 * k;
-  }
-  function dispose() {
-    scene.remove(beam, core, shards, burst);
-    beam.geometry.dispose(); core.geometry.dispose(); shards.geometry.dispose(); burst.geometry.dispose();
-    beamMat.dispose(); coreMat.dispose(); shardsMat.dispose(); burstMat.dispose();
-  }
-  return { set, dispose };
-}
-
-/**
  * Creates a rigged (single-GLB, puppet-cut) character instance for the
  * frost/fire/thunder outfits. Returns the same shape as createPlayerInstance
  * so scene.js / combat.js do not need to change (doc section 1.1).
@@ -810,7 +763,7 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
     setPose(poseA);
     setTimeout(() => {
       setPose(poseB);
-      const fx = createFrostBeamFX(targetScene || scene);
+      const fx = Effects.createFrostBeamFX(targetScene || scene);
       // Beam starts at the orb on the STAFF TIP, not the hand/weapon-joint
       // origin — same orbLocal trick as frost_cast_proof.html: an
       // absolute-model-space point re-based into the weapon joint's local

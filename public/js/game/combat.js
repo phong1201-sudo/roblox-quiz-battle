@@ -1010,187 +1010,89 @@ export function executeCombatTurn(ev, onDone) {
   };
 
   const executeBossBranch = () => {
-    const bossObj = Boss.getBossObject();
     const playerObj = Player.getPlayerObject();
     // Rigged frost/fire/thunder (docs/AG_NHAN_VAT_3D.md): plays its own
     // playHurt/playDodge pose in place instead of the old setPlayerPose +
     // position-tween choreography (the rig doesn't leap, it just moves joints).
     const p1Rig = getFighterInstance();
     const isRig = !!(p1Rig && p1Rig._rig);
-    Boss.setBossPositionOverride(true);
+    // Boss.playBossAttack() now owns setBossPositionOverride itself (doc
+    // AG_BOSS_3D.md section 3), so it isn't set here any more.
+
+    // Rigged frost/fire/thunder/mutant boss (docs/AG_BOSS_3D.md): playBossAttack
+    // now owns the whole attack — pose, any jump, boss-side VFX, and the trip
+    // back to BOSS_HOME — so both branches below just feed it onPeak/onComplete
+    // instead of duplicating boss choreography here.
+    const victimPos = (isRig && p1Rig?.group) ? p1Rig.group.position : Player.getPosition();
+
+    const onPeak = (isBarrage) => {
+      try { Audio.playHit?.(); } catch (e) {}
+      Effects.triggerShake(isBarrage ? 0.75 : 0.45, isBarrage ? 0.6 : 0.35);
+      Effects.screenFlash(isBarrage ? 'rgba(239,35,60,0.6)' : 'rgba(239,35,60,0.4)', isBarrage ? 0.4 : 0.3);
+
+      const outfit = getActivePlayerOutfit();
+      const incomingDamage = (outfit === 'default') ? 2 : 1;
+      // Hit VFX and damage numbers go on the fighter actually on screen (the
+      // rigged instance when there is one, not the hidden legacy playerGroup).
+      const playerPos = new THREE.Vector3().copy(victimPos);
+      const textPos = new THREE.Vector3(playerPos.x, playerPos.y + 2.0, playerPos.z);
+      spawnIncomingDamageNumbers(textPos, incomingDamage, bossElement, isBarrage ? 40 : 32, isBarrage ? '💥 BARRAGE ' : '');
+      Effects.triggerPlayerHitVFX(bossElement, playerPos);
+
+      if (isRig) {
+        p1Rig.playHurt({ onDone: () => {} });
+      } else {
+        Player.setPlayerPose('hit');
+        if (playerObj && typeof TWEEN !== 'undefined') {
+          new TWEEN.Tween(playerObj.position)
+            .to({ x: isBarrage ? -5.4 : -5.2, y: 0.0, z: 0.0 }, 150)
+            .easing(TWEEN.Easing.Quadratic.Out)
+            .start();
+        }
+        setTimeout(() => {
+          if (playerObj && typeof TWEEN !== 'undefined') {
+            new TWEEN.Tween(playerObj.position)
+              .to({ x: -4.5, y: 0.0, z: 0.0 }, 250)
+              .easing(TWEEN.Easing.Quadratic.Out)
+              .onComplete(() => { Player.setPlayerPose('idle'); })
+              .start();
+          } else {
+            Player.setPlayerPose('idle');
+          }
+        }, 500);
+      }
+    };
+
+    const onBossDone = () => {
+      if (ev.remainingPlayerHp !== undefined && hud.updateHpBars) {
+        const hpMap = {};
+        if (window.gameState?.myId) hpMap[window.gameState.myId] = ev.remainingPlayerHp;
+        hud.updateHpBars(hpMap, ev.currentBossHp);
+      }
+      resetCameraToDefault(500, doneWrapper);
+    };
 
     if (isBossMilestone) {
-      // 1. True Anime Hyper Slow-Motion Freeze-Frame Drift (timeScale = 0.03) for 2.8s
+      // True Anime Hyper Slow-Motion Freeze-Frame Drift (timeScale = 0.03) for 2.8s
       setCombatTimeScale(0.03);
       // Shot 3: Over-the-Shoulder Boss Cam looking down at player (doubled distance)
       triggerCinematicShot(3, 2800);
 
-      // Player in dodge pose trying to evade
+      // Player in dodge pose trying to evade (the barrage lands anyway)
       if (isRig) p1Rig.playDodge({ onDone: () => {} });
       else Player.setPlayerPose('dodge');
-      Boss.setBossPose('angry');
 
-      // Spawn ground wave / projectile creeping toward player during the 2.8s hyper slow-mo!
-      if (bossElement === 'frost') {
-        Effects.spawnBossFrostSpikeWave(
-          new THREE.Vector3(4.8 - 0.5, 0.05, 0),
-          new THREE.Vector3(-4.5, 0.05, 0),
-          2700,
-          null
-        );
-      } else if (bossElement === 'fire') {
-        Effects.spawnBossMoltenFlameWave(
-          new THREE.Vector3(4.8 - 0.5, 0.05, 0),
-          new THREE.Vector3(-4.5, 0.05, 0),
-          2700,
-          null
-        );
-      } else {
-        Effects.spawnBossLightningBeam(
-          new THREE.Vector3(4.8 - 0.5, 3.8, 0),
-          new THREE.Vector3(-4.5, 1.5, 0),
-          2700,
-          null
-        );
-      }
-
-      // Slow charge & projectile creep for 2800ms
-      setTimeout(() => {
-        // Exactly when the strike or projectile hits: snap instantly back to timeScale = 1.0!
-        setCombatTimeScale(1.0);
-        Boss.setBossPose('attack');
-
-        try { Audio.playHit?.(); } catch (e) {}
-        Effects.triggerShake(0.75, 0.6);
-        Effects.screenFlash('rgba(239,35,60,0.6)', 0.4);
-
-        const outfit = getActivePlayerOutfit();
-        const incomingDamage = (outfit === 'default') ? 2 : 1;
-        const playerPos = Player.getPosition();
-        const textPos = new THREE.Vector3(playerPos.x, playerPos.y + 2.0, playerPos.z);
-        spawnIncomingDamageNumbers(textPos, incomingDamage, bossElement, 40, '💥 BARRAGE ');
-
-        // Full-body damage VFX upon hit (Fire: burning, Frost: frozen ice block, Thunder: lightning explosion)
-        Effects.triggerPlayerHitVFX(bossElement, playerPos);
-
-        const finishMilestoneHit = () => {
-          Boss.setBossPositionOverride(false);
-          Boss.setBossPose('idle');
-          if (ev.remainingPlayerHp !== undefined && hud.updateHpBars) {
-            const hpMap = {};
-            if (window.gameState?.myId) hpMap[window.gameState.myId] = ev.remainingPlayerHp;
-            hud.updateHpBars(hpMap, ev.currentBossHp);
-          }
-          resetCameraToDefault(500, doneWrapper);
-        };
-
-        if (isRig) {
-          p1Rig.playHurt({ onDone: finishMilestoneHit });
-        } else {
-          Player.setPlayerPose('hit');
-          if (playerObj && typeof TWEEN !== 'undefined') {
-            new TWEEN.Tween(playerObj.position)
-              .to({ x: -5.4, y: 0.0, z: 0.0 }, 150)
-              .easing(TWEEN.Easing.Quadratic.Out)
-              .start();
-          }
-
-          setTimeout(() => {
-            if (playerObj && typeof TWEEN !== 'undefined') {
-              new TWEEN.Tween(playerObj.position)
-                .to({ x: -4.5, y: 0.0, z: 0.0 }, 250)
-                .easing(TWEEN.Easing.Quadratic.Out)
-                .onComplete(() => {
-                  Player.setPlayerPose('idle');
-                })
-                .start();
-            } else {
-              Player.setPlayerPose('idle');
-            }
-            finishMilestoneHit();
-          }, 500);
-        }
-
-      }, 2800);
+      Boss.playBossAttack(bossElement, () => onPeak(true), onBossDone, {
+        isMilestone: true,
+        setTimeScale: setCombatTimeScale,
+        playerPos: victimPos,
+      });
 
     } else {
       // Normal wrong answer:
       triggerCinematicShot();
-      Boss.setBossPose('angry');
-
       setTimeout(() => {
-        Boss.setBossPose('attack');
-        if (bossObj && typeof TWEEN !== 'undefined') {
-          new TWEEN.Tween(bossObj.position)
-            .to({ x: 3.0, y: 0.0, z: 0.0 }, 300)
-            .easing(TWEEN.Easing.Quadratic.Out)
-            .start();
-        }
-
-        Boss.playBossAttack(bossElement, () => {
-          try { Audio.playHit?.(); } catch (e) {}
-          Effects.triggerShake(0.45, 0.35);
-          Effects.screenFlash('rgba(239,35,60,0.4)', 0.3);
-
-          const outfit = getActivePlayerOutfit();
-          const incomingDamage = (outfit === 'default') ? 2 : 1;
-          const playerPos = Player.getPosition();
-          const textPos = new THREE.Vector3(playerPos.x, playerPos.y + 2.0, playerPos.z);
-          spawnIncomingDamageNumbers(textPos, incomingDamage, bossElement, 32);
-
-          // Full-body damage VFX upon hit (Fire: burning, Frost: frozen ice block, Thunder: lightning explosion)
-          Effects.triggerPlayerHitVFX(bossElement, playerPos);
-
-          const finishNormalHit = () => {
-            if (bossObj && typeof TWEEN !== 'undefined') {
-              new TWEEN.Tween(bossObj.position)
-                .to({ x: 4.5, y: 0.0, z: 0.0 }, 300)
-                .easing(TWEEN.Easing.Quadratic.Out)
-                .onComplete(() => {
-                  Boss.setBossPositionOverride(false);
-                  Boss.setBossPose('idle');
-                  if (ev.remainingPlayerHp !== undefined && hud.updateHpBars) {
-                    const hpMap = {};
-                    if (window.gameState?.myId) hpMap[window.gameState.myId] = ev.remainingPlayerHp;
-                    hud.updateHpBars(hpMap, ev.currentBossHp);
-                  }
-                  resetCameraToDefault(500, doneWrapper);
-                })
-                .start();
-            } else {
-              Boss.setBossPositionOverride(false);
-              Boss.setBossPose('idle');
-              resetCameraToDefault(500, doneWrapper);
-            }
-          };
-
-          if (isRig) {
-            p1Rig.playHurt({ onDone: finishNormalHit });
-          } else {
-            Player.setPlayerPose('hit');
-            if (playerObj && typeof TWEEN !== 'undefined') {
-              new TWEEN.Tween(playerObj.position)
-                .to({ x: -5.2, y: 0.0, z: 0.0 }, 150)
-                .easing(TWEEN.Easing.Quadratic.Out)
-                .start();
-            }
-
-            setTimeout(() => {
-              if (playerObj && typeof TWEEN !== 'undefined') {
-                new TWEEN.Tween(playerObj.position)
-                  .to({ x: -4.5, y: 0.0, z: 0.0 }, 250)
-                  .easing(TWEEN.Easing.Quadratic.Out)
-                  .onComplete(() => {
-                    Player.setPlayerPose('idle');
-                  })
-                  .start();
-              } else {
-                Player.setPlayerPose('idle');
-              }
-              finishNormalHit();
-            }, 500);
-          }
-        }, () => {});
+        Boss.playBossAttack(bossElement, () => onPeak(false), onBossDone, { playerPos: victimPos });
       }, 1100);
     }
   };

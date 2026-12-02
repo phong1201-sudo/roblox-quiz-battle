@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0}</style>
+<script src="/v/build/three.min.js"></script><script src="/v/examples/js/loaders/GLTFLoader.js"></script></head><body>
+<script type="module">
+import { buildRig, applyPose } from './rigSplit.js';
+const W=360,H=420;const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.outputEncoding=THREE.sRGBEncoding;document.body.appendChild(R.domElement);
+const E=(x,y,z)=>new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,z));const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+window.E=E;window.V=V;const A=(f,t)=>new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(...f).normalize(),new THREE.Vector3(...t).normalize());const L=(qa,f,t)=>qa.clone().invert().multiply(A(f,t));window.A=A;window.L=L;
+window.__run=async(n,poses,rotY)=>{const scene=new THREE.Scene();scene.background=new THREE.Color(0xdfe6ee);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x888888,1.1));const d=new THREE.DirectionalLight(0xffffff,0.6);d.position.set(2,3,4);scene.add(d);
+ const g=await new THREE.GLTFLoader().loadAsync(n+'_lite.glb');const rig=await (await fetch(n+'.rig.json?'+Math.random())).json();
+ const r=buildRig(g.scene,rig,3.2);r.root.rotation.y=rotY;if(window.__dbg){const c={weapon:0xff0000,armR:0x0000ff,armL:0x00aa00,head:0xffaa00};for(const [k,m] of Object.entries(r.parts))if(c[k])m.material=new THREE.MeshBasicMaterial({color:c[k]});}scene.add(r.root);
+ const cam=new THREE.PerspectiveCamera(40,W/H,0.1,100);cam.position.set(0,2.0,6.2);cam.lookAt(0,1.7,0);
+ const A=window.A,L=window.L;const P=eval('('+poses+')');const out={};for(const [k,p] of Object.entries(P)){applyPose(r,p,p,1);R.render(scene,cam);out[k]=R.domElement.toDataURL('image/png');}return out;};
+window.__ready=true;
+</script></body></html>
