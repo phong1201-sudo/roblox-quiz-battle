@@ -388,6 +388,16 @@ function _repoSeedVersion() {
   catch (e) { return null; }
 }
 
+// Optional "elements": ["fire"] in seed.json limits the install to those
+// banks; the others keep whatever the database holds (admin uploads included).
+function _repoSeedElements() {
+  try {
+    const list = JSON.parse(fs.readFileSync(SEED_FILE, 'utf8')).elements;
+    if (Array.isArray(list) && list.length) return list.map(e => String(e).toLowerCase()).filter(e => ELEMENTS.includes(e));
+  } catch (e) {}
+  return ELEMENTS.slice();
+}
+
 // Explanations and subjects added to the repository files later are copied
 // onto the matching questions (same text) of a bank restored from MongoDB,
 // without touching anything the admin uploaded. Returns how many were filled.
@@ -408,17 +418,21 @@ async function hydrate(store) {
   if (!store || !store.kvGet) return;
   try {
     const repoSeed = _repoSeedVersion();
+    let installed = [];
     if (repoSeed && (await store.kvGet('question_seed')) !== repoSeed) {
-      for (const el of ELEMENTS) await store.kvSet(`questions:${el}`, _loadBank(el));
-      const settings = {};
-      ELEMENTS.forEach(el => { settings[el] = { scope: 'all' }; });
+      installed = _repoSeedElements();
+      for (const el of installed) await store.kvSet(`questions:${el}`, _loadBank(el));
+      const prev = (await store.kvGet('question_settings')) || {};
+      const settings = (installed.length === ELEMENTS.length) ? {} : { ...prev };
+      installed.forEach(el => { settings[el] = { scope: 'all' }; });
       fs.writeFileSync(SETTINGS_FILE, JSON.stringify(settings, null, 2), 'utf8');
       await store.kvSet('question_settings', settings);
       await store.kvSet('question_seed', repoSeed);
-      console.log(`[questionBank] Installed question set "${repoSeed}" from the repository.`);
-      return;
+      console.log(`[questionBank] Installed question set "${repoSeed}" (${installed.join(', ')}) from the repository.`);
+      if (installed.length === ELEMENTS.length) return;
     }
     for (const el of ELEMENTS) {
+      if (installed.includes(el)) continue;
       const repoBank = _loadBank(el);   // the files shipped in the repository
       const saved = await store.kvGet(`questions:${el}`);
       if (Array.isArray(saved)) {
@@ -430,6 +444,7 @@ async function hydrate(store) {
           (added ? ` (+${added} explanations from the repository).` : '.'));
       }
     }
+    if (installed.length) return;   // settings already written above
     const settings = await store.kvGet('question_settings');
     if (settings && typeof settings === 'object') {
       fs.writeFileSync(SETTINGS_FILE, JSON.stringify(settings, null, 2), 'utf8');

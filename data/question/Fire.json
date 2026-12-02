@@ -748,5 +748,457 @@
     "explanation": "Chất khí cũng tác dụng lực đẩy Archimedes; khí nóng hoặc khí nhẹ trong khí cầu làm trọng lượng nhỏ hơn lực đẩy của không khí.",
     "batch": 1,
     "batchLabel": "CLB KHTN 8 – Lý: Bài 17"
+  },
+  {
+    "id": 51,
+    "question": "Dấu hiệu cơ bản nhất để nhận biết một vật bị nhiễm điện do cọ xát là gì?",
+    "options": [
+      "Hút các vật nhẹ như mẩu giấy vụn",
+      "Phát ra ánh sáng chói lòa trong bóng tối",
+      "Luôn đẩy tất cả các vật đặt ở gần nó",
+      "Làm nóng chảy các vật bằng kim loại xung quanh"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Vật nhiễm điện do cọ xát có khả năng hút các vật nhẹ như mẩu giấy vụn, sợi tóc, bụi.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 52,
+    "question": "Khi cọ xát thanh nhựa sẫm màu bằng mảnh vải khô, điều gì xảy ra với các hạt mang điện?",
+    "options": [
+      "Electron dịch chuyển từ vải sang thanh nhựa",
+      "Electron dịch chuyển từ thanh nhựa sang vải",
+      "Điện tích dương dịch chuyển từ vải sang thanh nhựa",
+      "Điện tích dương dịch chuyển từ thanh nhựa sang vải"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Khi cọ xát, electron dịch chuyển từ vải sang thanh nhựa: thanh nhựa thừa electron nên nhiễm điện âm, vải thiếu electron nên nhiễm điện dương.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 53,
+    "question": "Có bao nhiêu loại điện tích và chúng tương tác với nhau như thế nào?",
+    "options": [
+      "Hai loại điện tích; cùng loại đẩy nhau, khác loại hút nhau",
+      "Hai loại điện tích; cùng loại hút nhau, khác loại đẩy nhau",
+      "Ba loại điện tích; tất cả đều hút lẫn nhau",
+      "Một loại điện tích duy nhất; luôn đẩy nhau"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Có hai loại điện tích là dương và âm. Các điện tích cùng loại đẩy nhau, khác loại hút nhau.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 54,
+    "question": "Đưa một thanh thủy tinh đã nhiễm điện dương lại gần một quả cầu nhẹ treo bằng sợi tơ mảnh, thấy quả cầu bị hút về phía thanh thủy tinh. Kết luận nào đúng nhất?",
+    "options": [
+      "Quả cầu chắc chắn nhiễm điện dương",
+      "Quả cầu có thể nhiễm điện âm hoặc trung hòa về điện",
+      "Quả cầu chắc chắn trung hòa về điện",
+      "Quả cầu không chịu bất kỳ lực tương tác nào"
+    ],
+    "answer": 1,
+    "subject": "Vật lí",
+    "explanation": "Vật nhiễm điện hút cả vật nhiễm điện trái dấu lẫn vật trung hòa (vật nhẹ). Vì vậy quả cầu có thể nhiễm điện âm hoặc trung hòa, không thể kết luận chắc chắn.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 55,
+    "question": "Vì sao cánh quạt điện quay lâu ngày thường bám nhiều bụi ở mép cánh dù không khí có vẻ sạch?",
+    "options": [
+      "Cánh quạt cọ xát với không khí khi quay nên bị nhiễm điện và hút bụi",
+      "Cánh quạt bị nam châm bên trong động cơ hút bụi vào",
+      "Bụi chỉ rơi từ trần nhà xuống đúng vị trí mép cánh quạt",
+      "Không khí bị ngưng tụ thành nước rồi giữ chặt bụi trên cánh"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Cánh quạt quay cọ xát với không khí nên bị nhiễm điện; mép cánh cọ xát mạnh nhất nên hút nhiều bụi nhất.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 56,
+    "question": "Khi chải tóc khô bằng lược nhựa vào ngày hanh khô, tóc thường bị dựng đứng lên. Hiện tượng này giải thích ra sao?",
+    "options": [
+      "Lược nhựa làm tóc nóng lên và nở ra",
+      "Các sợi tóc nhiễm điện cùng loại nên đẩy nhau",
+      "Các sợi tóc nhiễm điện trái dấu nên hút nhau",
+      "Lực hấp dẫn của Trái Đất tác dụng lên tóc giảm đi"
+    ],
+    "answer": 1,
+    "subject": "Vật lí",
+    "explanation": "Lược cọ xát làm các sợi tóc nhiễm điện cùng loại; các điện tích cùng loại đẩy nhau nên tóc dựng lên, tách xa nhau.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 57,
+    "question": "Khi nào một vật nhiễm điện được coi là nhiễm điện âm?",
+    "options": [
+      "Khi vật nhận thêm electron so với trạng thái trung hòa",
+      "Khi vật mất bớt electron so với trạng thái trung hòa",
+      "Khi vật nhận thêm các hạt nhân nguyên tử từ vật khác",
+      "Khi tổng số electron bằng tổng số điện tích dương trong vật"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Vật nhiễm điện âm khi nhận thêm electron; vật nhiễm điện dương khi mất bớt electron.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 58,
+    "question": "Tại sao vào những ngày thời tiết ẩm ướt, các thí nghiệm nhiễm điện do cọ xát thường kém rõ rệt hơn ngày hanh khô?",
+    "options": [
+      "Hơi nước trong không khí dễ làm điện tích rò rỉ, trung hòa bớt",
+      "Độ ẩm cao làm các vật nặng hơn nên lực hút giảm hoàn toàn",
+      "Nhiệt độ thấp làm electron ngừng chuyển động bên trong vật",
+      "Hơi nước biến mọi vật cách điện thành vật nhiễm điện dương"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Không khí ẩm có nhiều hơi nước, điện tích trên vật dễ rò rỉ qua lớp ẩm và bị trung hòa, nên hiện tượng nhiễm điện kém rõ.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 59,
+    "question": "Dòng điện là gì?",
+    "options": [
+      "Dòng các hạt mang điện dịch chuyển có hướng",
+      "Sự chuyển động hỗn loạn của các nguyên tử trong vật",
+      "Trạng thái đứng yên của các electron trong dây dẫn",
+      "Hiện tượng các vật nhiễm điện hút nhau từ xa"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Dòng điện là dòng các hạt mang điện (điện tích) dịch chuyển có hướng.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 60,
+    "question": "Vai trò chính của nguồn điện trong mạch điện là gì?",
+    "options": [
+      "Cung cấp và duy trì dòng điện chạy trong mạch",
+      "Ngắt dòng điện tự động khi mạch hoạt động bình thường",
+      "Biến đổi toàn bộ quang năng thành nhiệt năng",
+      "Cản trở hoàn toàn sự dịch chuyển của các electron"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Nguồn điện cung cấp và duy trì dòng điện chạy trong mạch kín, giúp các thiết bị điện hoạt động.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 61,
+    "question": "Mỗi nguồn điện thông thường (như pin, ắc-quy) có đặc điểm nào sau đây?",
+    "options": [
+      "Có hai cực: cực dương (+) và cực âm (-)",
+      "Chỉ có một cực duy nhất là cực dương (+)",
+      "Không phân biệt cực vì hai đầu giống hệt nhau",
+      "Chỉ tạo ra dòng điện khi được ngâm trong nước tinh khiết"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Mỗi nguồn điện có hai cực: cực dương (+) và cực âm (-).",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 62,
+    "question": "Nhóm vật liệu nào sau đây gồm toàn các vật dẫn điện tốt?",
+    "options": [
+      "Đồng, nhôm, bạc, than chì",
+      "Thủy tinh, nhựa PVC, cao su, sứ",
+      "Gỗ khô, không khí khô, đồng, giấy khô",
+      "Nước nguyên chất, nhựa, sắt, thủy tinh"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Đồng, nhôm, bạc là kim loại dẫn điện tốt; than chì (graphite) cũng là vật dẫn điện. Các nhóm còn lại có vật cách điện như nhựa, gỗ khô, thủy tinh.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 63,
+    "question": "Vì sao lõi dây điện thường làm bằng đồng hoặc nhôm, còn vỏ bọc bên ngoài làm bằng nhựa hoặc cao su?",
+    "options": [
+      "Lõi dẫn điện tốt để đưa điện tới thiết bị; vỏ cách điện giúp an toàn và tránh rò điện",
+      "Lõi cách điện để giữ điện không thoát ra; vỏ dẫn điện để truyền điện nhanh hơn",
+      "Cả lõi và vỏ đều là chất cách điện nhằm tiết kiệm chi phí sản xuất",
+      "Đồng và nhôm nhẹ hơn nhựa nên dễ uốn cong khi lắp đặt"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Lõi đồng hoặc nhôm dẫn điện tốt để truyền điện; vỏ nhựa hoặc cao su cách điện để ngăn rò điện và giữ an toàn cho người dùng.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 64,
+    "question": "Vật liệu nào sau đây thường được dùng làm vật cách điện?",
+    "options": [
+      "Sứ cách điện trên cột điện cao thế",
+      "Dây tóc bóng đèn làm bằng vonfram",
+      "Chốt cắm của phích cắm điện làm bằng đồng",
+      "Dung dịch muối ăn pha trong nước"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Sứ là vật cách điện, nên được dùng làm sứ đỡ dây trên cột điện. Vonfram, đồng và dung dịch muối đều dẫn điện.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 65,
+    "question": "Trong dây dẫn kim loại có dòng điện chạy qua, hạt nào dịch chuyển có hướng tạo nên dòng điện?",
+    "options": [
+      "Các electron tự do",
+      "Các hạt nhân nguyên tử kim loại",
+      "Các phân tử khí oxi trong kim loại",
+      "Các điện tích dương tự do"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Trong kim loại, dòng điện là dòng các electron tự do dịch chuyển có hướng.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 66,
+    "question": "Khi tháo pin ra khỏi đèn pin và đặt riêng trên bàn, điều gì xảy ra với dòng điện trong đèn pin?",
+    "options": [
+      "Không có dòng điện chạy qua bóng đèn vì không còn nguồn điện nối vào mạch",
+      "Dòng điện vẫn chạy trong bóng đèn thêm vài phút rồi mới tắt",
+      "Bóng đèn sáng mạnh hơn do không bị pin cản trở",
+      "Các electron trong dây dẫn tự động chạy ngược chiều nhau"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Không có nguồn điện thì mạch không có dòng điện, nên bóng đèn không sáng.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 67,
+    "question": "Một mạch điện đơn giản gồm những bộ phận cơ bản nào?",
+    "options": [
+      "Nguồn điện, dây dẫn, công tắc (khóa K) và thiết bị tiêu thụ điện",
+      "Chỉ cần dây dẫn nối liền hai đầu bóng đèn với nhau",
+      "Nguồn điện và vỏ nhựa bọc ngoài không cần dây nối",
+      "Công tắc, cầu chì và vỏ bóng đèn bằng thủy tinh"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Mạch điện đơn giản gồm nguồn điện, dây dẫn, công tắc (khóa K) và thiết bị tiêu thụ điện (bóng đèn…).",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 68,
+    "question": "Theo quy ước, chiều dòng điện trong mạch điện kín có chiều như thế nào?",
+    "options": [
+      "Từ cực dương qua dây dẫn và các thiết bị điện tới cực âm của nguồn điện",
+      "Từ cực âm qua dây dẫn và các thiết bị điện tới cực dương của nguồn điện",
+      "Luôn đi từ công tắc tới nguồn điện rồi dừng lại ở bóng đèn",
+      "Chạy đồng thời từ hai cực đi vào giữa bóng đèn"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Theo quy ước, chiều dòng điện đi từ cực dương, qua dây dẫn và các thiết bị, tới cực âm của nguồn điện.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 69,
+    "question": "Trong mạch điện đơn giản dùng pin và bóng đèn có khóa K, khi nào bóng đèn sáng bình thường (giả sử pin còn điện và dây, đèn tốt)?",
+    "options": [
+      "Khi khóa K đóng tạo thành mạch điện kín",
+      "Khi khóa K mở để không khí lọt vào mạch",
+      "Khi tháo một đầu dây nối khỏi cực âm của pin",
+      "Khi nối hai cực của pin trực tiếp với nhau không qua đèn"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Bóng đèn chỉ sáng khi mạch kín, tức là khi khóa K đóng.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện",
+    "group": "lý-khóa-K-mạch-kín-hở"
+  },
+  {
+    "id": 70,
+    "question": "Vì sao người ta vẽ sơ đồ mạch điện bằng các kí hiệu quy ước?",
+    "options": [
+      "Để biểu diễn mạch điện gọn gàng, rõ ràng và dễ đọc, dễ trao đổi thống nhất",
+      "Vì không thể chụp ảnh hay vẽ hình thật của bất kỳ thiết bị điện nào",
+      "Để che giấu nguyên lý hoạt động của mạch điện với người sử dụng",
+      "Vì các kí hiệu quy ước thay thế được hoàn toàn cho dây dẫn thật"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Kí hiệu quy ước giúp vẽ sơ đồ mạch điện gọn, rõ, dễ đọc và mọi người hiểu thống nhất.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 71,
+    "question": "Trên kí hiệu của nguồn điện (pin hoặc ắc-quy) trong sơ đồ mạch điện, vạch dài và mảnh biểu diễn cực nào?",
+    "options": [
+      "Cực dương (+)",
+      "Cực âm (-)",
+      "Dây trung tính không mang điện",
+      "Công tắc đóng ngắt mạch"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Trong kí hiệu nguồn điện, vạch dài và mảnh là cực dương (+), vạch ngắn và đậm là cực âm (-).",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 72,
+    "question": "Khi khóa K đang mở trong một mạch điện dùng pin và bóng đèn, mạch điện ở trạng thái nào?",
+    "options": [
+      "Mạch hở, không có dòng điện chạy qua bóng đèn",
+      "Mạch kín, dòng điện chạy qua bóng đèn cực đại",
+      "Đoản mạch, pin nóng lên rất nhanh",
+      "Dòng điện chạy từ cực âm qua đèn sang cực dương"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Khóa K mở làm mạch bị hở, không có dòng điện chạy qua nên bóng đèn không sáng.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện",
+    "group": "lý-khóa-K-mạch-kín-hở"
+  },
+  {
+    "id": 73,
+    "question": "Nếu đảo ngược hai đầu dây nối vào cực dương và cực âm của một nguồn điện một chiều cho bóng đèn dây tóc thông thường, điều gì xảy ra?",
+    "options": [
+      "Chiều dòng điện trong mạch đảo ngược, bóng đèn dây tóc vẫn sáng",
+      "Bóng đèn dây tóc không thể sáng được nữa",
+      "Bóng đèn hút nhiệt từ không khí làm phòng lạnh đi",
+      "Dây dẫn biến thành chất cách điện hoàn toàn"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Đảo hai cực nguồn thì chiều dòng điện đảo ngược; bóng đèn dây tóc không phân biệt chiều dòng điện nên vẫn sáng.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 74,
+    "question": "Thiết bị gia dụng nào hoạt động chủ yếu dựa vào tác dụng nhiệt của dòng điện?",
+    "options": [
+      "Bàn là (bàn ủi) điện",
+      "Chuông điện rung cơ học",
+      "La bàn từ tính cầm tay",
+      "Bút thử điện chứa khí neon"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Bàn là có dây đốt nóng: dòng điện chạy qua làm dây nóng lên, đó là tác dụng nhiệt.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 75,
+    "question": "Cầu chì bảo vệ mạch điện hoạt động dựa trên tác dụng nào của dòng điện?",
+    "options": [
+      "Tác dụng nhiệt",
+      "Tác dụng hóa học",
+      "Tác dụng sinh lí",
+      "Tác dụng phát sáng"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Khi dòng điện quá lớn, dây chì nóng lên và nóng chảy, ngắt mạch: cầu chì dựa vào tác dụng nhiệt.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 76,
+    "question": "Khi cho dòng điện chạy qua một cuộn dây dẫn quấn quanh lõi sắt non, cuộn dây có thể hút các vật nhỏ bằng sắt. Hiện tượng này thể hiện tác dụng nào của dòng điện?",
+    "options": [
+      "Tác dụng từ",
+      "Tác dụng hóa học",
+      "Tác dụng sinh lí",
+      "Tác dụng phát sáng"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Cuộn dây có dòng điện quấn quanh lõi sắt non thành nam châm điện, hút được vật bằng sắt: tác dụng từ.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 77,
+    "question": "Khi cho dòng điện chạy qua dung dịch đồng sunfat, trên thỏi than nối với cực âm thấy có lớp đồng bám vào. Đây là biểu hiện của tác dụng nào?",
+    "options": [
+      "Tác dụng hóa học",
+      "Tác dụng từ",
+      "Tác dụng nhiệt",
+      "Tác dụng sinh lí"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Dòng điện đi qua dung dịch muối đồng làm đồng bám vào cực âm: tác dụng hóa học.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 78,
+    "question": "Trong y học, một số thiết bị xung điện điều trị cơ bắp hoặc châm cứu điện vận dụng chủ yếu tác dụng nào của dòng điện?",
+    "options": [
+      "Tác dụng sinh lí",
+      "Tác dụng hóa học",
+      "Tác dụng từ",
+      "Tác dụng phát sáng"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Dòng điện đi qua cơ thể làm co cơ, kích thích thần kinh: tác dụng sinh lí, được dùng trong máy xung điện, châm cứu điện.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 79,
+    "question": "Bóng đèn bút thử điện sáng lên khi thử điện thể hiện tác dụng nào của dòng điện?",
+    "options": [
+      "Tác dụng phát sáng",
+      "Tác dụng từ",
+      "Tác dụng hóa học",
+      "Tác dụng sinh lí"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Bóng đèn neon trong bút thử điện sáng lên khi có dòng điện đi qua: tác dụng phát sáng.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 80,
+    "question": "Tại sao dòng điện có thể gây nguy hiểm nghiêm trọng cho cơ thể con người nếu chạm phải dây điện trần mang điện?",
+    "options": [
+      "Dòng điện đi qua cơ thể gây tác dụng sinh lí mạnh (co giật cơ, ảnh hưởng tim, hô hấp) và tác dụng nhiệt",
+      "Dòng điện làm cơ thể bị nhiễm từ trường vĩnh viễn",
+      "Dòng điện biến toàn bộ xương trong cơ thể thành chất dẫn điện",
+      "Dòng điện chỉ gây hại khi người đó đang cầm vật bằng nhựa khô"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Dòng điện qua cơ thể gây tác dụng sinh lí mạnh (co giật cơ, rối loạn tim, ngừng thở) và tác dụng nhiệt (gây bỏng), rất nguy hiểm.",
+    "batch": 2,
+    "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
   }
 ]
