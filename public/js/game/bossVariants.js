@@ -6,14 +6,12 @@
 
 export const BOSS_VARIANTS = {
   // Băng nhân đột biến — the special boss for advanced biology (HSG Sinh 8).
-  // The frost titan, mutated: toxic green ice with violet veins.
+  // Has its own 3D model now (docs/AG_BOSS_3D.md) — base/light are kept only
+  // for sound and arena theming (visualElement()), no more tint recolouring.
   mutant: {
     base: 'frost',
     name: 'Băng nhân đột biến',
     emoji: '🧬',
-    tint: 0x55ff99,        // body colour is pulled towards this
-    tintAmount: 0.6,
-    emissive: 0x1f7a3c,    // faint bioluminescent glow
     light: 0x66ff99,
   },
 };
