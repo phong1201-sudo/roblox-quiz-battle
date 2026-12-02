@@ -2,6 +2,37 @@ import * as Audio from '../audio.js';
 import { LOW_MEMORY_DEVICE } from './deviceProfile.js';
 import * as Fire from './fireShader.js';
 
+// How long a fighter stays frozen / shocked / on fire after a hit (seconds).
+// Doubled from the first version so players can actually see it.
+export const HIT_FX_SECONDS = { frost: 1.2, thunder: 1.2, fire: 2.0 };
+
+// Thick lightning: WebGL ignores Line.linewidth, so bolts are chains of thin
+// cylinders — a white core plus a wider additive cyan glow.
+function _thickBolt(pts, coreR, glowR, glowColor = 0x66e0ff) {
+  const g = new THREE.Group();
+  const core = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const glow = new THREE.MeshBasicMaterial({ color: glowColor, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false });
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  for (let i = 0; i + 5 < pts.length; i += 3) {
+    a.set(pts[i], pts[i + 1], pts[i + 2]); b.set(pts[i + 3], pts[i + 4], pts[i + 5]);
+    const len = a.distanceTo(b); if (len < 1e-4) continue;
+    const mid = a.clone().add(b).multiplyScalar(0.5);
+    const q = new THREE.Quaternion().setFromUnitVectors(up, b.clone().sub(a).normalize());
+    for (const [r, m] of [[coreR, core], [glowR, glow]]) {
+      const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len + r, 6, 1, true), m);
+      c.position.copy(mid); c.quaternion.copy(q); g.add(c);
+    }
+  }
+  g.userData.dispose = () => { g.traverse(o => o.geometry && o.geometry.dispose()); core.dispose(); glow.dispose(); };
+  return g;
+}
+function _flashBolt(pts, coreR, glowR, ms, glowColor) {
+  if (!sceneRef) return;
+  const g = _thickBolt(pts, coreR, glowR, glowColor);
+  sceneRef.add(g);
+  setTimeout(() => { if (sceneRef) sceneRef.remove(g); g.userData.dispose(); }, ms);
+}
+
 let particles = [];
 let sceneRef, cameraRef;
 let shakeTime = 0, shakeMagnitude = 0;
@@ -1199,7 +1230,7 @@ export function spawnBossFireWave(startPos, targetPos, onImpact, targetObject3D,
   if (!sceneRef) { if (onImpact) onImpact(); return; }
 
   // Chỗ búa chạm đất.
-  Fire.spawnFlame(sceneRef, startPos, 2.4, 0.7);
+  Fire.spawnFlame(sceneRef, startPos, 3.6, 0.8);
   spawnGroundGlow(startPos, 0.5);
 
   const dx = targetPos.x - startPos.x, dz = (targetPos.z || 0) - (startPos.z || 0);
@@ -1222,13 +1253,13 @@ export function spawnBossFireWave(startPos, targetPos, onImpact, targetObject3D,
         y: 0,
         z: (startPos.z || 0) + dz * frac + perpZ * jitter,
       };
-      const h = 0.9 + Math.random() * 0.6;
+      const h = 3.4 + Math.random() * 0.9;   // visible flame about as tall as a fighter
       Fire.spawnFlame(sceneRef, pos, h, 0.6);
       spawnScorchMark(pos, 1.0);
 
       if (i === steps) {
         if (onImpact) onImpact();
-        if (targetObject3D) Fire.engulf(targetObject3D, sceneRef, targetHeight || 3.2, 1.0);
+        if (targetObject3D) Fire.engulf(targetObject3D, sceneRef, targetHeight || 3.2, HIT_FX_SECONDS.fire);
       }
     }, delay);
   }
@@ -1928,7 +1959,7 @@ function _shakeOnHit(targetObject3D, height, { green = false } = {}) {
   const amp = height * 0.06 * (green ? 0.6 : 1); // "nhẹ" for the mutant boss
   const orig = targetObject3D.position.clone();
   const start = performance.now();
-  const duration = 600;
+  const duration = HIT_FX_SECONDS.thunder * 1000;
   let nextStepAt = 0;
   const tick = () => {
     const elapsed = performance.now() - start;
@@ -1972,15 +2003,12 @@ function _spawnZigzagBolts(targetObject3D, height) {
         const t = i / segs;
         pts.push(center.x + ox + (Math.random() - 0.5) * 0.25, center.y + t * (topY - center.y), center.z + oz + (Math.random() - 0.5) * 0.25);
       }
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(pts), 3));
-      const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xbfffff }));
-      sceneRef.add(line);
-      particles.push({ mesh: line, life: 0.12, maxLife: 0.12, isLine: true });
+      _flashBolt(pts, 0.045 * height / 3.2, 0.13 * height / 3.2, 140);
     }
   };
   draw();
-  setTimeout(draw, 250); // chớp 2 lần trong 0.6s rung
+  setTimeout(draw, 400);   // chớp 3 lần trong 1,2 s rung
+  setTimeout(draw, 800);
 }
 
 function _spawnColorSparks(targetObject3D, height, color, count) {
@@ -2017,7 +2045,7 @@ export function applyElementHit(element, targetObject3D, height = 3.2, opts = {}
     targetObject3D.getWorldPosition(pos);
     pos.y += height * 0.4;
     try { Audio.playIceShatter?.(); } catch (e) {}
-    _iceBlockEffect(pos, height, (opts.duration || 0.6) * 1000, opts.onDone);
+    _iceBlockEffect(pos, height, (opts.duration || HIT_FX_SECONDS.frost) * 1000, opts.onDone);
     return;
   }
 
@@ -2026,16 +2054,16 @@ export function applyElementHit(element, targetObject3D, height = 3.2, opts = {}
     // section 3: "đừng chạy hai lần").
     if (!opts.skipEngulf) {
       try { Audio.playFire?.(); } catch (e) {}
-      Fire.engulf(targetObject3D, sceneRef, height, opts.duration || 1.0);
+      Fire.engulf(targetObject3D, sceneRef, height, opts.duration || HIT_FX_SECONDS.fire);
     }
-    if (opts.onDone) setTimeout(opts.onDone, (opts.duration || 1.0) * 1000);
+    if (opts.onDone) setTimeout(opts.onDone, (opts.duration || HIT_FX_SECONDS.fire) * 1000);
     return;
   }
 
   if (el === 'thunder' || el === 'mutant') {
     try { Audio.playThunder?.(); } catch (e) {}
     _shakeOnHit(targetObject3D, height, { green: el === 'mutant' });
-    if (opts.onDone) setTimeout(opts.onDone, 600);
+    if (opts.onDone) setTimeout(opts.onDone, HIT_FX_SECONDS.thunder * 1000);
     return;
   }
 
@@ -2215,11 +2243,16 @@ export function spawnSkyThunderbolt(targetPos) {
     const z = startPos.z + (targetPos.z - startPos.z) * t + (i > 0 && i < segments ? (Math.random() - 0.5) * 1.5 : 0);
     pts.push(x, y, z);
   }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pts), 3));
-  const mat = new THREE.LineBasicMaterial({ color: 0xffffff, linewidth: 4 });
-  const bolt = new THREE.Line(geo, mat);
+  const bolt = _thickBolt(pts, 0.14, 0.42);
   sceneRef.add(bolt);
+  // a couple of side branches
+  for (let k = 0; k < 2; k++) {
+    const i0 = 3 * (6 + Math.floor(Math.random() * 6));
+    const bp = [pts[i0], pts[i0 + 1], pts[i0 + 2]];
+    let x = bp[0], y = bp[1], z = bp[2]; const dx = (Math.random() - 0.5) * 2;
+    for (let j = 0; j < 4; j++) { x += dx + (Math.random() - 0.5); y -= 1.2 + Math.random(); z += (Math.random() - 0.5); bp.push(x, y, z); }
+    bolt.add(_thickBolt(bp, 0.06, 0.2));
+  }
 
   const pLight = new THREE.PointLight(0x00ffff, 4, 25);
   pLight.position.set(targetPos.x, targetPos.y + 2, targetPos.z);
@@ -2230,10 +2263,9 @@ export function spawnSkyThunderbolt(targetPos) {
       sceneRef.remove(bolt);
       sceneRef.remove(pLight);
     }
-    geo.dispose();
-    mat.dispose();
+    bolt.traverse(o => { if (o.userData.dispose) o.userData.dispose(); });
     pLight.dispose();
-  }, 250);
+  }, 300);
 }
 
 /**

@@ -144,11 +144,27 @@ export function engulf(target, scene, height = 3.2, duration = 1.0, opts = {}) {
     ring.push({ mesh, angle });
   }
 
+  // Big flames IN FRONT of the target (towards the camera) so the whole body
+  // disappears inside the fire; the target itself is hidden while the fire is
+  // at full strength and shows again as the fire dies down.
+  const cover = [];
+  const coverCount = budget(lowPerf ? 2 : 3);
+  for (let i = 0; i < coverCount; i++) {
+    const mat = createFireMaterial();
+    const mesh = new THREE.Mesh(flameGeometry(), mat);
+    const h = height * (1.55 + Math.random() * 0.25);
+    mesh.scale.set(h * 0.85, h / 1.6, 1);
+    scene.add(mesh);
+    flames.push({ mesh, mat, born: performance.now(), life: duration * 1000, embers: [], scene });
+    cover.push({ mesh, side: (i - (coverCount - 1) / 2) * height * 0.22, front: height * (0.12 + 0.06 * i) });
+  }
+  const hideAt = 180, showAt = Math.max(hideAt + 100, duration * 1000 - 380);
+
   const light = new THREE.PointLight(0xff6600, 2.2, 8);
   light.position.set(worldPos.x, worldPos.y + height * 0.5, worldPos.z);
   scene.add(light);
 
-  const rec = { target, ring, radius, light, chestY: height * 0.5, born: performance.now(), duration: duration * 1000, scene };
+  const rec = { target, ring, cover, hideAt, showAt, hidden: false, radius, light, chestY: height * 0.5, born: performance.now(), duration: duration * 1000, scene };
   engulfs.push(rec);
   return rec;
 }
@@ -170,6 +186,7 @@ export function updateFlames(dt, camera) {
     const e = engulfs[i];
     const elapsed = now - e.born;
     if (elapsed >= e.duration || !e.target.parent) {
+      if (e.hidden) { e.target.visible = true; e.hidden = false; }
       if (e.scene) e.scene.remove(e.light);
       engulfs.splice(i, 1);
       continue;
@@ -179,6 +196,15 @@ export function updateFlames(dt, camera) {
     for (const r of e.ring) {
       r.mesh.position.set(worldPos.x + Math.cos(r.angle) * e.radius, worldPos.y, worldPos.z + Math.sin(r.angle) * e.radius);
     }
+    if (camera && e.cover.length) {
+      const toCam = new THREE.Vector3(camera.position.x - worldPos.x, 0, camera.position.z - worldPos.z).normalize();
+      const side = new THREE.Vector3(toCam.z, 0, -toCam.x);
+      for (const c of e.cover) {
+        c.mesh.position.set(worldPos.x + toCam.x * c.front + side.x * c.side, worldPos.y, worldPos.z + toCam.z * c.front + side.z * c.side);
+      }
+    }
+    const shouldHide = elapsed >= e.hideAt && elapsed < e.showAt;
+    if (shouldHide !== e.hidden) { e.target.visible = !shouldHide; e.hidden = shouldHide; }
     e.light.position.set(worldPos.x, worldPos.y + e.chestY, worldPos.z);
     e.light.intensity = 1.6 + Math.sin(now * 0.02) * 0.8;
   }
