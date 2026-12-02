@@ -26,15 +26,18 @@ void main(){
   // lưỡi lửa: nhiễu cuộn lên trên, uốn ngang theo chiều cao
   vec2 q = vec2(uv.x * 3.0 + fbm(vec2(uv.y * 2.0 - t * 0.6, uSeed)) * 0.8, uv.y * 2.4 - t);
   float n = fbm(q);
-  // thân lửa: rộng ở đáy, nhọn dần lên trên
-  float body = 1.0 - smoothstep(0.0, 0.5 - uv.y * 0.32, abs(uv.x - 0.5));
-  float flame = body * (n * 1.35 - uv.y * 0.95) ;
-  flame = clamp(flame * 2.2, 0.0, 1.0) * uIntensity;
-  // dải màu: trắng-vàng ở lõi, cam, đỏ sẫm ở mép
-  vec3 col = mix(vec3(0.55,0.05,0.0), vec3(1.0,0.38,0.02), smoothstep(0.05,0.45,flame));
-  col = mix(col, vec3(1.0,0.82,0.35), smoothstep(0.45,0.8,flame));
-  col = mix(col, vec3(1.0,0.97,0.85), smoothstep(0.8,1.0,flame));
-  gl_FragColor = vec4(col * flame * 1.6, flame);
+  // thân lửa: rộng ở đáy, nhọn dần lên trên; lưỡi lửa vươn tới gần đỉnh mặt phẳng
+  float body = 1.0 - smoothstep(0.02, 0.48 - uv.y * 0.40, abs(uv.x - 0.5 + (n - 0.5) * 0.25 * uv.y));
+  float flame = body * (n * 1.55 - uv.y * 0.78);
+  flame *= smoothstep(0.0, 0.10, uv.y);                 // chân lửa mềm, không có cạnh thẳng
+  flame = clamp(flame * 1.7, 0.0, 1.0) * uIntensity;
+  // dải màu: đỏ sẫm ở mép, cam, vàng, lõi trắng-vàng chỉ ở chỗ đậm nhất
+  vec3 col = mix(vec3(0.45,0.04,0.0), vec3(1.0,0.33,0.02), smoothstep(0.02,0.40,flame));
+  col = mix(col, vec3(1.0,0.72,0.22), smoothstep(0.40,0.75,flame));
+  col = mix(col, vec3(1.0,0.93,0.72), smoothstep(0.82,1.0,flame));
+  float a = smoothstep(0.0, 0.35, flame);
+  // premultiplied: sáng như lửa nhưng không cháy trắng khi nhiều ngọn chồng lên nhau
+  gl_FragColor = vec4(col * a, a * 0.85);
 }
 `;
 
@@ -49,7 +52,11 @@ export function createFireMaterial() {
     fragmentShader: FRAGMENT_SHADER,
     transparent: true,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    // premultiplied alpha: ONE / ONE_MINUS_SRC_ALPHA (glows, but stacked
+    // flames saturate to orange instead of burning out to white)
+    blending: THREE.CustomBlending,
+    blendSrc: THREE.OneFactor,
+    blendDst: THREE.OneMinusSrcAlphaFactor,
     side: THREE.DoubleSide,
   });
 }

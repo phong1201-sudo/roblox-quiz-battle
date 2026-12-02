@@ -1199,7 +1199,7 @@ export function spawnBossFireWave(startPos, targetPos, onImpact, targetObject3D,
   if (!sceneRef) { if (onImpact) onImpact(); return; }
 
   // Chỗ búa chạm đất.
-  Fire.spawnFlame(sceneRef, startPos, 1.5, 0.5);
+  Fire.spawnFlame(sceneRef, startPos, 2.4, 0.7);
   spawnGroundGlow(startPos, 0.5);
 
   const dx = targetPos.x - startPos.x, dz = (targetPos.z || 0) - (startPos.z || 0);
@@ -1207,7 +1207,7 @@ export function spawnBossFireWave(startPos, targetPos, onImpact, targetObject3D,
   const dirX = dx / dist, dirZ = dz / dist;
   const perpX = -dirZ, perpZ = dirX;
 
-  const spacing = LOW_MEMORY_DEVICE ? 0.7 : 0.35;
+  const spacing = LOW_MEMORY_DEVICE ? 0.8 : 0.45;
   const speed = 12; // units/sec
   const steps = Math.max(1, Math.round(dist / spacing));
 
@@ -1222,7 +1222,7 @@ export function spawnBossFireWave(startPos, targetPos, onImpact, targetObject3D,
         y: 0,
         z: (startPos.z || 0) + dz * frac + perpZ * jitter,
       };
-      const h = 0.5 + Math.random() * 0.4;
+      const h = 0.9 + Math.random() * 0.6;
       Fire.spawnFlame(sceneRef, pos, h, 0.6);
       spawnScorchMark(pos, 1.0);
 
