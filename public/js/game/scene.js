@@ -524,6 +524,15 @@ export function getCombatTimeScale() {
 // RENDER LOOP
 // ─────────────────────────────────────────────────────────────────────────────
 const _feet = new THREE.Vector3();
+// Vertical lens shift (in NDC, + = up) that puts the fighters' feet on the
+// arena picture's floor line. A view offset keeps perspective unchanged.
+let _feetShiftNdc = 0;
+function setFeetShift(ndc) {
+  _feetShiftNdc = ndc;
+  if (!camera) return;
+  if (Math.abs(ndc) < 1e-4) { camera.clearViewOffset(); return; }
+  camera.setViewOffset(1000, 1000, 0, ndc * 500, 1000, 1000);
+}
 function animate(time) {
   requestAnimationFrame(animate);
   if (typeof TWEEN !== 'undefined' && TWEEN.update) {
@@ -555,13 +564,21 @@ function animate(time) {
     if (renderer && scene && camera) {
       if (Backdrops.isActive()) {
         // 2D animated arena picture first, then the 3D fighters on top of it
+        // Feet row without our own lens shift (the shift is a constant NDC offset)
         _feet.set(0, 0, 0).project(camera);
+        const baseFeet = _feet.y - _feetShiftNdc;
         renderer.autoClear = false;
         renderer.clear();
-        Backdrops.render(renderer, dt, _feet.y);
+        Backdrops.render(renderer, dt, baseFeet);
+        // If the picture could not bring its floor line to the feet (it is
+        // already as low as it can go), bring the fighters down onto the floor.
+        const row = Backdrops.getStandRow();
+        const want = row == null ? 0 : (1 - 2 * row) - baseFeet;
+        if (Math.abs(want - _feetShiftNdc) > 0.003) setFeetShift(want);
         renderer.clearDepth();
         renderer.render(scene, camera);
       } else {
+        if (_feetShiftNdc) setFeetShift(0);
         renderer.autoClear = true;
         renderer.render(scene, camera);
       }

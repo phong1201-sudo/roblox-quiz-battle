@@ -310,6 +310,9 @@ export function setBackdrop(element) {
 export function react(kind) { if (reactFn) reactFn(kind); }
 
 let feetY = 0.64;                   // screen row (0..1 from top) of the fighters' feet
+let standRow = null;                // screen row where the picture's floor line actually is
+/** Screen row (0..1 from top) of the picture's floor line after layout, or null. */
+export function getStandRow() { return isActive() ? standRow : null; }
 function layout() {
   if (!group) return;
   // cover the screen
@@ -319,6 +322,9 @@ function layout() {
   const stand = STAND_LINE[active] ?? 0.78;
   let top = feetY * viewH - stand * h;                  // picture top, in screen px from the top
   top = Math.min(0, Math.max(viewH - h, top));
+  // When the picture cannot move far enough (tall portrait screens, where it
+  // already fills the height), scene.js shifts the 3D view down to this row.
+  standRow = (top + stand * h) / viewH;
   group.scale.set(scale, scale, 1);
   group.position.set(0, viewH / 2 - (top + h / 2), 0);
   rescalePoints();
