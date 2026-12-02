@@ -988,6 +988,11 @@ export function createBoss(scene, bossIdentifier = 0) {
 }
 
 export function getBossObject()  { return bossGroup; }
+/** The rig's own root (child of bossGroup) — the right object to animate
+ * a hit reaction on, so it never fights a concurrent tween on bossGroup
+ * itself (doc AG_HIEU_UNG_TRUNG_DON.md section 3). Falls back to bossGroup
+ * for the procedural block boss, which has no rig. */
+export function getBossRigRoot() { return bossRig ? bossRig.root : bossGroup; }
 export function getBossName()    { return currentBossData?.name||'Boss'; }
 export function getBossStage()   { return currentBossData?.stage||1; }
 export function getBossElement() { return currentBossData?.element||null; }
@@ -1324,7 +1329,7 @@ export function playBossAttack(element, onPeak, onComplete, opts = {}) {
                 safePeak();
                 setBossPose('idle');
                 setTimeout(finish, 150);
-              });
+              }, opts.playerObject, opts.playerHeight || 3.2);
             }).start();
         }).start();
 

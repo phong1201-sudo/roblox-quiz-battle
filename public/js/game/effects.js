@@ -1,4 +1,6 @@
 import * as Audio from '../audio.js';
+import { LOW_MEMORY_DEVICE } from './deviceProfile.js';
+import * as Fire from './fireShader.js';
 
 let particles = [];
 let sceneRef, cameraRef;
@@ -9,6 +11,7 @@ export function initEffects(scene, camera) {
   sceneRef   = scene;
   cameraRef  = camera;
   camBasePos = camera.position.clone();
+  Fire.setLowPerf(LOW_MEMORY_DEVICE);
 }
 
 // ── Confetti ──────────────────────────────────────────────────────────────────
@@ -1018,11 +1021,17 @@ export function spawnFlameProjectile(startPos, targetPos, onImpact) {
 // ─────────────────────────────────────────────────────────────────────────────
 // ❄️ ICE ENCASEMENT
 // ─────────────────────────────────────────────────────────────────────────────
-export function freezeBossInIce(bossPosition, duration = 400, onShatter) {
+/**
+ * Shared ice-encasement body, sized by `height` (doc AG_HIEU_UNG_TRUNG_DON.md
+ * section 3: "dùng chung code với freezeBossInIce"). `centerPos` is the
+ * world-space point the ice is centred on (roughly chest height).
+ */
+function _iceBlockEffect(centerPos, height, duration, onShatter) {
   if (!sceneRef) { if (onShatter) onShatter(); return; }
+  const scale = height / 6.4; // ratios below were tuned for the 6.4-tall boss
 
   const iceGroup = new THREE.Group();
-  iceGroup.position.copy(bossPosition);
+  iceGroup.position.copy(centerPos);
 
   const iceMat = new THREE.MeshBasicMaterial({
     color: 0x88ddff,
@@ -1030,9 +1039,9 @@ export function freezeBossInIce(bossPosition, duration = 400, onShatter) {
     opacity: 0.72,
     depthWrite: false,
   });
-  const blockGeo = new THREE.BoxGeometry(3.6, 5.4, 3.6);
+  const blockGeo = new THREE.BoxGeometry(3.6 * scale, 5.4 * scale, 3.6 * scale);
   const block = new THREE.Mesh(blockGeo, iceMat);
-  block.position.set(0, 0.2, 0);
+  block.position.set(0, 0.2 * scale, 0);
   block.scale.set(0.2, 0.05, 0.2);
   iceGroup.add(block);
 
@@ -1040,8 +1049,8 @@ export function freezeBossInIce(bossPosition, duration = 400, onShatter) {
   const spikeMat = new THREE.MeshBasicMaterial({ color: 0xcceeFF, transparent: true, opacity: 0.85 });
   for (let i = 0; i < 6; i++) {
     const angle = (i / 6) * Math.PI * 2;
-    const spike = new THREE.Mesh(new THREE.ConeGeometry(0.35, 2.2, 4), spikeMat);
-    spike.position.set(Math.cos(angle) * 1.5, -2.0, Math.sin(angle) * 1.2);
+    const spike = new THREE.Mesh(new THREE.ConeGeometry(0.35 * scale, 2.2 * scale, 4), spikeMat);
+    spike.position.set(Math.cos(angle) * 1.5 * scale, -2.0 * scale, Math.sin(angle) * 1.2 * scale);
     spike.rotation.z = Math.cos(angle) * 0.2;
     spike.scale.set(0.1, 0.1, 0.1);
     iceGroup.add(spike);
@@ -1069,7 +1078,8 @@ export function freezeBossInIce(bossPosition, duration = 400, onShatter) {
     });
 
     if (sceneRef) {
-      for (let i = 0; i < 40; i++) {
+      const shardCount = Math.round(40 * Math.min(1, scale));
+      for (let i = 0; i < shardCount; i++) {
         const shard = new THREE.Mesh(
           new THREE.BoxGeometry(0.18 + Math.random() * 0.15, 0.18 + Math.random() * 0.15, 0.18),
           new THREE.MeshBasicMaterial({
@@ -1078,10 +1088,10 @@ export function freezeBossInIce(bossPosition, duration = 400, onShatter) {
             opacity: 0.9,
           })
         );
-        shard.position.copy(bossPosition);
-        shard.position.x += (Math.random() - 0.5) * 2.5;
-        shard.position.y += (Math.random() - 0.5) * 3.5;
-        shard.position.z += (Math.random() - 0.5) * 2.0;
+        shard.position.copy(centerPos);
+        shard.position.x += (Math.random() - 0.5) * 2.5 * scale;
+        shard.position.y += (Math.random() - 0.5) * 3.5 * scale;
+        shard.position.z += (Math.random() - 0.5) * 2.0 * scale;
         sceneRef.add(shard);
         const a = Math.random() * Math.PI * 2;
         const sp = 5 + Math.random() * 12;
@@ -1096,6 +1106,10 @@ export function freezeBossInIce(bossPosition, duration = 400, onShatter) {
 
     if (onShatter) onShatter();
   }, duration);
+}
+
+export function freezeBossInIce(bossPosition, duration = 400, onShatter) {
+  _iceBlockEffect(bossPosition, 6.4, duration, onShatter);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1124,33 +1138,97 @@ export function spawnBossFrostSlam(slamPos) {
   }
 }
 
-export function spawnBossFireWave(startPos, targetPos, onImpact) {
+/** A short-lived additive ground glow ring — the scorch-and-flash left where fire touches down. */
+function spawnGroundGlow(pos, life = 0.5) {
+  if (!sceneRef) return;
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(0.1, 0.9, 20),
+    new THREE.MeshBasicMaterial({ color: 0xff7722, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })
+  );
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.set(pos.x, 0.02, pos.z);
+  sceneRef.add(ring);
+  const start = performance.now();
+  const dur = life * 1000;
+  const step = () => {
+    const t = (performance.now() - start) / dur;
+    if (t >= 1 || !sceneRef) {
+      if (sceneRef) sceneRef.remove(ring);
+      ring.geometry.dispose(); ring.material.dispose();
+      return;
+    }
+    ring.scale.setScalar(1 + t * 1.8);
+    ring.material.opacity = 0.7 * (1 - t);
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/** A dark scorch mark that fades into the floor over `life` seconds. */
+function spawnScorchMark(pos, life = 1.0) {
+  if (!sceneRef) return;
+  const mark = new THREE.Mesh(
+    new THREE.CircleGeometry(0.3 + Math.random() * 0.15, 10),
+    new THREE.MeshBasicMaterial({ color: 0x1a0d05, transparent: true, opacity: 0.55, depthWrite: false })
+  );
+  mark.rotation.x = -Math.PI / 2;
+  mark.position.set(pos.x, 0.015, pos.z);
+  sceneRef.add(mark);
+  const start = performance.now();
+  const dur = life * 1000;
+  const step = () => {
+    const t = (performance.now() - start) / dur;
+    if (t >= 1 || !sceneRef) {
+      if (sceneRef) sceneRef.remove(mark);
+      mark.geometry.dispose(); mark.material.dispose();
+      return;
+    }
+    mark.material.opacity = 0.55 * (1 - t);
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/**
+ * Fire wave along the ground, doc section 2 — used both ways: the fire boss
+ * hitting the player, and the fire character hitting the boss.
+ * `targetObject3D` + `targetHeight` are optional; when given, the fire
+ * engulfs that object once the wave arrives (doc section 2 step 3 / 3).
+ */
+export function spawnBossFireWave(startPos, targetPos, onImpact, targetObject3D, targetHeight) {
   if (!sceneRef) { if (onImpact) onImpact(); return; }
-  const steps = 16;
-  const dx = (targetPos.x - startPos.x) / steps;
-  for (let i = 0; i <= steps; i++) {
-    const delay = i * 110; // ~1.8s total wave travel
+
+  // Chỗ búa chạm đất.
+  Fire.spawnFlame(sceneRef, startPos, 1.5, 0.5);
+  spawnGroundGlow(startPos, 0.5);
+
+  const dx = targetPos.x - startPos.x, dz = (targetPos.z || 0) - (startPos.z || 0);
+  const dist = Math.max(0.01, Math.hypot(dx, dz));
+  const dirX = dx / dist, dirZ = dz / dist;
+  const perpX = -dirZ, perpZ = dirX;
+
+  const spacing = LOW_MEMORY_DEVICE ? 0.7 : 0.35;
+  const speed = 12; // units/sec
+  const steps = Math.max(1, Math.round(dist / spacing));
+
+  for (let i = 1; i <= steps; i++) {
+    const frac = i / steps;
+    const delay = (frac * dist / speed) * 1000;
     setTimeout(() => {
       if (!sceneRef) return;
-      const x = startPos.x + dx * i;
-      const cols = [0xff2200, 0xff6600, 0xffcc00];
-      for (let k = 0; k < 6; k++) {
-        const h = 0.6 + Math.random() * 1.6;
-        const m = new THREE.Mesh(
-          new THREE.BoxGeometry(0.35, h, 0.35),
-          new THREE.MeshBasicMaterial({ color: cols[k % cols.length], transparent: true, opacity: 0.9 })
-        );
-        m.position.set(x + (Math.random() - 0.5) * 0.4, h / 2, (Math.random() - 0.5) * 0.5);
-        sceneRef.add(m);
-        particles.push({
-          mesh: m,
-          life: 0.6,
-          maxLife: 0.6,
-          velocity: new THREE.Vector3((Math.random() - 0.5) * 1.5, 3 + Math.random() * 4, (Math.random() - 0.5) * 1.5),
-        });
-      }
-      if (i === steps && onImpact) {
-        onImpact();
+      const jitter = (Math.random() - 0.5) * 0.3;
+      const pos = {
+        x: startPos.x + dx * frac + perpX * jitter,
+        y: 0,
+        z: (startPos.z || 0) + dz * frac + perpZ * jitter,
+      };
+      const h = 0.5 + Math.random() * 0.4;
+      Fire.spawnFlame(sceneRef, pos, h, 0.6);
+      spawnScorchMark(pos, 1.0);
+
+      if (i === steps) {
+        if (onImpact) onImpact();
+        if (targetObject3D) Fire.engulf(targetObject3D, sceneRef, targetHeight || 3.2, 1.0);
       }
     }, delay);
   }
@@ -1839,306 +1917,140 @@ export function spawnBossMoltenFlameWave(startPos, targetPos, duration = 480, on
 export const spawnBossMeteorShower = spawnBossMoltenFlameWave;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 💥 FULL-BODY PLAYER DAMAGE VFX UPON GETTING HIT
+// 🎯 UNIFIED ELEMENT HIT REACTION (doc AG_HIEU_UNG_TRUNG_DON.md section 3)
+// Whoever gets hit by an element — character or boss — plays the SAME
+// reaction for that element. Called both ways: boss hits character, and
+// character hits boss.
 // ─────────────────────────────────────────────────────────────────────────────
 
-/**
- * Fire Boss Impact: Wrap player's entire body in raging flames for 1.2s (BURNING!)
- */
-export function triggerPlayerFireImpact(playerPos) {
-  if (!sceneRef) return;
-  const p = playerPos || new THREE.Vector3(-4.5, 0, 0);
-
-  const group = new THREE.Group();
-  group.position.set(p.x, p.y + 1.6, p.z);
-
-  // Outer blazing flame pillar
-  const flameGeo = new THREE.CylinderGeometry(0.9, 1.15, 3.4, 16, 4, true);
-  const flameMat = new THREE.MeshBasicMaterial({
-    color: 0xff3b00,
-    transparent: true,
-    opacity: 0.85,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-    depthWrite: false,
-  });
-  const flamePillar = new THREE.Mesh(flameGeo, flameMat);
-  group.add(flamePillar);
-
-  // Inner core yellow flame cylinder
-  const innerGeo = new THREE.CylinderGeometry(0.65, 0.85, 3.1, 12, 4, true);
-  const innerMat = new THREE.MeshBasicMaterial({
-    color: 0xffd700,
-    transparent: true,
-    opacity: 0.8,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-    depthWrite: false,
-  });
-  const innerPillar = new THREE.Mesh(innerGeo, innerMat);
-  group.add(innerPillar);
-
-  sceneRef.add(group);
-
-  // Status pop & shake
-  spawnDamageNumber(new THREE.Vector3(p.x, p.y + 3.4, p.z), '🔥 BURNING!', '#ff4500', 34);
-  triggerShake(0.35, 0.45);
-  screenFlash('rgba(255, 60, 0, 0.4)', 0.35);
-  try { Audio.playFire?.(); } catch (e) {}
-
-  // Spawn rising embers around player throughout 1.2s
-  let emberCount = 0;
-  const emberInterval = setInterval(() => {
-    if (!sceneRef || emberCount > 24) {
-      clearInterval(emberInterval);
+function _shakeOnHit(targetObject3D, height, { green = false } = {}) {
+  if (!targetObject3D) return;
+  const amp = height * 0.06 * (green ? 0.6 : 1); // "nhẹ" for the mutant boss
+  const orig = targetObject3D.position.clone();
+  const start = performance.now();
+  const duration = 600;
+  let nextStepAt = 0;
+  const tick = () => {
+    const elapsed = performance.now() - start;
+    if (elapsed >= duration || !targetObject3D.parent) {
+      targetObject3D.position.copy(orig);
       return;
     }
-    emberCount++;
-    const ember = new THREE.Mesh(
-      new THREE.BoxGeometry(0.2, 0.2, 0.2),
-      new THREE.MeshBasicMaterial({ color: Math.random() > 0.4 ? 0xff4500 : 0xffd700, transparent: true, opacity: 0.9 })
-    );
-    const angle = Math.random() * Math.PI * 2;
-    const r = 0.4 + Math.random() * 0.7;
-    ember.position.set(p.x + Math.cos(angle) * r, p.y + 0.2 + Math.random() * 0.5, p.z + Math.sin(angle) * r);
-    sceneRef.add(ember);
-    particles.push({
-      mesh: ember,
-      velocity: new THREE.Vector3((Math.random() - 0.5) * 0.8, 2.2 + Math.random() * 2.0, (Math.random() - 0.5) * 0.8),
-      life: 0.4,
-      maxLife: 0.4
-    });
-  }, 45);
-
-  // Animate pillar wobble
-  let aliveTime = 0;
-  const animInterval = setInterval(() => {
-    aliveTime += 0.03;
-    const vib = 1.0 + Math.sin(aliveTime * 28) * 0.08;
-    flamePillar.scale.set(vib, 1.0 + Math.sin(aliveTime * 18) * 0.04, vib);
-    flamePillar.rotation.y += 0.08;
-    innerPillar.rotation.y -= 0.1;
-    if (aliveTime >= 1.2) {
-      clearInterval(animInterval);
-      if (sceneRef) sceneRef.remove(group);
-      flameGeo.dispose();
-      flameMat.dispose();
-      innerGeo.dispose();
-      innerMat.dispose();
+    if (elapsed >= nextStepAt) {
+      nextStepAt = elapsed + 30 + Math.random() * 10;
+      targetObject3D.position.set(orig.x + (Math.random() - 0.5) * 2 * amp, orig.y, orig.z + (Math.random() - 0.5) * 2 * amp);
     }
-  }, 30);
-}
+    requestAnimationFrame(tick);
+  };
+  tick();
 
-/**
- * Frost Boss Impact: Encase player in a full-body translucent jagged ice block (color: 0x67e8f9, opacity: 0.85)
- */
-export function triggerPlayerFrostImpact(playerPos) {
-  if (!sceneRef) return;
-  const p = playerPos || new THREE.Vector3(-4.5, 0, 0);
-
-  const group = new THREE.Group();
-  group.position.set(p.x, p.y + 1.6, p.z);
-
-  // Translucent jagged ice block
-  const iceGeo = new THREE.BoxGeometry(1.6, 3.4, 1.6);
-  const iceMat = new THREE.MeshStandardMaterial({
-    color: 0x67e8f9,
-    emissive: 0x00b4d8,
-    emissiveIntensity: 0.6,
-    roughness: 0.1,
-    metalness: 0.1,
-    transparent: true,
-    opacity: 0.85,
-    depthWrite: false,
-    side: THREE.DoubleSide,
-  });
-  const iceBlock = new THREE.Mesh(iceGeo, iceMat);
-  group.add(iceBlock);
-
-  // Jagged icicle spikes jutting diagonally out of ice block
-  for (let s of [-1, 1]) {
-    const spkGeo = new THREE.ConeGeometry(0.28, 1.4, 4);
-    spkGeo.translate(0, 0.7, 0);
-    const spkMat = iceMat.clone();
-    const spkMesh = new THREE.Mesh(spkGeo, spkMat);
-    spkMesh.position.set(s * 0.85, (s > 0 ? 0.4 : -0.3), 0);
-    spkMesh.rotation.z = s * -1.1;
-    group.add(spkMesh);
-  }
-
-  sceneRef.add(group);
-
-  // Status pop & shake
-  spawnDamageNumber(new THREE.Vector3(p.x, p.y + 3.4, p.z), '❄️ FROSTBITE!', '#67e8f9', 34);
-  triggerShake(0.35, 0.45);
-  screenFlash('rgba(103, 232, 249, 0.4)', 0.35);
-  try { (Audio.playIceShatter || Audio.playFrost)?.(); } catch (e) {}
-
-  // Frost mist swirling around character
-  let mistCount = 0;
-  const mistInterval = setInterval(() => {
-    if (!sceneRef || mistCount > 18) {
-      clearInterval(mistInterval);
-      return;
-    }
-    mistCount++;
-    const mist = new THREE.Mesh(
-      new THREE.BoxGeometry(0.18, 0.18, 0.18),
-      new THREE.MeshBasicMaterial({ color: 0xccf2ff, transparent: true, opacity: 0.8 })
-    );
-    const angle = Math.random() * Math.PI * 2;
-    const r = 0.5 + Math.random() * 0.6;
-    mist.position.set(p.x + Math.cos(angle) * r, p.y + 0.3 + Math.random() * 1.8, p.z + Math.sin(angle) * r);
-    sceneRef.add(mist);
-    particles.push({
-      mesh: mist,
-      velocity: new THREE.Vector3((Math.random() - 0.5) * 0.4, 0.8 + Math.random() * 1.2, (Math.random() - 0.5) * 0.4),
-      life: 0.5,
-      maxLife: 0.5
-    });
-  }, 50);
-
-  // Shatter after 1.2s
-  setTimeout(() => {
-    if (sceneRef) sceneRef.remove(group);
-    group.traverse(c => {
-      if (c.geometry) c.geometry.dispose();
-      if (c.material) c.material.dispose();
-    });
-    try { Audio.playIceShatter?.(); } catch (e) {}
-
-    // Shattering fragments explosion
-    for (let s = 0; s < 22; s++) {
-      const frag = new THREE.Mesh(
-        new THREE.BoxGeometry(0.22, 0.22, 0.22),
-        new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.85 })
-      );
-      frag.position.set(p.x + (Math.random() - 0.5) * 1.2, p.y + 0.5 + Math.random() * 2.2, p.z + (Math.random() - 0.5) * 1.2);
-      sceneRef.add(frag);
-      particles.push({
-        mesh: frag,
-        velocity: new THREE.Vector3((Math.random() - 0.5) * 6, 2 + Math.random() * 4, (Math.random() - 0.5) * 6),
-        life: 0.5,
-        maxLife: 0.5
-      });
-    }
-  }, 1200);
-}
-
-/**
- * Thunder Boss Impact: Dramatic high-voltage lightning strike down from sky onto player with neon explosion
- */
-export function triggerPlayerThunderImpact(playerPos) {
-  if (!sceneRef) return;
-  const p = playerPos || new THREE.Vector3(-4.5, 0, 0);
-
-  // High-voltage lightning strike down from y=18
-  const startY = 18;
-  const endY = p.y + 1.5;
-  const segs = 10;
-  const lineGeom = new THREE.BufferGeometry();
-  const linePos = new Float32Array(segs * 2 * 3);
-  let curY = startY;
-  const dy = (endY - startY) / segs;
-  let curX = p.x;
-  let curZ = p.z;
-
-  for (let i = 0; i < segs; i++) {
-    linePos[i * 6]     = curX;
-    linePos[i * 6 + 1] = curY;
-    linePos[i * 6 + 2] = curZ;
-
-    const nextY = (i === segs - 1) ? endY : curY + dy;
-    const nextX = (i === segs - 1) ? p.x : p.x + (Math.random() - 0.5) * 1.2;
-    const nextZ = (i === segs - 1) ? p.z : p.z + (Math.random() - 0.5) * 1.2;
-
-    linePos[i * 6 + 3] = nextX;
-    linePos[i * 6 + 4] = nextY;
-    linePos[i * 6 + 5] = nextZ;
-
-    curX = nextX;
-    curY = nextY;
-    curZ = nextZ;
-  }
-  lineGeom.setAttribute('position', new THREE.BufferAttribute(linePos, 3));
-  const lineMat = new THREE.LineBasicMaterial({
-    color: 0x88ffff,
-    linewidth: 3,
-    transparent: true,
-    opacity: 0.95,
-  });
-  const lightningLine = new THREE.LineSegments(lineGeom, lineMat);
-  sceneRef.add(lightningLine);
-
-  // Electric shockwave ring on floor
-  const ringGeo = new THREE.RingGeometry(0.3, 2.4, 24);
-  ringGeo.rotateX(-Math.PI / 2);
-  const ringMat = new THREE.MeshBasicMaterial({
-    color: 0x00ffff,
-    transparent: true,
-    opacity: 0.9,
-    side: THREE.DoubleSide,
-    depthWrite: false,
-  });
-  const ring = new THREE.Mesh(ringGeo, ringMat);
-  ring.position.set(p.x, 0.05, p.z);
-  sceneRef.add(ring);
-
-  // Status pop & shake
-  spawnDamageNumber(new THREE.Vector3(p.x, p.y + 3.4, p.z), '⚡ SHOCKED!', '#00ffff', 34);
-  triggerShake(0.45, 0.45);
-  screenFlash('rgba(200, 245, 255, 0.7)', 0.35);
-  try { Audio.playThunder?.(); } catch (e) {}
-
-  // Electric sparks radiating outward
-  for (let i = 0; i < 24; i++) {
-    const spark = new THREE.Mesh(
-      new THREE.BoxGeometry(0.18, 0.18, 0.18),
-      new THREE.MeshBasicMaterial({ color: Math.random() > 0.4 ? 0x00ffff : 0xffffff, transparent: true, opacity: 0.95 })
-    );
-    spark.position.set(p.x, p.y + 1.2, p.z);
-    sceneRef.add(spark);
-    particles.push({
-      mesh: spark,
-      velocity: new THREE.Vector3((Math.random() - 0.5) * 7, 2 + Math.random() * 4, (Math.random() - 0.5) * 7),
-      life: 0.45,
-      maxLife: 0.45
-    });
-  }
-
-  // Flash line & expand ring
-  let flashT = 0;
-  const flashInt = setInterval(() => {
-    flashT += 0.15;
-    lightningLine.visible = (Math.random() > 0.3);
-    ring.scale.set(1 + flashT * 1.5, 1, 1 + flashT * 1.5);
-    ringMat.opacity = Math.max(0, 0.9 - flashT * 0.9);
-    if (flashT >= 1.0) {
-      clearInterval(flashInt);
-      if (sceneRef) {
-        sceneRef.remove(lightningLine);
-        sceneRef.remove(ring);
-      }
-      lineGeom.dispose();
-      lineMat.dispose();
-      ringGeo.dispose();
-      ringMat.dispose();
-    }
-  }, 35);
-}
-
-/**
- * Dispatcher: triggers full-body player damage VFX matching boss element
- */
-export function triggerPlayerHitVFX(bossElement, playerPos) {
-  const el = (bossElement || 'thunder').toLowerCase();
-  if (el === 'fire') {
-    triggerPlayerFireImpact(playerPos);
-  } else if (el === 'frost') {
-    triggerPlayerFrostImpact(playerPos);
+  if (green) {
+    _spawnColorSparks(targetObject3D, height, 0x55ff99, 6);
   } else {
-    triggerPlayerThunderImpact(playerPos);
+    _spawnZigzagBolts(targetObject3D, height);
+    _spawnColorSparks(targetObject3D, height, 0x88ffff, 8);
   }
+}
+
+/** 3–4 small jagged zigzag bolts flashing around the target, doc section 3
+ * ("dùng lại hàm vẽ tia sét có sẵn" — same zigzag-line technique as
+ * triggerLightningSlash's bolt, just ringed around a person instead of a
+ * single strike from the sky). */
+function _spawnZigzagBolts(targetObject3D, height) {
+  if (!sceneRef) return;
+  const center = new THREE.Vector3();
+  targetObject3D.getWorldPosition(center);
+  const draw = () => {
+    const boltCount = 3 + Math.round(Math.random());
+    for (let b = 0; b < boltCount; b++) {
+      const segs = 5;
+      const pts = [];
+      const ox = (Math.random() - 0.5) * height * 0.3;
+      const oz = (Math.random() - 0.5) * height * 0.3;
+      const topY = center.y + height * (0.3 + Math.random() * 0.5);
+      for (let i = 0; i <= segs; i++) {
+        const t = i / segs;
+        pts.push(center.x + ox + (Math.random() - 0.5) * 0.25, center.y + t * (topY - center.y), center.z + oz + (Math.random() - 0.5) * 0.25);
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(pts), 3));
+      const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xbfffff }));
+      sceneRef.add(line);
+      particles.push({ mesh: line, life: 0.12, maxLife: 0.12, isLine: true });
+    }
+  };
+  draw();
+  setTimeout(draw, 250); // chớp 2 lần trong 0.6s rung
+}
+
+function _spawnColorSparks(targetObject3D, height, color, count) {
+  if (!sceneRef) return;
+  const center = new THREE.Vector3();
+  targetObject3D.getWorldPosition(center);
+  for (let i = 0; i < count; i++) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.12), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.9 }));
+    m.position.set(center.x + (Math.random() - 0.5) * 0.6, center.y + Math.random() * height * 0.6, center.z + (Math.random() - 0.5) * 0.6);
+    sceneRef.add(m);
+    particles.push({
+      mesh: m,
+      velocity: new THREE.Vector3((Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3),
+      life: 0.3, maxLife: 0.3,
+    });
+  }
+}
+
+/**
+ * The single hit reaction for every element, on either side (doc section 3).
+ * @param {string} element  'frost' | 'fire' | 'thunder' | 'mutant' | null (no element: old red flash)
+ * @param {THREE.Object3D} targetObject3D  the innermost rig root to animate
+ *   (player's group, or the BOSS's rig root — never bossGroup, so a
+ *   concurrent position tween there isn't corrupted)
+ * @param {number} height  3.2 for a player, 6.4 for a boss
+ * @param {{duration?:number, skipEngulf?:boolean, onDone?:Function}} opts
+ */
+export function applyElementHit(element, targetObject3D, height = 3.2, opts = {}) {
+  const el = (element || 'default').toLowerCase();
+  if (!targetObject3D) { if (opts.onDone) opts.onDone(); return; }
+
+  if (el === 'frost') {
+    const pos = new THREE.Vector3();
+    targetObject3D.getWorldPosition(pos);
+    pos.y += height * 0.4;
+    try { Audio.playIceShatter?.(); } catch (e) {}
+    _iceBlockEffect(pos, height, (opts.duration || 0.6) * 1000, opts.onDone);
+    return;
+  }
+
+  if (el === 'fire') {
+    // Hit via the fire wave already engulfed in spawnBossFireWave (doc
+    // section 3: "đừng chạy hai lần").
+    if (!opts.skipEngulf) {
+      try { Audio.playFire?.(); } catch (e) {}
+      Fire.engulf(targetObject3D, sceneRef, height, opts.duration || 1.0);
+    }
+    if (opts.onDone) setTimeout(opts.onDone, (opts.duration || 1.0) * 1000);
+    return;
+  }
+
+  if (el === 'thunder' || el === 'mutant') {
+    try { Audio.playThunder?.(); } catch (e) {}
+    _shakeOnHit(targetObject3D, height, { green: el === 'mutant' });
+    if (opts.onDone) setTimeout(opts.onDone, 600);
+    return;
+  }
+
+  // Default (no element): keep the old plain red flash.
+  screenFlash('rgba(239,35,60,0.35)', 0.3);
+  if (opts.onDone) opts.onDone();
+}
+
+/**
+ * Dispatcher kept for existing callers: triggers the player's unified hit
+ * reaction for the attacking element. Needs the actual rig object (not just
+ * a position) so frost/fire/thunder can size and track it correctly.
+ */
+export function triggerPlayerHitVFX(element, targetObject3D, height = 3.2, opts) {
+  applyElementHit(element, targetObject3D, height, opts);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2397,6 +2309,7 @@ export function punishWrong() {
 // UPDATE
 // ─────────────────────────────────────────────────────────────────────────────
 export function update(deltaTime) {
+  Fire.updateFlames(deltaTime, cameraRef);
   for (let i = particles.length-1; i >= 0; i--) {
     const p = particles[i];
     p.life -= deltaTime;

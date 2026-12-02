@@ -2,7 +2,7 @@
 // Uses global window.THREE loaded via CDN
 import { playerPosesToLoad, loadPoses } from './deviceProfile.js';
 import { buildRig, aim, applyPose } from './rigSplit.js';
-import { getBossObject } from './boss.js';
+import { getBossObject, getBossRigRoot } from './boss.js';
 import * as Effects from './effects.js';
 
 const THREE = (typeof window !== 'undefined' && window.THREE) ? window.THREE : null;
@@ -878,7 +878,7 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
         if (onHit) onHit();
         setPose('dodge');
         leapArcBack(450, 1.2, () => { setPose('idle'); setTimeout(() => { if (onDone) onDone(); }, blendDur * 1000); });
-      });
+      }, getBossRigRoot && getBossRigRoot(), 6.4);
     };
 
     tweenGroupTo(apex, 400, true, slam);
