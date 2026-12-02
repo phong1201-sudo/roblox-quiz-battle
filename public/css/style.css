@@ -2075,3 +2075,32 @@ button[disabled] {
     .lbt-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
     .lbt-cell, .lbt-compact { width: 150px; }
 }
+
+/* ─── Compact quiz console (keeps every font size) ───────────────────────────
+   The console used to take a fixed slice of the screen (25vh desktop, 52-56vh
+   on phones) even for a one-line question. Now it is only as tall as its
+   question + answers (capped), and the arena takes all the remaining height.
+   scene.js watches #arena-viewport with a ResizeObserver to resize the canvas. */
+#arena-viewport {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+}
+#quiz-card {
+    position: relative !important;
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 42vh !important;
+    overflow-y: auto !important;
+}
+#answer-btns { flex: 0 0 auto !important; }
+#question-text { max-height: 20vh !important; }
+@media (max-width: 768px) {
+    #quiz-card { max-height: 50vh !important; padding-top: 4px !important; padding-bottom: 6px !important; }
+    #question-text { max-height: 24vh !important; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+    #quiz-card { max-height: 46vh !important; }
+}

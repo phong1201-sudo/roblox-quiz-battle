@@ -92,7 +92,7 @@ export function initScene(canvas) {
   scene.background = new THREE.Color(0x0d0528);
   scene.fog = new THREE.FogExp2(0x0d0528, 0.022);
 
-  camera = new THREE.PerspectiveCamera(60, W / H, 0.1, 500);
+  camera = new THREE.PerspectiveCamera(fitCameraFov(W / H), W / H, 0.1, 500);
   camera.position.set(CAM_POS.x, CAM_POS.y, CAM_POS.z);
   camera.lookAt(ARENA_CENTER);
 
@@ -129,6 +129,13 @@ export function initScene(canvas) {
   }
 
   window.addEventListener('resize', onWindowResize, false);
+  // The quiz console under the arena grows/shrinks with each question, so the
+  // arena (and the canvas) changes height without any window resize.
+  const vpEl = document.getElementById('arena-viewport');
+  if (vpEl && typeof ResizeObserver !== 'undefined') {
+    let raf = 0;
+    new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(onWindowResize); }).observe(vpEl);
+  }
   animate();
 }
 
@@ -466,10 +473,21 @@ export function onSkinUploaded({ playerId, skinUrl, target }) {
 // ─────────────────────────────────────────────────────────────────────────────
 // RESIZE
 // ─────────────────────────────────────────────────────────────────────────────
+// Narrow/tall arenas (portrait phones) keep the same horizontal field of view
+// as a 1.6:1 arena, so both fighters stay in frame however tall the arena is.
+const MIN_FRAMED_ASPECT = 1.6;
+const BASE_FOV = 60;
+function fitCameraFov(aspect) {
+  if (aspect >= MIN_FRAMED_ASPECT) return BASE_FOV;
+  const t = Math.tan(THREE.MathUtils.degToRad(BASE_FOV / 2)) * MIN_FRAMED_ASPECT / aspect;
+  return Math.min(100, THREE.MathUtils.radToDeg(2 * Math.atan(t)));
+}
+
 export function onWindowResize() {
   if (!camera || !renderer) return;
   const { W, H } = getViewportDimensions();
   camera.aspect = W / H;
+  camera.fov = fitCameraFov(camera.aspect);
   camera.updateProjectionMatrix();
   renderer.setSize(W, H);
   Backdrops.resize(W, H);
