@@ -21,13 +21,10 @@ const KEY_PREFIX = 'cards:';
 const MAX_CARDS  = 300;
 
 const CARD_TYPES = {
-  easy:   { tier: 'be',   name: 'Lá bài Trùm bé',   minutes: 10 },
-  medium: { tier: 'nho',  name: 'Lá bài Trùm nhỡ',  minutes: 20 },
-  hard:   { tier: 'cuoi', name: 'Lá bài Trùm cuối', minutes: 30 },
+  easy:   { tier: 'be',   name: 'Lá bài Trùm bé',   minutes: 10, note: "Con đạt được giải thưởng phế phẩm: +10' chơi, bỏ qua sự gào thét của quái vật mẹ" },
+  medium: { tier: 'nho',  name: 'Lá bài Trùm nhỡ',  minutes: 20, note: "Con đạt giải thưởng khá khẩm +20' chơi, bỏ qua sự gào thét của quái vật mẹ" },
+  hard:   { tier: 'cuoi', name: 'Lá bài Trùm cuối', minutes: 30, note: "Con đạt được giải thưởng cực phẩm +30' chơi, bỏ qua sự gào thét của quái vật mẹ" },
 };
-
-const noteFor = (minutes) =>
-  `Ai đạt được lá bài này sẽ có ${minutes}' sử dụng điện thoại mà không có sự gào rú từ cha mẹ.`;
 
 let _store = null;
 const _cache = new Map();
@@ -90,7 +87,7 @@ async function grant(userId, difficulty, meta = {}) {
     tier: type.tier,
     name: type.name,
     minutes: type.minutes,
-    note: noteFor(type.minutes),
+    note: type.note,
     questions: Number(meta.questions) || 0,
     mode: String(meta.mode || 'solo').slice(0, 20),
     wonAt: new Date().toISOString(),
@@ -142,4 +139,4 @@ async function allCards() {
   return out;
 }
 
-module.exports = { init, grant, use, list, allCards, CARD_TYPES, noteFor };
+module.exports = { init, grant, use, list, allCards, CARD_TYPES };
