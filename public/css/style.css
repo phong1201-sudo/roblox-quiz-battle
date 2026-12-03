@@ -2266,3 +2266,16 @@ body.results-over-arena #screen-results {
     padding-top: min(26vh, 220px) !important;      /* leave the cheering character visible */
 }
 #screen-results #podium { margin-bottom: 10px; }
+
+/* Results title + verdict banner now carry Vietnamese text ("Bạn đã chiến
+   thắng!", "CHIẾN THẮNG", "CỐ LÊN!"). The pixel font Press Start 2P has no
+   Vietnamese accents, so these use Be Vietnam Pro (heavy) instead. */
+#screen-results .game-title,
+#screen-results #verdict-banner,
+#screen-results .verdict-banner {
+    font-family: 'Be Vietnam Pro', 'Montserrat', sans-serif !important;
+    font-weight: 900 !important;
+    letter-spacing: 1px;
+    line-height: 1.25;
+}
+#screen-results .game-title { font-size: clamp(24px, 3.2vmin + 12px, 40px) !important; }
