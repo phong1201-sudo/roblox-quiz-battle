@@ -11,6 +11,7 @@ import { initBgmSelector } from './ui/bgmSelector.js';
 import * as Armory from './armory.js';
 import * as Notebook from './ui/notebook.js';
 import * as Cards from './ui/cards.js';
+import * as EndScreen from './ui/endScreen.js';
 
 // ─── Track whether Three.js scene has been initialised yet ───────────────────
 let sceneReady = false;
@@ -20,6 +21,7 @@ export function showScreen(name) {
     screens.forEach(s => s.classList.remove('active'));
     const target = document.getElementById(`screen-${name}`);
     if (target) target.classList.add('active');
+    if (name !== 'results') { try { window.__stopCelebration?.(); } catch (e) {} }
 }
 window.showScreen = showScreen;
 
@@ -403,11 +405,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             } catch(e) {}
 
-            showScreen('results');
-            if (results.init) results.init(data, window.gameState);
-            // Special boss: reveal the phone-time card this player won
+            EndScreen.present(data, window.gameState, () => {
+                showScreen('results');
+                if (results.init) results.init(data, window.gameState);
+            });
+            // Special boss: reveal the phone-time card this player won (after the Perfect clip)
             const myCard = data.cardGrants?.find(g => g.playerId === socket.id);
-            if (myCard?.card) setTimeout(() => Cards.showCardReveal(myCard.card), 1600);
+            if (myCard?.card) EndScreen.afterIntro(() => Cards.showCardReveal(myCard.card), 1600);
         };
 
         // Show results / rewards only after the last combat animation has finished

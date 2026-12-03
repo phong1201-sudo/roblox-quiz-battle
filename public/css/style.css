@@ -2186,3 +2186,30 @@ button[disabled] {
     animation: near-miss-run 7s linear infinite;
 }
 @keyframes near-miss-run { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+/* ─── End of match ───────────────────────────────────────────────────────────
+   Win/Perfect: the results float over the arena, where the player's character
+   is celebrating. Perfect clip: full-screen video with a skip button. */
+body.results-over-arena #screen-game { display: flex !important; }
+body.results-over-arena #screen-game #quiz-card { visibility: hidden; }
+body.results-over-arena #screen-results {
+    background: linear-gradient(180deg, rgba(10,10,30,0.15) 0%, rgba(10,10,30,0.55) 45%, rgba(10,10,30,0.85) 100%) !important;
+    z-index: 5;
+    justify-content: flex-end;
+    padding-bottom: 18px;
+}
+#screen-results .game-title { text-align: center; }
+#perfect-clip {
+    position: fixed; inset: 0; z-index: 200;
+    background: #000;
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity .35s;
+}
+#perfect-clip.out { opacity: 0; }
+#perfect-clip video { width: 100%; height: 100%; object-fit: contain; }
+.perfect-clip-skip {
+    position: absolute; right: 14px; bottom: max(14px, env(safe-area-inset-bottom));
+    padding: 8px 16px; border-radius: 999px;
+    background: rgba(0,0,0,0.55); color: #fff; border: 1px solid rgba(255,255,255,0.5);
+    font-weight: 800; font-size: 15px; cursor: pointer;
+}
