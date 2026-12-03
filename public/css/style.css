@@ -119,6 +119,34 @@ input[type=color] {
     margin-bottom: 16px;
 }
 
+/* ─── Mode choice screen (doc AG_LUYEN_THI.md §1) ───────────────────────────── */
+.mode-choice-card {
+    position: relative; width: 100%; min-height: 120px; border-radius: 14px;
+    border: 2px solid rgba(255,255,255,.25); background-size: cover; background-position: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    cursor: pointer; padding: 16px; color: #fff; text-align: center;
+}
+.mode-choice-card.active-last { border-color: #ffd84d; box-shadow: 0 0 16px rgba(255,216,77,.5); }
+.mode-choice-emoji { font-size: 28px; }
+.mode-choice-title { font-family: 'Be Vietnam Pro', sans-serif; font-weight: 900; font-size: 16px; letter-spacing: .04em; }
+.mode-choice-sub { font-size: 10px; opacity: .9; max-width: 260px; }
+
+/* ─── Exam lobby boss cards (doc AG_LUYEN_THI.md §2) ────────────────────────── */
+.examboss-card {
+    position: relative; border-radius: 12px; border: 2px solid rgba(255,255,255,.2);
+    background-size: cover; background-position: center top; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end; min-height: 140px;
+    text-align: left; color: #fff;
+}
+.examboss-inner { background: linear-gradient(to top, rgba(0,0,0,.88), rgba(0,0,0,.2)); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.examboss-label { font-weight: 900; font-size: 14px; font-family: 'Be Vietnam Pro', sans-serif; }
+.examboss-subjects { font-size: 10px; opacity: .85; }
+.examboss-stats { font-size: 10px; opacity: .9; display: flex; gap: 10px; }
+.examboss-enter-btn {
+    margin-top: 6px; padding: 8px; border-radius: 8px; border: 1.5px solid #a78bfa;
+    background: rgba(167,139,250,.25); color: #fff; font-weight: 800; font-size: 11px; cursor: pointer;
+}
+
 #player-list {
     list-style: none;
     width: 100%;
@@ -380,6 +408,30 @@ input[type=color] {
     background-color: rgba(239, 35, 60, 0.25);
     opacity: 1;
 }
+
+/* ─── Luyện thi: question figure overlaid on the arena (doc AG_LUYEN_THI.md §3) ─── */
+#exam-image-frame {
+    position: absolute; inset: 0; z-index: 15;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(5,5,15,0.82);
+    pointer-events: all;
+    padding: 10px;
+    transition: opacity 0.2s ease;
+}
+#exam-image-frame.examimg-fading { opacity: 0; }
+#exam-image-label {
+    position: absolute; top: 8px; left: 10px; z-index: 1;
+    font-size: 11px; font-weight: 800; color: #ffd84d;
+    background: rgba(0,0,0,.55); padding: 3px 8px; border-radius: 6px;
+}
+#exam-image-el {
+    max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in;
+    border-radius: 8px; box-shadow: 0 4px 24px rgba(0,0,0,.5);
+}
+#exam-image-frame.examimg-full {
+    position: fixed; inset: 0; z-index: 9800; padding: 20px; background: rgba(0,0,0,.92);
+}
+#exam-image-frame.examimg-full #exam-image-el { cursor: zoom-out; max-height: 90vh; }
 
 #screen-results {
     background-color: #1a1a2e;
@@ -1957,6 +2009,7 @@ button[disabled] {
 }
 .notebook-element { background: rgba(255, 204, 0, 0.13); color: #ffd84d; }
 .notebook-question { font-size: 14px; font-weight: 700; line-height: 1.45; margin-bottom: 6px; }
+.notebook-image { display: block; max-width: 100%; max-height: 220px; object-fit: contain; margin: 6px 0; border-radius: 8px; background: #0a0a1e; }
 .notebook-right, .notebook-wrong { font-size: 13px; line-height: 1.4; margin-bottom: 3px; }
 .notebook-right b { color: #06d6a0; }
 .notebook-wrong b { color: #ff7a87; }

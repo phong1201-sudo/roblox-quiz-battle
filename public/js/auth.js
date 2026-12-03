@@ -248,10 +248,12 @@ export function showAuthModal() {
 
 // ── Post-login setup ──────────────────────────────────────────────────────────
 function _onLoginSuccess(user) {
-  // ── 1. Show menu screen — critical: auth modal was covering a blank page ──
+  // ── 1. Show the mode-choice screen — critical: auth modal was covering a
+  //      blank page. main.js's auth:login listener re-shows it too, but this
+  //      direct toggle covers the moment before that listener runs.
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  const menuScreen = document.getElementById('screen-menu');
-  if (menuScreen) menuScreen.classList.add('active');
+  const modeScreen = document.getElementById('screen-mode-choice');
+  if (modeScreen) modeScreen.classList.add('active');
 
   // ── 2. Render top-right user badge ────────────────────────────────────────
   _renderUserBadge(user);

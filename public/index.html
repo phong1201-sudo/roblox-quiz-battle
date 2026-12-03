@@ -82,15 +82,36 @@
     </div>
 
     <div id="ui-root">
+        <!-- Mode Choice Screen — shown right after login (doc AG_LUYEN_THI.md §1) -->
+        <div id="screen-mode-choice" class="screen">
+            <div class="panel" style="min-width:340px; max-width:420px; text-align:center;">
+                <h1 class="game-title">CHỌN CHẾ ĐỘ</h1>
+                <p class="game-subtitle" style="margin-bottom:14px;">Luyện tập mỗi ngày, hay dồn sức Luyện thi?</p>
+                <div style="display:flex; flex-direction:column; gap:14px; width:100%;">
+                    <button id="mode-card-practice" class="mode-choice-card" style="background-image:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.65)), url('/assets/ui/cutin_boss_thunder.webp');">
+                        <div class="mode-choice-emoji">⚔️</div>
+                        <div class="mode-choice-title">LUYỆN TẬP</div>
+                        <div class="mode-choice-sub">Chọn độ khó, đấu từng boss, nhận vũ khí &amp; bộ đồ</div>
+                    </button>
+                    <button id="mode-card-exam" class="mode-choice-card" style="background-image:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.65)), url('/assets/ui/cutin_boss_fire.webp');">
+                        <div class="mode-choice-emoji">🎯</div>
+                        <div class="mode-choice-title">LUYỆN THI</div>
+                        <div class="mode-choice-sub">4 bộ đề 50 câu, PERFECT đổi phút chơi điện thoại</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
         <!-- Menu Screen -->
         <div id="screen-menu" class="screen">
             <div class="panel" style="min-width:340px; text-align:center;">
+                <button id="btn-menu-back-mode" class="btn btn-danger" style="font-size:9px; padding:6px 12px; align-self:flex-start; margin-bottom:8px;">🔙 Chọn chế độ</button>
                 <h1 class="game-title">ROBLOX VS MONSTER</h1>
                 <p class="game-subtitle" style="margin-bottom:14px;">Đấu Trí Voxel &amp; Đại Chiến Quái Vật</p>
-                
+
                 <input type="text" id="player-name" placeholder="Enter Name..." maxlength="12" style="width:100%; box-sizing:border-box; margin-bottom:10px;">
                 <input type="color" id="player-color" value="#ff6b35" style="display:none;">
-                
+
                 <div style="display:flex; flex-direction:column; gap:12px; width:100%;">
                     <button id="btn-mode-single" class="btn btn-primary" style="padding:14px; font-size:11px; font-weight:800; background:linear-gradient(135deg, #00cfff, #0284c7); border:2px solid #38bdf8; box-shadow:0 0 16px rgba(0,207,255,0.3); border-radius:8px; cursor:pointer;">
                         ⚔️ CHƠI ĐƠN (Single Player)
@@ -108,6 +129,16 @@
                     <button id="btn-create" style="display:none;"></button>
                     <button id="btn-join-screen" style="display:none;"></button>
                 </div>
+            </div>
+        </div>
+
+        <!-- Exam Lobby Screen (Luyện thi — doc AG_LUYEN_THI.md §2) -->
+        <div id="screen-exam-lobby" class="screen">
+            <div class="panel" style="min-width:340px; max-width:520px; text-align:center;">
+                <button id="btn-exam-back" class="btn btn-danger" style="font-size:9px; padding:6px 12px; align-self:flex-start; margin-bottom:8px;">🔙 Chọn chế độ</button>
+                <h1 id="exam-lobby-title" class="game-title" style="font-size:18px; color:#a78bfa;">Luyện thi</h1>
+                <div id="exam-wallet-strip"></div>
+                <div id="exam-boss-grid" style="display:flex; flex-direction:column; gap:12px;"></div>
             </div>
         </div>
 
@@ -208,6 +239,12 @@
 
                 <!-- Three.js canvas fills this div -->
                 <canvas id="game-canvas"></canvas>
+
+                <!-- Luyện thi: question figure, overlaid on the arena (doc AG_LUYEN_THI.md §3) -->
+                <div id="exam-image-frame" style="display:none;">
+                    <div id="exam-image-label"></div>
+                    <img id="exam-image-el" alt="">
+                </div>
 
                 <!-- Timer bar (top of arena) -->
                 <div id="timer-bar">
