@@ -2364,3 +2364,56 @@ body.results-over-arena #screen-results {
     background: #fff;
     padding: 6px; box-sizing: border-box;
 }
+
+/* ─── Titles: Vietnamese-capable font everywhere (Press Start 2P has no accents) ── */
+.game-title {
+    font-family: 'Be Vietnam Pro', 'Montserrat', sans-serif !important;
+    font-weight: 900 !important;
+    letter-spacing: 1px;
+    line-height: 1.25;
+}
+
+/* ─── Menu-type screens: fit the visible viewport and scroll (last item reachable) ── */
+#screen-exam-lobby, #screen-mode-choice, #screen-menu {
+    position: fixed !important; inset: 0 !important;
+    height: 100vh !important; height: 100dvh !important;
+    overflow-y: auto !important; -webkit-overflow-scrolling: touch;
+    justify-content: flex-start !important;
+    padding: 72px 10px max(28px, env(safe-area-inset-bottom)) !important;
+    box-sizing: border-box !important;
+}
+#screen-exam-lobby .panel, #screen-mode-choice .panel, #screen-menu .panel {
+    margin: auto 0; max-width: 520px; width: 100%; box-sizing: border-box;
+}
+#screen-exam-lobby.active, #screen-mode-choice.active, #screen-menu.active { z-index: 20; }
+
+/* ─── Túi đồ (bag) ─────────────────────────────────────────────────────────── */
+.bag-open-btn {
+    width: 100%; margin: 4px 0 14px; padding: 12px;
+    border-radius: 10px; border: 2px solid #fde047;
+    background: linear-gradient(135deg, #a16207, #713f12); color: #fff;
+    font-family: 'Be Vietnam Pro', sans-serif; font-weight: 900; font-size: 15px; cursor: pointer;
+}
+.bag-panel { max-width: 640px; }
+.bag-tabs { display: flex; gap: 6px; padding: 0 14px 8px; flex-wrap: wrap; }
+.bag-tab {
+    flex: 1 1 0; min-width: 0; padding: 8px 6px; border-radius: 8px; cursor: pointer;
+    border: 1.5px solid rgba(255,255,255,.2); background: rgba(255,255,255,.05); color: #cbd5e1;
+    font-family: 'Be Vietnam Pro', sans-serif; font-weight: 800; font-size: 12px; white-space: nowrap;
+}
+.bag-tab.active { border-color: #fde047; color: #fde047; background: rgba(253,224,71,.12); }
+/* exam cards: 3 in a row like the outfit grid */
+.examw-strip { background: transparent !important; padding: 0 !important; }
+.examw-total { font-weight: 800; color: #fde047; margin-bottom: 10px; text-align: center; }
+.examw-grid.lbt-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
+.examw-grid .lbt-cell, .examw-grid .lbt-compact { width: 100% !important; }
+.examw-grid .lbt-caption { font-size: 12px; font-weight: 800; color: #e2e8f0; }
+.examw-grid .examw-use-btn { font-size: 11px; padding: 5px 4px; white-space: normal; }
+.examw-empty .lbt-card { filter: grayscale(.85) brightness(.6); }
+/* the panel no longer scrolls on its own (92vh ran under the Android bar);
+   the whole screen scrolls instead */
+#screen-exam-lobby .panel, #screen-mode-choice .panel, #screen-menu .panel {
+    max-height: none !important; overflow: visible !important;
+}
+/* smoother title shadow for the non-pixel font */
+.game-title { text-shadow: 0 2px 0 rgba(0,0,0,.6), 0 0 14px rgba(167,139,250,.35) !important; }

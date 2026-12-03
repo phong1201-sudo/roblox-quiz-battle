@@ -52,7 +52,14 @@ export async function openExamLobby(onEnter) {
   grid.appendChild(el('p', 'notebook-empty', 'Đang tải sảnh Luyện thi…'));
 
   const userId = currentUserId();
-  if (walletHost && userId) ExamWallet.renderWalletStrip(walletHost, userId);
+  if (walletHost) {
+    walletHost.innerHTML = '';
+    const bagBtn = el('button', 'bag-open-btn', '🎒 Túi đồ');
+    bagBtn.type = 'button';
+    bagBtn.onclick = () => import('./bag.js').then(m => m.openBag('exam', () => openExamLobby(onEnter)));
+    walletHost.appendChild(bagBtn);
+    if (userId) ExamWallet.fetchWallet(userId).then(w => { if (w) bagBtn.textContent = `🎒 Túi đồ · ${w.minutes} phút`; });
+  }
 
   let payload;
   try {
