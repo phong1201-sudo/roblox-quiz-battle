@@ -526,7 +526,7 @@ export async function createPlayerInstance(scene, outfit = 'default', homePos = 
 // again from the same gltf.scene (cheap: same vertex buffers, see doc section 5).
 const riggedSourceCache = new Map();
 // Outfits with a drawing-based GLB + rig today. Extend this list as more are added.
-const RIGGED_OUTFITS = ['frost', 'fire', 'thunder'];
+const RIGGED_OUTFITS = ['frost', 'fire', 'thunder', 'default'];
 // Rigged instances currently in the scene, ticked from updatePlayer(dt) for
 // idle breathing + pose-blend animation. Self-prunes when its group is
 // detached (battle reset removes player1Instance.group / player2Instance.group
@@ -549,8 +549,8 @@ function loadRiggedSource(outfit) {
   }
   // No Draco on these GLBs (doc section 0), so no DRACOLoader needed here.
   p = Promise.all([
-    loader.loadAsync(`/assets/characters3d/${outfit}.glb?v=2`),
-    fetch(`/assets/characters3d/${outfit}.rig.json?v=2`).then(r => r.json()),
+    loader.loadAsync(`/assets/characters3d/${outfit}.glb?v=3`),
+    fetch(`/assets/characters3d/${outfit}.rig.json?v=3`).then(r => r.json()),
   ]).then(([gltf, rigJson]) => ({ scene: gltf.scene, rigJson }));
   riggedSourceCache.set(outfit, p);
   return p;
@@ -568,6 +568,9 @@ const REST_DIR = {
   // hand, arm out to the side — the rest pose already IS the idle stance.
   fire:    { armJoint: 'armL', arm: [0.18, -0.13, 0], weapon: [0, 1, 0] },
   thunder: { armJoint: 'armL', arm: [0.13, -0.24, 0], weapon: [0.30, 0.31, 0] },
+  // Default hero (single model, rigged like the others): sword held low in
+  // armR (viewer's left), blade pointing forward across the body.
+  default: { armJoint: 'armR', arm: [-0.09, -0.3, 0.04], weapon: [0.6, -0.14, 0.4] },
 };
 
 /** The idle pose for a rigged outfit. Used by armory.js so the wardrobe card shows
@@ -644,6 +647,19 @@ function getPoseDefs() {
     };
   }
 
+  // ⚔️ Default — one-hand sword in armR: Sét's leap-slash mirrored, no lightning.
+  {
+    const { arm, weapon } = REST_DIR.default;
+    const qUp = aim(arm, [-0.3, 1, 0.15]);
+    const qChop = aim(arm, [0.2, -0.6, 0.9]);
+    defs.default = {
+      idle: {},
+      raise: { armR: qUp, weapon: local(qUp, weapon, [-0.1, 1, 0.3]), armL: E(-0.25, 0, -0.1), torso: E(-0.08, 0, 0.1), head: E(-0.05, 0, 0.05) },
+      chop: { armR: qChop, weapon: local(qChop, weapon, [0.3, -0.8, 0.6]), armL: E(0.3, 0, 0.15), torso: E(0.25, 0, -0.15), head: E(0.15, 0, -0.1), legR: E(-0.1, 0, 0), legL: E(0.1, 0, 0) },
+      hit: HIT, dodge: DODGE, unarmed: UNARMED,
+    };
+  }
+
   _poseDefsCache = defs;
   return defs;
 }
@@ -701,6 +717,7 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
     frost: { seq: ['raise', 0.35, 'cast', 0.15], holdMs: 1000 },
     fire: { seq: ['raise', 0.40, 'smash', 0.15], holdMs: 100 },
     thunder: { seq: ['raise', 0.30, 'chop', 0.12], holdMs: 150 },
+    default: { seq: ['raise', 0.30, 'chop', 0.12], holdMs: 150 },
   }[outfit];
 
   // Pure vertical offset back to homePos, arcing like the old playLeapBack
@@ -748,6 +765,7 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
     }
 
     if (outfit === 'thunder') return thunderSlash({ onHit, onDone, isMilestone, setTimeScale });
+    if (outfit === 'default') return thunderSlash({ onHit, onDone, isMilestone, setTimeScale, plain: true });
     if (outfit === 'fire') return fireSlash({ onHit, onDone });
 
     // ❄️ Frost: stays home, casts (unchanged — "giữ nguyên Băng").
@@ -808,7 +826,7 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
   // camera-facing angle. Numbers ported from combat.js's old single-player
   // handleCorrectAnswer leap (same relative offsets from homePos so a
   // mirrored teammate on the other side leaps the right way).
-  const thunderSlash = ({ onHit, onDone, isMilestone, setTimeScale }) => {
+  const thunderSlash = ({ onHit, onDone, isMilestone, setTimeScale, plain = false }) => {
     const bossPos = bossFeetPos();
     const dir = Math.sign(bossPos.x - homePos.x) || 1;
     const apex = { x: homePos.x + dir * 6.0, y: 3.8, z: homePos.z };
@@ -824,11 +842,14 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
       // thời lượng cũ" — matching the old leap's timing exactly).
       if (isMilestone) setTimeScale?.(1.0);
       setPose('chop');
-      Effects.spawnSkyThunderbolt?.(bossHeadPos());
-      Effects.screenFlash?.('#ffffff', 0.18);
+      // Default hero: same leap-slash, no element effect ("không có hiệu ứng")
+      if (!plain) {
+        Effects.spawnSkyThunderbolt?.(bossHeadPos());
+        Effects.screenFlash?.('#ffffff', 0.18);
+      }
       if (onHit) onHit();
       setTimeout(() => {
-        Effects.spawnSkyThunderbolt?.(bossHeadPos());
+        if (!plain) Effects.spawnSkyThunderbolt?.(bossHeadPos());
         tweenGroupTo(strike, 150, false, goBack);
       }, 130);
     };

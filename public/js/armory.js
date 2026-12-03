@@ -8,7 +8,7 @@ import { getRiggedIdlePose } from './game/player.js';
 
 // Outfits whose card preview is the drawing-derived rigged model
 // (docs/AG_NHAN_VAT_3D.md section 4) instead of the old idle .glb.
-const RIGGED_OUTFITS = ['frost', 'fire', 'thunder'];
+const RIGGED_OUTFITS = ['frost', 'fire', 'thunder', 'default'];
 
 export const OUTFITS = [
   {
@@ -402,8 +402,8 @@ function loadRiggedPreviewModel(key) {
     // No Draco on these GLBs (doc section 0): no DRACOLoader needed.
     const generation = VIEW.generation;
     Promise.all([
-      new Promise((res, rej) => loader.load(`/assets/characters3d/${key}.glb?v=2`, res, undefined, rej)),
-      fetch(`/assets/characters3d/${key}.rig.json?v=2`).then(r => r.json()),
+      new Promise((res, rej) => loader.load(`/assets/characters3d/${key}.glb?v=3`, res, undefined, rej)),
+      fetch(`/assets/characters3d/${key}.rig.json?v=3`).then(r => r.json()),
     ]).then(([gltf, rigJson]) => {
       if (generation !== VIEW.generation || !VIEW.scene) {
         disposeObject3D(gltf.scene);
