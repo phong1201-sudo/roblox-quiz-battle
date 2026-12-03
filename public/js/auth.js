@@ -4,7 +4,34 @@
 // ── Session state (persisted in sessionStorage for tab lifetime) ──────────────
 let _currentUser = null;   // { id, username, role, unlockedSets, highestStage }
 
+// Outfit/weapon choices are cached in this browser. They belong to ONE account:
+// when another account logs in on the same device (or on logout) they are
+// wiped, so the new account starts in the default outfit instead of wearing
+// the previous player's set. Real progress lives on the server (user record).
+const LOADOUT_KEYS = ['player_equipped', 'selectedOutfit', 'unlockedSets', 'player_unlockedSets'];
+function _resetLoadout(user) {
+  try {
+    LOADOUT_KEYS.forEach(k => { localStorage.removeItem(k); sessionStorage.removeItem(k); });
+  } catch (e) {}
+  const gs = window.gameState;
+  if (gs) {
+    gs.equipped = { outfit: 'default', weapon: 'default' };
+    gs.equipment = { ...gs.equipped };
+    gs.equippedSet = null;
+    gs.thunderSet = false;
+    gs.damagePerHit = 1;
+    gs.selectedOutfit = 'default';
+    gs.inventory = (user && user.inventory) || {};
+  }
+}
+
 function _saveSession(user) {
+  // A different account than the last one on this device: drop its loadout
+  try {
+    const last = localStorage.getItem('qb3d_last_user');
+    if (last !== String(user.id)) _resetLoadout(user);
+    localStorage.setItem('qb3d_last_user', String(user.id));
+  } catch (e) {}
   _currentUser = user;
   try {
     sessionStorage.setItem('qb3d_user', JSON.stringify(user));
@@ -67,6 +94,8 @@ export async function registerUser(username, password) {
 
 export function logoutUser() {
   _clearSession();
+  _resetLoadout(null);
+  try { localStorage.removeItem('qb3d_last_user'); } catch (e) {}
   // Rebuild the auth modal
   showAuthModal();
 }
