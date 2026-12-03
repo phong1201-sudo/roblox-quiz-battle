@@ -2355,3 +2355,12 @@ body.results-over-arena #screen-results {
     line-height: 1.25;
 }
 #screen-results .game-title { font-size: clamp(24px, 3.2vmin + 12px, 40px) !important; }
+
+/* Exam figures: always scale UP to fill the arena (small door symbols were tiny),
+   on a white card so line drawings stay readable over the dark backdrop. */
+#exam-image-el {
+    width: 100% !important; height: 100% !important;
+    object-fit: contain !important;
+    background: #fff;
+    padding: 6px; box-sizing: border-box;
+}
