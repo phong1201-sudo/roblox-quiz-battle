@@ -2213,3 +2213,36 @@ body.results-over-arena #screen-results {
     background: rgba(0,0,0,0.55); color: #fff; border: 1px solid rgba(255,255,255,0.5);
     font-weight: 800; font-size: 15px; cursor: pointer;
 }
+
+/* Perfect clip: title pops over the frozen last frame */
+.perfect-clip-title {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    pointer-events: none; opacity: 0;
+}
+#perfect-clip.show-title .perfect-clip-title { opacity: 1; }
+#perfect-clip.show-title video { filter: brightness(0.7); transition: filter .4s; }
+.perfect-clip-word {
+    font-family: 'Be Vietnam Pro', sans-serif; font-weight: 900;
+    font-size: clamp(48px, 12vmin, 128px); letter-spacing: 4px;
+    color: #fde047;
+    -webkit-text-stroke: 3px #7c2d12;
+    text-shadow: 0 0 24px rgba(250,204,21,0.9), 0 6px 0 #000;
+    transform: scale(0.2); opacity: 0;
+}
+#perfect-clip.show-title .perfect-clip-word { animation: perfect-pop .55s cubic-bezier(.2,1.6,.4,1) forwards; }
+@keyframes perfect-pop { to { transform: scale(1); opacity: 1; } }
+.perfect-clip-near {
+    width: 100%; overflow: hidden; white-space: nowrap;
+    background: rgba(0,0,0,0.45);
+    border-top: 1px solid rgba(250,204,21,0.6); border-bottom: 1px solid rgba(250,204,21,0.6);
+    padding: 8px 0; opacity: 0;
+}
+#perfect-clip.show-title .perfect-clip-near { animation: perfect-near-in .3s .45s forwards; }
+@keyframes perfect-near-in { to { opacity: 1; } }
+.perfect-clip-near span {
+    display: inline-block; padding-left: 100%;
+    font-weight: 900; font-size: clamp(18px, 2.4vmin + 10px, 30px);
+    color: #fde047; text-shadow: 0 0 8px rgba(250,204,21,0.8), 0 2px 0 #000;
+    animation: near-miss-run 6s linear infinite;
+}
