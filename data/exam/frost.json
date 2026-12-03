@@ -1,0 +1,752 @@
+[
+  {
+    "id": 1,
+    "question": "Ai là người đặt nền móng cho sự nghiệp của các chúa Nguyễn ở Đàng Trong?",
+    "options": [
+      "Nguyễn Phúc Khoát",
+      "Nguyễn Phúc Chu",
+      "Nguyễn Hoàng",
+      "Nguyễn Phúc Nguyên"
+    ],
+    "answer": 2,
+    "subject": "Lịch sử",
+    "explanation": "Năm 1558, Nguyễn Hoàng vào trấn thủ Thuận Hóa, mở đầu cơ nghiệp chúa Nguyễn.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 2,
+    "question": "Năm 1558, Nguyễn Hoàng được cử vào trấn thủ vùng đất nào?",
+    "options": [
+      "Phú Yên",
+      "Nghệ An",
+      "Thuận Hóa",
+      "Quảng Nam"
+    ],
+    "answer": 2,
+    "subject": "Lịch sử",
+    "explanation": "Nguyễn Hoàng trấn thủ Thuận Hóa năm 1558.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 3,
+    "question": "Phủ Gia Định được thành lập vào năm nào?",
+    "options": [
+      "1611",
+      "1653",
+      "1698",
+      "1757"
+    ],
+    "answer": 2,
+    "subject": "Lịch sử",
+    "explanation": "Năm 1698, Nguyễn Hữu Cảnh lập phủ Gia Định.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 4,
+    "question": "Chúa Nguyễn thực thi chủ quyền với quần đảo Hoàng Sa và Trường Sa thông qua hoạt động của",
+    "options": [
+      "các thương nhân",
+      "ngư dân",
+      "hoạt động du lịch",
+      "đội Hoàng Sa và đội Bắc Hải"
+    ],
+    "answer": 3,
+    "subject": "Lịch sử",
+    "explanation": "Đội Hoàng Sa, đội Bắc Hải khai thác và quản lí hai quần đảo.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 5,
+    "question": "Nội dung nào KHÔNG đúng với tình hình Đàng Trong giữa thế kỉ XVIII?",
+    "options": [
+      "Chính quyền phong kiến suy đồi",
+      "Đời sống nhân dân ấm no",
+      "Đời sống nhân dân cực khổ",
+      "Kinh tế sa sút nghiêm trọng"
+    ],
+    "answer": 1,
+    "subject": "Lịch sử",
+    "explanation": "Giữa thế kỉ XVIII, đời sống nhân dân Đàng Trong rất cực khổ, không ấm no.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 6,
+    "question": "Năm 1771, ba anh em Nguyễn Nhạc, Nguyễn Huệ, Nguyễn Lữ khởi nghĩa nhằm",
+    "options": [
+      "chống quân Thanh",
+      "chống chính quyền chúa Nguyễn",
+      "lật đổ quân Xiêm",
+      "chống chính quyền Lê – Trịnh"
+    ],
+    "answer": 1,
+    "subject": "Lịch sử",
+    "explanation": "Khởi nghĩa Tây Sơn bùng nổ chống chính quyền chúa Nguyễn ở Đàng Trong.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 7,
+    "question": "Nguyễn Huệ chọn địa điểm nào để quyết chiến với quân Xiêm?",
+    "options": [
+      "Cửa sông Tô Lịch",
+      "Sông Cầu từ Tam Đảo đến Lục Đầu",
+      "Cửa sông Bạch Đằng",
+      "Sông Tiền, từ Rạch Gầm đến Xoài Mút"
+    ],
+    "answer": 3,
+    "subject": "Lịch sử",
+    "explanation": "Trận Rạch Gầm – Xoài Mút trên sông Tiền (Tiền Giang).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 8,
+    "question": "Năm 1777, nghĩa quân Tây Sơn giành được thắng lợi nào?",
+    "options": [
+      "Lật đổ chúa Trịnh",
+      "Đánh tan 5 vạn quân Xiêm",
+      "Lật đổ chính quyền chúa Nguyễn",
+      "Đánh tan 29 vạn quân Thanh"
+    ],
+    "answer": 2,
+    "subject": "Lịch sử",
+    "explanation": "Năm 1777, Tây Sơn lật đổ chính quyền chúa Nguyễn.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 9,
+    "question": "Năm 1786, khi tiến ra Đàng Ngoài, quân Tây Sơn nêu khẩu hiệu nào?",
+    "options": [
+      "Phù Lê diệt Trịnh",
+      "Phù Lê diệt Nguyễn",
+      "Phù Trịnh diệt Nguyễn",
+      "Phù Nguyễn diệt Trịnh"
+    ],
+    "answer": 0,
+    "subject": "Lịch sử",
+    "explanation": "Khẩu hiệu “Phù Lê diệt Trịnh”.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 10,
+    "question": "Nhà Thanh lấy duyên cớ gì để xâm lược Đại Việt năm 1788?",
+    "options": [
+      "Lê Chiêu Thống cầu cứu nhà Thanh chống Tây Sơn",
+      "Quân Tây Sơn quấy nhiễu lãnh thổ nhà Thanh",
+      "Nguyễn Ánh cầu cứu nhà Thanh",
+      "Lê – Trịnh lấn chiếm lãnh thổ nhà Thanh"
+    ],
+    "answer": 0,
+    "subject": "Lịch sử",
+    "explanation": "Lê Chiêu Thống cầu cứu, nhà Thanh lấy cớ đem quân sang.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 11,
+    "question": "Tôn giáo nào du nhập vào nước ta đầu thế kỉ XVI?",
+    "options": [
+      "Phật giáo",
+      "Thiên Chúa giáo",
+      "Nho giáo",
+      "Đạo giáo"
+    ],
+    "answer": 1,
+    "subject": "Lịch sử",
+    "explanation": "Thiên Chúa giáo theo các giáo sĩ phương Tây vào nước ta từ đầu thế kỉ XVI.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 12,
+    "question": "Đánh đổ các tập đoàn Lê – Trịnh, Nguyễn, phong trào Tây Sơn đã",
+    "options": [
+      "hoàn thành việc thống nhất đất nước",
+      "xóa bỏ chia cắt Đàng Trong – Đàng Ngoài, bước đầu thống nhất đất nước",
+      "hoàn thành thống nhất và bảo vệ vững chắc độc lập",
+      "lập vương triều mới tiến bộ hơn"
+    ],
+    "answer": 1,
+    "subject": "Lịch sử",
+    "explanation": "Tây Sơn bước đầu thống nhất đất nước (nhà Nguyễn sau này mới hoàn thành).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 13,
+    "question": "Trong trận Rạch Gầm – Xoài Mút, Nguyễn Huệ chọn cách đánh nào?",
+    "options": [
+      "Nghi binh, nhử địch vào trận địa mai phục",
+      "Đánh nhanh thắng nhanh",
+      "Đánh chắc tiến chắc",
+      "Thần tốc, táo bạo, bất ngờ"
+    ],
+    "answer": 0,
+    "subject": "Lịch sử",
+    "explanation": "Nguyễn Huệ nhử chiến thuyền Xiêm vào trận địa mai phục trên sông Tiền.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 14,
+    "question": "Nguyên nhân quân Xiêm kéo sang xâm lược Đại Việt năm 1785 là",
+    "options": [
+      "Đại Việt quấy nhiễu biên giới Chân Lạp",
+      "Chân Lạp cầu cứu quân Xiêm",
+      "Nguyễn Ánh cầu cứu vua Xiêm",
+      "Tây Sơn giao hảo với Xiêm không thành"
+    ],
+    "answer": 2,
+    "subject": "Lịch sử",
+    "explanation": "Nguyễn Ánh cầu cứu, vua Xiêm đem quân sang.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 15,
+    "question": "Cuối năm 1788, ai chỉ huy quân Thanh xâm lược nước ta?",
+    "options": [
+      "Sầm Nghi Đống",
+      "Tôn Sĩ Nghị",
+      "Thoát Hoan",
+      "Hứa Thế Hanh"
+    ],
+    "answer": 1,
+    "subject": "Lịch sử",
+    "explanation": "Tôn Sĩ Nghị chỉ huy 29 vạn quân Thanh.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 16,
+    "question": "Chiến thắng lớn nhất của quân Tây Sơn trước quân Thanh (1788–1789) là",
+    "options": [
+      "Rạch Gầm – Xoài Mút",
+      "Bạch Đằng",
+      "Lạng Giang",
+      "Ngọc Hồi – Đống Đa"
+    ],
+    "answer": 3,
+    "subject": "Lịch sử",
+    "explanation": "Chiến thắng Ngọc Hồi – Đống Đa đầu xuân Kỷ Dậu 1789.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 17,
+    "question": "Nghệ thuật quân sự của Tây Sơn khi chống quân Thanh (1788–1789) là",
+    "options": [
+      "thần tốc, táo bạo, bất ngờ, linh hoạt",
+      "chủ động tấn công chặn trước",
+      "rút lui chiến lược rồi phản công",
+      "vườn không nhà trống"
+    ],
+    "answer": 0,
+    "subject": "Lịch sử",
+    "explanation": "Hành quân thần tốc, đánh táo bạo, bất ngờ.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 18,
+    "question": "Nguyên nhân bùng nổ phong trào Tây Sơn là",
+    "options": [
+      "chính quyền Đàng Ngoài nhũng nhiễu nhân dân",
+      "muốn xóa bỏ ranh giới sông Gianh – Lũy Thầy",
+      "chính quyền chúa Nguyễn suy đồi, bóc lột khiến nhân dân cơ cực, bất bình",
+      "quân Thanh xâm lược"
+    ],
+    "answer": 2,
+    "subject": "Lịch sử",
+    "explanation": "Nhân dân Đàng Trong bất bình trước chính quyền chúa Nguyễn suy đồi, bóc lột.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 19,
+    "question": "Vì sao Nguyễn Huệ chọn khúc sông Tiền từ Rạch Gầm đến Xoài Mút làm trận địa?",
+    "options": [
+      "Đây là biên giới tự nhiên với Xiêm",
+      "Địa thế hiểm trở, có cù lao Thới Sơn, hai bờ cây cối rậm rạp, dễ mai phục",
+      "Quân Xiêm chỉ đi đường thủy",
+      "Đây là kinh đô của chúa Nguyễn"
+    ],
+    "answer": 1,
+    "subject": "Lịch sử",
+    "explanation": "Đoạn sông hiểm trở, nằm trên đường tiến của địch từ Gia Định về Mỹ Tho.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 20,
+    "question": "Trận Rạch Gầm – Xoài Mút diễn ra vào năm nào?",
+    "options": [
+      "1777",
+      "1785",
+      "1786",
+      "1789"
+    ],
+    "answer": 1,
+    "subject": "Lịch sử",
+    "explanation": "Đầu năm 1785.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 21,
+    "question": "Trong trận Rạch Gầm – Xoài Mút, khoảng bao nhiêu quân Xiêm bị tiêu diệt?",
+    "options": [
+      "Gần 4 vạn",
+      "Hơn 29 vạn",
+      "1 vạn",
+      "10 vạn"
+    ],
+    "answer": 0,
+    "subject": "Lịch sử",
+    "explanation": "Gần 4 vạn quân Xiêm bị tiêu diệt.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 22,
+    "question": "Nguyễn Huệ lên ngôi hoàng đế, lấy niên hiệu Quang Trung vào năm nào?",
+    "options": [
+      "1771",
+      "1786",
+      "1788",
+      "1792"
+    ],
+    "answer": 2,
+    "subject": "Lịch sử",
+    "explanation": "Cuối năm 1788 tại Phú Xuân, trước khi tiến quân ra Bắc đánh quân Thanh.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  },
+  {
+    "id": 23,
+    "question": "Câu “Thứ nhất Kinh Kỳ, thứ nhì Phố Hiến” nói về",
+    "options": [
+      "sự phát triển của đô thị thế kỉ XVI – XVIII",
+      "hai kinh đô của nước ta",
+      "hai làng nghề nổi tiếng",
+      "hai trận đánh lớn"
+    ],
+    "answer": 0,
+    "subject": "Lịch sử",
+    "explanation": "Kinh Kỳ (Thăng Long) và Phố Hiến là hai đô thị sầm uất ở Đàng Ngoài.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  },
+  {
+    "id": 24,
+    "question": "Thương cảng sầm uất nhất ở Đàng Trong thế kỉ XVII – XVIII là",
+    "options": [
+      "Phố Hiến",
+      "Hội An",
+      "Vân Đồn",
+      "Thăng Long"
+    ],
+    "answer": 1,
+    "subject": "Lịch sử",
+    "explanation": "Hội An (Quảng Nam) là thương cảng lớn nhất Đàng Trong.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  },
+  {
+    "id": 25,
+    "question": "Chữ Quốc ngữ ra đời vào thế kỉ XVII gắn với hoạt động của",
+    "options": [
+      "các nhà Nho",
+      "các giáo sĩ phương Tây truyền đạo",
+      "triều đình Lê – Trịnh",
+      "các thương nhân Trung Quốc"
+    ],
+    "answer": 1,
+    "subject": "Lịch sử",
+    "explanation": "Giáo sĩ phương Tây dùng chữ cái La-tinh ghi âm tiếng Việt để truyền đạo.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  },
+  {
+    "id": 26,
+    "question": "Khoáng sản Việt Nam có đặc điểm nổi bật nào?",
+    "options": [
+      "Chủ yếu là khoáng sản năng lượng",
+      "Chủ yếu là khoáng sản kim loại",
+      "Chủ yếu là khoáng sản phi kim loại",
+      "Khá phong phú và đa dạng"
+    ],
+    "answer": 3,
+    "subject": "Địa lí",
+    "explanation": "Nước ta có khoáng sản phong phú, đa dạng về chủng loại.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 27,
+    "question": "Phần lớn các mỏ khoáng sản nước ta có trữ lượng",
+    "options": [
+      "khá lớn và trung bình",
+      "rất lớn",
+      "trung bình và nhỏ",
+      "trung bình"
+    ],
+    "answer": 2,
+    "subject": "Địa lí",
+    "explanation": "Phần lớn mỏ có trữ lượng vừa và nhỏ.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 28,
+    "question": "Nước ta đã thăm dò được khoảng bao nhiêu loại khoáng sản?",
+    "options": [
+      "50 loại",
+      "60 loại",
+      "70 loại",
+      "80 loại"
+    ],
+    "answer": 1,
+    "subject": "Địa lí",
+    "explanation": "Khoảng 60 loại khoáng sản.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 29,
+    "question": "Dầu mỏ và khí tự nhiên ở nước ta phân bố chủ yếu ở",
+    "options": [
+      "Vịnh Bắc Bộ",
+      "thềm lục địa phía nam",
+      "vùng núi Đông Bắc",
+      "đồng bằng"
+    ],
+    "answer": 1,
+    "subject": "Địa lí",
+    "explanation": "Các mỏ dầu khí lớn nằm ở thềm lục địa phía nam.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 30,
+    "question": "Khoáng sản nào tập trung ở Tây Nguyên (Lâm Đồng, Gia Lai…), ngoài ra có ở Lạng Sơn, Cao Bằng?",
+    "options": [
+      "Than đá",
+      "Đá vôi",
+      "A-pa-tít",
+      "Bô-xít"
+    ],
+    "answer": 3,
+    "subject": "Địa lí",
+    "explanation": "Bô-xít tập trung ở Tây Nguyên.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 31,
+    "question": "Ý nào KHÔNG phải lí do cần khai thác hợp lí, tiết kiệm khoáng sản?",
+    "options": [
+      "Khoáng sản không thể phục hồi",
+      "Một số khoáng sản có nguy cơ cạn kiệt",
+      "Khai thác, sử dụng còn lãng phí",
+      "Khoáng sản nước ta còn rất lớn, không có nguy cơ cạn kiệt"
+    ],
+    "answer": 3,
+    "subject": "Địa lí",
+    "explanation": "Khoáng sản có hạn và đang có nguy cơ cạn kiệt.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 32,
+    "question": "Khoáng sản Việt Nam phong phú, đa dạng là do",
+    "options": [
+      "nằm trên đường di cư của sinh vật",
+      "nằm liền kề các vành đai sinh khoáng và có lịch sử địa chất phức tạp",
+      "nằm trong vùng nội chí tuyến",
+      "chịu ảnh hưởng gió mùa châu Á"
+    ],
+    "answer": 1,
+    "subject": "Địa lí",
+    "explanation": "Vị trí giữa hai vành đai sinh khoáng + lịch sử địa chất lâu dài, phức tạp.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 33,
+    "question": "Việt Nam nhận được lượng nhiệt Mặt Trời lớn là do",
+    "options": [
+      "nằm trong vùng gió Tín phong",
+      "có xích đạo chạy qua",
+      "nằm trong vùng nội chí tuyến bán cầu Bắc",
+      "lãnh thổ rộng lớn"
+    ],
+    "answer": 2,
+    "subject": "Địa lí",
+    "explanation": "Nằm trong vùng nội chí tuyến nên góc nhập xạ lớn.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 34,
+    "question": "Ý nào KHÔNG phải biểu hiện tính chất nhiệt đới của khí hậu nước ta?",
+    "options": [
+      "Nhiệt độ trung bình năm tăng dần từ Bắc vào Nam",
+      "Nhiệt độ trung bình năm trên 25 °C",
+      "Số giờ nắng 1 400 – 3 000 giờ/năm",
+      "Cán cân bức xạ trên 70 kcal/cm²/năm"
+    ],
+    "answer": 0,
+    "subject": "Địa lí",
+    "explanation": "Tăng dần từ Bắc vào Nam là biểu hiện của sự phân hóa, không phải tính nhiệt đới.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 35,
+    "question": "Gió mùa mùa hạ (gió mùa Tây Nam) hoạt động vào khoảng",
+    "options": [
+      "tháng 5 – tháng 10",
+      "tháng 11 – tháng 4 năm sau",
+      "tháng 12 – tháng 3 năm sau",
+      "tháng 3 – tháng 5"
+    ],
+    "answer": 0,
+    "subject": "Địa lí",
+    "explanation": "Gió mùa mùa hạ: tháng 5 đến tháng 10.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 36,
+    "question": "Ý nào KHÔNG phải biểu hiện tính chất ẩm của khí hậu nước ta?",
+    "options": [
+      "Độ ẩm không khí thấp",
+      "Độ ẩm không khí cao",
+      "Tổng lượng mưa lớn",
+      "Cân bằng ẩm luôn dương"
+    ],
+    "answer": 0,
+    "subject": "Địa lí",
+    "explanation": "Khí hậu ẩm: độ ẩm cao (trên 80%), mưa nhiều.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 37,
+    "question": "Gió mùa đông bắc ở nước ta có đặc điểm nào?",
+    "options": [
+      "Chỉ hoạt động ở miền Bắc",
+      "Chủ yếu hoạt động ở miền Bắc",
+      "Gây mưa cho Nam Bộ và Tây Nguyên",
+      "Tạo mùa khô cho ven biển Trung Bộ"
+    ],
+    "answer": 1,
+    "subject": "Địa lí",
+    "explanation": "Gió mùa đông bắc hoạt động chủ yếu ở miền Bắc.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 38,
+    "question": "Dãy núi nào là ranh giới hai miền khí hậu phía Bắc và phía Nam?",
+    "options": [
+      "Dãy Con Voi",
+      "Dãy Hoàng Liên Sơn",
+      "Dãy Tam Điệp",
+      "Dãy Bạch Mã"
+    ],
+    "answer": 3,
+    "subject": "Địa lí",
+    "explanation": "Dãy Bạch Mã là ranh giới hai miền khí hậu.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 39,
+    "question": "Đặc điểm nào đúng với miền khí hậu phía Nam (từ dãy Bạch Mã trở vào)?",
+    "options": [
+      "Nhiệt độ trung bình năm trên 30 °C",
+      "Có mùa đông lạnh",
+      "Mùa hạ nóng, ẩm và ít mưa",
+      "Nhiệt độ trung bình năm trên 25 °C, có mùa mưa và mùa khô rõ rệt"
+    ],
+    "answer": 3,
+    "subject": "Địa lí",
+    "explanation": "Miền Nam nóng quanh năm, phân hóa mùa mưa – mùa khô.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 40,
+    "question": "Gió mùa mùa đông ở nước ta có hướng",
+    "options": [
+      "đông bắc",
+      "tây nam",
+      "đông nam",
+      "tây bắc"
+    ],
+    "answer": 0,
+    "subject": "Địa lí",
+    "explanation": "Gió mùa đông bắc.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 41,
+    "question": "A-pa-tít ở nước ta tập trung chủ yếu ở",
+    "options": [
+      "Tuyên Quang",
+      "Lào Cai",
+      "Quảng Ninh",
+      "Gia Lai"
+    ],
+    "answer": 1,
+    "subject": "Địa lí",
+    "explanation": "A-pa-tít tập trung ở Lào Cai (ý 'Tuyên Quang' trong đề cương là SAI).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 42,
+    "question": "Than đá ở nước ta tập trung chủ yếu ở",
+    "options": [
+      "Tây Nguyên",
+      "vùng Đông Bắc, nhất là Quảng Ninh",
+      "Đồng bằng sông Cửu Long",
+      "thềm lục địa phía nam"
+    ],
+    "answer": 1,
+    "subject": "Địa lí",
+    "explanation": "Bể than Quảng Ninh là lớn nhất nước ta.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 43,
+    "question": "Khí hậu nước ta mang tính chất",
+    "options": [
+      "ôn đới hải dương",
+      "nhiệt đới khô",
+      "nhiệt đới ẩm gió mùa",
+      "cận nhiệt địa trung hải"
+    ],
+    "answer": 2,
+    "subject": "Địa lí",
+    "explanation": "Khí hậu nhiệt đới ẩm gió mùa.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 44,
+    "question": "Tính chất ẩm của khí hậu nước ta chủ yếu là do",
+    "options": [
+      "nằm trong vùng nội chí tuyến",
+      "giáp Biển Đông rộng lớn, nhận nhiều hơi ẩm từ biển",
+      "có nhiều đồi núi",
+      "lãnh thổ kéo dài"
+    ],
+    "answer": 1,
+    "subject": "Địa lí",
+    "explanation": "Biển Đông mang hơi ẩm; nội chí tuyến tạo tính nhiệt đới chứ không tạo tính ẩm.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 45,
+    "question": "Càng lên cao, nhiệt độ không khí",
+    "options": [
+      "càng tăng",
+      "càng giảm",
+      "không đổi",
+      "tăng rồi giảm"
+    ],
+    "answer": 1,
+    "subject": "Địa lí",
+    "explanation": "Trung bình lên cao 100 m nhiệt độ giảm khoảng 0,6 °C.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 46,
+    "question": "Miền khí hậu phía Bắc có đặc điểm",
+    "options": [
+      "nóng quanh năm, hai mùa mưa – khô",
+      "mùa đông lạnh, tương đối ít mưa; mùa hạ nóng ẩm, mưa nhiều",
+      "mát mẻ quanh năm",
+      "mưa đều quanh năm"
+    ],
+    "answer": 1,
+    "subject": "Địa lí",
+    "explanation": "Miền Bắc có mùa đông lạnh và mùa hạ nóng ẩm.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 47,
+    "question": "Khí hậu nước ta phân hóa theo chiều Bắc – Nam thể hiện rõ nhất ở",
+    "options": [
+      "độ ẩm",
+      "nhiệt độ và tính chất mùa đông",
+      "hướng gió",
+      "số giờ nắng"
+    ],
+    "answer": 1,
+    "subject": "Địa lí",
+    "explanation": "Bắc có mùa đông lạnh, Nam nóng quanh năm.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 48,
+    "question": "Dầu mỏ, khí tự nhiên, than đá thuộc nhóm khoáng sản nào?",
+    "options": [
+      "Kim loại",
+      "Phi kim loại",
+      "Năng lượng (nhiên liệu)",
+      "Vật liệu xây dựng"
+    ],
+    "answer": 2,
+    "subject": "Địa lí",
+    "explanation": "Đây là khoáng sản năng lượng.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  },
+  {
+    "id": 49,
+    "question": "Lượng mưa trung bình năm của nước ta khoảng",
+    "options": [
+      "200 – 500 mm",
+      "500 – 1 000 mm",
+      "1 500 – 2 000 mm",
+      "trên 5 000 mm"
+    ],
+    "answer": 2,
+    "subject": "Địa lí",
+    "explanation": "Lượng mưa lớn, trung bình 1 500 – 2 000 mm/năm.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  },
+  {
+    "id": 50,
+    "question": "Độ ẩm không khí trung bình ở nước ta",
+    "options": [
+      "dưới 50%",
+      "khoảng 60%",
+      "trên 80%",
+      "khoảng 30%"
+    ],
+    "answer": 2,
+    "subject": "Địa lí",
+    "explanation": "Độ ẩm trên 80%, thể hiện tính chất ẩm.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  }
+]
