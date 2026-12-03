@@ -9,6 +9,7 @@ import * as Auth from '../auth.js';
 import * as Armory from '../armory.js';
 import * as Notebook from './notebook.js';
 import * as Cards from './cards.js';
+import * as EndScreen from './endScreen.js';
 // THREE is available as a global from the CDN script tag
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -822,10 +823,13 @@ export function finishSinglePlayerMatch() {
   const missed = Math.max(0, window.gameState.bossHp || 0);
   const alive = (window.gameState.playerHp || 0) > 0;
   const nearMiss = alive && missed === 1;
-  const isVictory = (window.gameState.bossHp <= 0) || nearMiss;
+  const totalQ = (window.gameState.questions && window.gameState.questions.length) || window.gameState.totalHp || 0;
+  const correctQ = Math.max(0, totalQ - missed);
+  // A win = at least half the questions right (same rule as multiplayer)
+  const isVictory = (window.gameState.bossHp <= 0) || nearMiss || (alive && totalQ > 0 && correctQ / totalQ >= 0.5);
   const verdict = (alive && missed <= 1)
     ? 'PERFECT'
-    : (isVictory ? (window.gameState.playerHp === window.gameState.totalHp ? 'PERFECT' : 'VICTORY') : 'DEFEAT');
+    : (isVictory ? 'VICTORY' : 'DEFEAT');
   if (nearMiss) { try { window.__nearMissBossDefeat?.(); } catch (e) {} }
 
   const resultsData = {
@@ -852,7 +856,7 @@ export function finishSinglePlayerMatch() {
       const gs = window.gameState;
       const cardPromise = Cards.grantSoloCard(gs);
       setTimeout(() => {
-        cardPromise.then(card => { if (card) Cards.showCardReveal(card); });
+        cardPromise.then(card => { if (card) EndScreen.afterIntro(() => Cards.showCardReveal(card), 1600); });
       }, 1600);
     } else {
       savePerfectReward(window.gameState);
@@ -860,8 +864,10 @@ export function finishSinglePlayerMatch() {
   }
 
   setTimeout(() => {
-    showScreen('results');
-    if (results.init) results.init(resultsData, window.gameState);
+    EndScreen.present(resultsData, window.gameState, () => {
+      showScreen('results');
+      if (results.init) results.init(resultsData, window.gameState);
+    });
   }, 1200);
 }
 

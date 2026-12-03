@@ -3,6 +3,7 @@ import * as effects from '../game/effects.js';
 import * as hud from './hud.js';
 import * as scene from '../game/scene.js';
 import * as Audio from '../audio.js';
+import * as EndScreen from './endScreen.js';
 
 export function resetGameMatch() {
     const modal = document.getElementById('reward-modal');
@@ -14,8 +15,11 @@ export function resetGameMatch() {
 
 export function init(data, gameState) {
     const verdictBanner = document.getElementById('verdict-banner');
+    const words = EndScreen.titleFor(data);
+    const titleEl = document.querySelector('#screen-results .game-title');
+    if (titleEl) titleEl.textContent = words.title;
     if (verdictBanner && data.mode === 'pve') {
-        verdictBanner.textContent = data.verdict || 'GAME OVER';
+        verdictBanner.textContent = words.banner || data.verdict;
         verdictBanner.className = 'verdict-banner verdict-' + (data.verdict || 'defeat').toLowerCase();
         verdictBanner.style.display = 'block';
     } else if (verdictBanner) {
