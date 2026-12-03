@@ -9,6 +9,7 @@ import * as Auth from '../auth.js';
 import * as Armory from '../armory.js';
 import * as Notebook from './notebook.js';
 import * as Cards from './cards.js';
+import * as ExamWallet from './examWallet.js';
 import * as EndScreen from './endScreen.js';
 // THREE is available as a global from the CDN script tag
 
@@ -1542,6 +1543,13 @@ function _buildAdminDashboard(container, gameState) {
   cardBtn.style.cssText = 'padding:10px;border-radius:8px;border:1.5px solid #fde047;background:rgba(253,224,71,0.1);color:#fde047;font-family:"Be Vietnam Pro",sans-serif;font-weight:800;font-size:12px;cursor:pointer;';
   cardBtn.onclick = () => Cards.openAdminCards();
   wrap.appendChild(cardBtn);
+
+  const examBtn = document.createElement('button');
+  examBtn.type = 'button';
+  examBtn.textContent = '🎯 Luyện thi của các con (phút điện thoại)';
+  examBtn.style.cssText = 'padding:10px;border-radius:8px;border:1.5px solid #a78bfa;background:rgba(167,139,250,0.1);color:#a78bfa;font-family:"Be Vietnam Pro",sans-serif;font-weight:800;font-size:12px;cursor:pointer;';
+  examBtn.onclick = () => ExamWallet.openAdminExam();
+  wrap.appendChild(examBtn);
 
   // ── Question Bank Management ──────────────────────────────────────────────
   wrap.appendChild(mkHead('📚 Ngân hàng câu hỏi'));

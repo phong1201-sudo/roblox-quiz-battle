@@ -2076,6 +2076,29 @@ button[disabled] {
     .lbt-cell, .lbt-compact { width: 150px; }
 }
 
+/* ─── Exam-mode wallet (Luyện thi) — reuses the .lbt-* card artwork above ───── */
+.examw-tag {
+    position: absolute; top: 6px; left: 6px; z-index: 2;
+    background: rgba(0,0,0,.65); color: #ffd84d; font-size: 10px; font-weight: 800;
+    letter-spacing: .04em; padding: 2px 6px; border-radius: 4px; pointer-events: none;
+}
+.lbt-card { position: relative; }
+.examw-strip { background: rgba(0,0,0,.25); border-radius: 12px; padding: 12px; margin-bottom: 14px; }
+.examw-total { font-weight: 800; font-size: 16px; margin-bottom: 8px; color: #ffd84d; }
+.examw-grid { display: flex; gap: 10px; flex-wrap: wrap; }
+.examw-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.examw-use-btn { font-size: 12px; padding: 4px 10px; }
+.examw-admin-stats { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; opacity: .85; margin: 4px 0; }
+.examw-adjust { display: flex; gap: 6px; margin: 6px 0; flex-wrap: wrap; }
+.examw-adjust-input { flex: 1; min-width: 90px; padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.3); color: #fff; font-size: 12px; }
+.examw-hist-head { font-size: 11px; font-weight: 700; opacity: .7; margin-top: 6px; }
+.examw-upload-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.examw-upload-card { display: flex; flex-direction: column; gap: 6px; background: rgba(0,0,0,.2); border-radius: 8px; padding: 8px; font-size: 12px; min-width: 160px; flex: 1; }
+.examw-upload-status { font-size: 11px; opacity: .8; }
+@media (max-width: 520px) {
+    .examw-grid { justify-content: space-between; }
+}
+
 /* ─── Game screen split: fixed quiz console + arena, larger text ─────────────
    - The screen is pinned to the VISIBLE viewport (fixed + 100dvh), so phone
      browser bars (Android Chrome/Brave bottom bar) never push the console off

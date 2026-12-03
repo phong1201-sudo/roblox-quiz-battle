@@ -6,6 +6,7 @@ data/users.json
 data/users.json.tmp
 data/notebooks.json
 data/cards.json
+data/wallets.json
 
 # Uploaded temp files
 uploads/
