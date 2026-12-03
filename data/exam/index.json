@@ -1,0 +1,40 @@
+{
+  "title": "Luyện thi HK1 – Khối 8 (2026–2027)",
+  "version": "2026-12-03-hk1",
+  "sets": [
+    {
+      "boss": "thunder",
+      "label": "Bộ 1 – KHTN",
+      "subjects": [
+        "KHTN"
+      ],
+      "count": 50
+    },
+    {
+      "boss": "fire",
+      "label": "Bộ 2 – Công nghệ",
+      "subjects": [
+        "Công nghệ"
+      ],
+      "count": 50
+    },
+    {
+      "boss": "frost",
+      "label": "Bộ 3 – Lịch sử & Địa lí",
+      "subjects": [
+        "Lịch sử",
+        "Địa lí"
+      ],
+      "count": 50
+    },
+    {
+      "boss": "mutant",
+      "label": "Bộ 4 – Tin học & GDCD",
+      "subjects": [
+        "Tin học",
+        "GDCD"
+      ],
+      "count": 50
+    }
+  ]
+}

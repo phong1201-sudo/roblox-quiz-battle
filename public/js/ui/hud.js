@@ -232,6 +232,49 @@ export function updateHpBars(hp, bossHp) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Luyện thi: the question's figure, overlaid on the arena (doc AG_LUYEN_THI.md §3)
+// ─────────────────────────────────────────────────────────────────────────────
+let _examImgZoomBound = false;
+function _bindExamImageZoom() {
+  if (_examImgZoomBound) return;
+  _examImgZoomBound = true;
+  const frame = document.getElementById('exam-image-frame');
+  if (frame) frame.addEventListener('click', () => frame.classList.toggle('examimg-full'));
+}
+
+function showExamImage(src, index) {
+  const frame = document.getElementById('exam-image-frame');
+  const img = document.getElementById('exam-image-el');
+  const label = document.getElementById('exam-image-label');
+  if (!frame || !img) return;
+  frame.classList.remove('examimg-fading', 'examimg-full');
+  if (!src) { frame.style.display = 'none'; img.removeAttribute('src'); return; }
+  _bindExamImageZoom();
+  img.src = src;
+  if (label) label.textContent = `Câu ${index ?? ''}`;
+  frame.style.display = 'flex';
+}
+
+/** Fades the figure out over 0.2s, then hides it; resolves once done (doc §3). */
+function hideExamImageForAttack() {
+  const frame = document.getElementById('exam-image-frame');
+  if (!frame || frame.style.display === 'none') return Promise.resolve();
+  frame.classList.remove('examimg-full');
+  frame.classList.add('examimg-fading');
+  return new Promise((resolve) => setTimeout(() => {
+    frame.style.display = 'none';
+    resolve();
+  }, 200));
+}
+
+function preloadNextExamImage() {
+  const qs = window.gameState?.questions;
+  const i = (window.gameState?.currentQuestionIndex ?? -1) + 1;
+  const next = qs && qs[i];
+  if (next && next.image) { const pre = new Image(); pre.src = next.image; }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Show question
 // ─────────────────────────────────────────────────────────────────────────────
 export function showQuestion(data) {
@@ -275,7 +318,9 @@ export function showQuestion(data) {
     const optsArray = Array.isArray(data.options)
       ? data.options
       : LABELS.map(l => (data.options && data.options[l]) || '');
-    shownQuestion = { question: data.question || '', options: optsArray.map(o => String(o ?? '')) };
+    shownQuestion = { question: data.question || '', options: optsArray.map(o => String(o ?? '')), image: data.image || '' };
+    showExamImage(data.image || '', data.index);
+    preloadNextExamImage();
 
     LABELS.forEach((opt, i) => {
       const btn = document.getElementById(`btn-answer-${opt.toLowerCase()}`);
@@ -390,9 +435,10 @@ function explainAndRecord(data) {
   const isCorrect  = myAnswer != null && myAnswer === data.correctAnswer;
   const q = shownQuestion || { question: '', options: [] };
   const element = window.gameState?.bossElement || window.gameState?.stage || '';
+  const isExam = window.gameState?.mode === 'exam';
   const reported = Notebook.recordAnswer({
-    game: 'battle', element, question: q.question, options: q.options,
-    correctIndex: correctIdx, chosenIndex: chosenIdx, correct: isCorrect,
+    game: isExam ? 'exam' : 'battle', element, question: q.question, options: q.options,
+    correctIndex: correctIdx, chosenIndex: chosenIdx, correct: isCorrect, image: q.image,
   });
   const saved = reported && !isCorrect;
   try { window.__arenaReact?.(isCorrect ? 'correct' : 'wrong'); } catch (e) { /* no crowd here */ }
@@ -685,10 +731,10 @@ export function evaluateSinglePlayerAnswer(selectedOpt) {
     totalQuestions: window.gameState.totalQuestions
   });
 
-  // Play combat animation
-  if (scene && scene.onCombatEvent) {
-    scene.onCombatEvent({ events });
-  }
+  // Luyện thi: the question's figure fades out, THEN the attack plays (doc §3).
+  hideExamImageForAttack().then(() => {
+    if (scene && scene.onCombatEvent) scene.onCombatEvent({ events });
+  });
 
   // Auto-progress turn — only once the combat animation has fully played and the
   // HP bars have been updated (milestone turns with cut-in + slow motion take ~7 s).

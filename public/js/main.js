@@ -12,6 +12,7 @@ import * as Armory from './armory.js';
 import * as Notebook from './ui/notebook.js';
 import * as Cards from './ui/cards.js';
 import * as EndScreen from './ui/endScreen.js';
+import * as ExamLobby from './ui/examLobby.js';
 
 // ─── Track whether Three.js scene has been initialised yet ───────────────────
 let sceneReady = false;
@@ -91,6 +92,12 @@ function makeGameState(base) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Guard against double init: lobby.js imports { showScreen } from '../main.js'
+    // (no "?v=" query), a different module-cache key than the "?v=" URL index.html
+    // loads main.js from, so the browser evaluates this file as two separate module
+    // instances — each running this whole block and registering every listener twice.
+    if (window.__mainInitialized) return;
+    window.__mainInitialized = true;
 
     // ── Sync URL outfit params to storage if present ─────────────────────────
     try {
@@ -159,7 +166,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!user) {
             Auth.showAuthModal();
         } else {
-            showScreen('menu');
+            showScreen('mode-choice');
+            highlightLastMode();
             try { Audio.playBGM('lobby'); } catch(e) {}
         }
     });
@@ -184,13 +192,37 @@ document.addEventListener('DOMContentLoaded', () => {
             window.gameState.isHost = false;
         }
 
-        // CRITICAL: make sure menu screen is active after auth modal closes
-        showScreen('menu');
+        // CRITICAL: make sure the mode-choice screen is active after auth modal closes
+        // (doc AG_LUYEN_THI.md §1: Luyện tập / Luyện thi, chosen fresh every login)
+        showScreen('mode-choice');
+        highlightLastMode();
         // Start lobby music now that we have a user interaction (login click)
         try { Audio.playBGM('lobby'); } catch(e) {}
         // Sync questions on login
         syncActiveQuestions();
     });
+
+    // ── Mode choice: Luyện tập (unchanged hub) vs Luyện thi (doc §1-2) ────────
+    const LAST_MODE_KEY = 'examMode_lastChoice';
+    function highlightLastMode() {
+        const last = localStorage.getItem(LAST_MODE_KEY);
+        document.getElementById('mode-card-practice')?.classList.toggle('active-last', last === 'practice');
+        document.getElementById('mode-card-exam')?.classList.toggle('active-last', last === 'exam');
+    }
+    document.getElementById('mode-card-practice')?.addEventListener('click', () => {
+        try { localStorage.setItem(LAST_MODE_KEY, 'practice'); } catch(e) {}
+        showScreen('menu');
+    });
+    document.getElementById('mode-card-exam')?.addEventListener('click', () => {
+        if (!Auth.getCurrentUser()) { Auth.showAuthModal(); return; }
+        try { localStorage.setItem(LAST_MODE_KEY, 'exam'); } catch(e) {}
+        showScreen('exam-lobby');
+        ExamLobby.openExamLobby((boss) => {
+            if (lobby.startExamMatch) lobby.startExamMatch(boss);
+        });
+    });
+    document.getElementById('btn-menu-back-mode')?.addEventListener('click', () => showScreen('mode-choice'));
+    document.getElementById('btn-exam-back')?.addEventListener('click', () => showScreen('mode-choice'));
 
     // ── Primary Navigation: Single Player vs Multiplayer Hub ────────────────
     const btnModeSingle = document.getElementById('btn-mode-single');

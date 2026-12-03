@@ -454,6 +454,120 @@ async function hydrate(store) {
   }
 }
 
+// ── Exam mode (Luyện thi): separate 50-question banks per boss ───────────────
+// Lives in data/exam/{boss}.json + data/exam/index.json, mirrored to MongoDB
+// under its own key namespace ("exam:<boss>", "exam_seed") so it never shares
+// storage with the practice banks above. Reinstalled from the repository
+// whenever index.json's "version" field changes, same idea as seed.json.
+const EXAM_DIR = path.join(__dirname, '../data/exam');
+const EXAM_INDEX_FILE = path.join(EXAM_DIR, 'index.json');
+const EXAM_BOSSES = ['thunder', 'fire', 'frost', 'mutant'];
+const _examBanks = { thunder: [], fire: [], frost: [], mutant: [] };
+
+function _loadExamIndexFile() {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(EXAM_INDEX_FILE, 'utf8'));
+    return (parsed && typeof parsed === 'object') ? parsed : null;
+  } catch (e) { return null; }
+}
+
+function _loadExamRepoBank(boss) {
+  try {
+    const content = JSON.parse(fs.readFileSync(path.join(EXAM_DIR, `${boss}.json`), 'utf8'));
+    return Array.isArray(content) ? content : [];
+  } catch (e) { return []; }
+}
+
+// Same normalisation as _normalise(), plus the exam-only `image` field.
+function _normaliseExam(q, i) {
+  const n = _normalise(q, i);
+  n.image = typeof q.image === 'string' ? q.image : '';
+  return n;
+}
+
+// ── Public: index.json (title, version, the 4 sets) ─────────────────────────
+function getExamIndex() {
+  const idx = _loadExamIndexFile();
+  return idx ? { title: idx.title || '', version: idx.version || '', sets: idx.sets || [] } : null;
+}
+
+// ── Public: how many questions a boss's exam bank currently has ─────────────
+function getExamBankSize(boss) {
+  const b = (boss || '').toLowerCase();
+  const bank = (_examBanks[b] && _examBanks[b].length) ? _examBanks[b] : _loadExamRepoBank(b);
+  return bank.length;
+}
+
+// ── Public: the full 50, question order and each question's options shuffled ─
+function getExamQuestions(boss) {
+  const b = (boss || '').toLowerCase();
+  if (!EXAM_BOSSES.includes(b)) return [];
+  const raw = (_examBanks[b] && _examBanks[b].length) ? _examBanks[b] : _loadExamRepoBank(b);
+  const shuffled = _shuffle(raw.map(_normaliseExam));
+  return shuffled.map((q, qIdx) => {
+    const tagged = q.options.map((text, i) => ({ text, isCorrect: i === q.correctIndex }));
+    const shuffledOpts = _shuffle(tagged);
+    const newCorrectIndex = shuffledOpts.findIndex(o => o.isCorrect);
+    return {
+      id:           q.id ?? qIdx + 1,
+      question:     q.question,
+      options:      shuffledOpts.map(o => o.text),
+      correctIndex: newCorrectIndex,
+      answer:       LETTERS[newCorrectIndex] || 'A',
+      subject:      q.subject,
+      explanation:  q.explanation,
+      image:        q.image || '',
+    };
+  });
+}
+
+// ── Public: admin upload replaces one boss's 50 questions outright ──────────
+function replaceExamBank(boss, questionsArray) {
+  const b = (boss || '').toLowerCase();
+  if (!EXAM_BOSSES.includes(b)) throw new Error('boss phải là thunder | fire | frost | mutant');
+  const numbered = questionsArray.map((q, i) => ({ ...q, id: i + 1 }));
+  _examBanks[b] = numbered;
+  _persist(`exam:${b}`, numbered);
+  try {
+    const tmp = path.join(EXAM_DIR, `${b}.json.tmp`);
+    fs.writeFileSync(tmp, JSON.stringify(numbered, null, 2), 'utf8');
+    fs.renameSync(tmp, path.join(EXAM_DIR, `${b}.json`));
+  } catch (err) {
+    console.error('[questionBank] Failed to write exam bank file:', err.message);
+  }
+  return numbered.length;
+}
+
+// ── Public: restore exam banks from MongoDB (call once at boot, alongside hydrate) ─
+async function hydrateExam(store) {
+  _store = _store || store;
+  if (!store || !store.kvGet) {
+    EXAM_BOSSES.forEach(b => { _examBanks[b] = _loadExamRepoBank(b); });
+    return;
+  }
+  try {
+    const idx = _loadExamIndexFile();
+    const repoVersion = idx && idx.version;
+    if (repoVersion && (await store.kvGet('exam_seed')) !== repoVersion) {
+      for (const b of EXAM_BOSSES) {
+        const bank = _loadExamRepoBank(b);
+        _examBanks[b] = bank;
+        await store.kvSet(`exam:${b}`, bank);
+      }
+      await store.kvSet('exam_seed', repoVersion);
+      console.log(`[questionBank] Installed exam set "${repoVersion}" from the repository.`);
+      return;
+    }
+    for (const b of EXAM_BOSSES) {
+      const saved = await store.kvGet(`exam:${b}`);
+      _examBanks[b] = (Array.isArray(saved) && saved.length) ? saved : _loadExamRepoBank(b);
+    }
+  } catch (err) {
+    console.warn('[questionBank] Could not restore exam banks from the database:', err.message);
+    EXAM_BOSSES.forEach(b => { _examBanks[b] = _loadExamRepoBank(b); });
+  }
+}
+
 module.exports = {
   sampleQuestions,
   getBankSize,
@@ -472,5 +586,11 @@ module.exports = {
   getActiveQuestionBank,
   hydrate,
   ELEMENTS,
-  DIFFICULTY_CONFIG
+  DIFFICULTY_CONFIG,
+  getExamIndex,
+  getExamBankSize,
+  getExamQuestions,
+  replaceExamBank,
+  hydrateExam,
+  EXAM_BOSSES
 };

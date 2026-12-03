@@ -11,6 +11,7 @@ const db             = require('./db');
 const questionBank   = require('./questionBank');
 const notebook       = require('./notebook');
 const cards          = require('./cards');
+const examWallet     = require('./examWallet');
 
 const app    = express();
 const server = http.createServer(app);
@@ -42,7 +43,9 @@ app.use(express.static(publicDir, staticOptions));
 const appReady = db.ready
   .then(() => notebook.init(db))
   .then(() => cards.init(db))
+  .then(() => examWallet.init(db))
   .then(() => questionBank.hydrate(db))
+  .then(() => questionBank.hydrateExam(db))
   .catch(err => console.error('[boot] startup restore failed:', err));
 app.use('/api', (req, res, next) => { appReady.then(() => next()); });
 
@@ -882,6 +885,7 @@ app.post('/api/notebook/answer', async (req, res) => {
       correct:     Boolean(b.correct),
       subject:     (fromBank && fromBank.subject) || b.subject,
       explanation: (fromBank && fromBank.explanation) || b.explanation,
+      image:       b.image,
     });
     res.status(result.ok ? 200 : 400).json(result);
   } catch (e) {
@@ -984,6 +988,157 @@ app.get('/api/admin/cards', async (req, res) => {
     rows.sort((a, b) => b.unusedMinutes - a.unusedMinutes);
     res.json({ ok: true, players: rows });
   } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+// ── Luyện thi (exam mode: fixed 50-question matches, phone-time wallet) ──────
+
+/** GET /api/exam/sets?userId= → index.json's 4 sets, with the player's own stats */
+app.get('/api/exam/sets', async (req, res) => {
+  try {
+    const idx = questionBank.getExamIndex();
+    if (!idx) return res.status(500).json({ ok: false, error: 'exam index not found' });
+    let stats = {};
+    if (knownUser(req.query.userId)) {
+      const wallet = await examWallet.getWallet(Number(req.query.userId));
+      stats = wallet.stats || {};
+    }
+    const sets = idx.sets.map(s => ({ ...s, stats: stats[s.boss] || { plays: 0, wins: 0, perfects: 0 } }));
+    res.json({ ok: true, title: idx.title, version: idx.version, sets });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+/** GET /api/exam/questions/:boss → all 50, question order + options shuffled */
+app.get('/api/exam/questions/:boss', (req, res) => {
+  const boss = (req.params.boss || '').toLowerCase();
+  if (!questionBank.EXAM_BOSSES.includes(boss)) {
+    return res.status(400).json({ ok: false, error: 'boss phải là thunder | fire | frost | mutant' });
+  }
+  const questions = questionBank.getExamQuestions(boss);
+  res.json({ ok: true, boss, questions });
+});
+
+/**
+ * POST /api/exam/result { userId, boss, verdict }
+ * verdict: 'PERFECT' | 'VICTORY' | 'DEFEAT'. Bumps that boss's stats and, on a
+ * PERFECT run, adds 10 minutes to the wallet.
+ */
+app.post('/api/exam/result', async (req, res) => {
+  try {
+    const b = req.body || {};
+    if (!knownUser(b.userId)) return res.status(400).json({ ok: false, error: 'unknown user' });
+    const result = await examWallet.earn(Number(b.userId), b.boss, b.verdict);
+    res.status(result.ok ? 200 : 400).json(result);
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+/** GET /api/exam/wallet/:userId → { ok, wallet } */
+app.get('/api/exam/wallet/:userId', async (req, res) => {
+  if (!knownUser(req.params.userId)) return res.status(400).json({ ok: false, error: 'unknown user' });
+  try {
+    res.json({ ok: true, wallet: await examWallet.getWallet(Number(req.params.userId)) });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+/** POST /api/exam/wallet/use { userId, tier } → { ok, wallet } (tier: be|nho|cuoi) */
+app.post('/api/exam/wallet/use', async (req, res) => {
+  try {
+    const b = req.body || {};
+    if (!knownUser(b.userId)) return res.status(400).json({ ok: false, error: 'unknown user' });
+    const result = await examWallet.use(Number(b.userId), b.tier);
+    res.status(result.ok ? 200 : 400).json(result);
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+/** POST /api/admin/exam/wallet/adjust { userId, minutes, reason } — parent +/- by hand */
+app.post('/api/admin/exam/wallet/adjust', async (req, res) => {
+  try {
+    const b = req.body || {};
+    if (!knownUser(b.userId)) return res.status(400).json({ ok: false, error: 'unknown user' });
+    const result = await examWallet.adminAdjust(Number(b.userId), b.minutes, b.reason);
+    res.status(result.ok ? 200 : 400).json(result);
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+/** GET /api/admin/exam → per player: minutes, cards, 4-boss stats, history */
+app.get('/api/admin/exam', async (req, res) => {
+  try {
+    const rows = [];
+    for (const [id, wallet] of await examWallet.allWallets()) {
+      const user = db.getUser(Number(id));
+      rows.push({
+        userId: Number(id),
+        username: user ? user.username : `#${id}`,
+        minutes: wallet.minutes,
+        cards: wallet.cards,
+        stats: wallet.stats,
+        history: wallet.history.slice(-30).reverse(),
+      });
+    }
+    rows.sort((a, b) => b.minutes - a.minutes);
+    res.json({ ok: true, players: rows });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+/**
+ * POST /api/admin/exam/upload — multipart form: file (.docx or .json), boss.
+ * Overwrites that boss's 50-question exam bank. Questions with an `image`
+ * field (figures) must come from a prepared .json for now — the .docx path
+ * carries no image, matching the practice-bank uploader.
+ */
+app.post('/api/admin/exam/upload', docxUpload.single('file'), async (req, res) => {
+  const boss = (req.body.boss || '').toLowerCase();
+  if (!questionBank.EXAM_BOSSES.includes(boss)) {
+    return res.status(400).json({ ok: false, error: 'boss phải là thunder | fire | frost | mutant' });
+  }
+  if (!req.file) return res.status(400).json({ ok: false, error: 'Không có file được tải lên' });
+
+  try {
+    let parsed = [];
+    let dropped = [];
+    if (req.file.originalname.toLowerCase().endsWith('.json')) {
+      const content = fs.readFileSync(req.file.path, 'utf8');
+      fs.unlinkSync(req.file.path);
+      const rawData = JSON.parse(content);
+      parsed = Array.isArray(rawData) ? rawData : (rawData.questions || []);
+    } else {
+      const resDocx = await questionParser.parseDocx(req.file.path);
+      parsed = resDocx.questions;
+      dropped = resDocx.dropped || [];
+      fs.unlinkSync(req.file.path);
+    }
+
+    const incoming = parsed.map((q, i) => ({
+      id:           i + 1,
+      question:     q.question || q.text || '',
+      options:      Array.isArray(q.options) ? q.options : ['A', 'B', 'C', 'D'].map(k => q.options?.[k] || ''),
+      answer:       questionBank.resolveCorrectIndex(q),
+      subject:      String(q.subject || q.mon || '').trim().slice(0, 40),
+      explanation:  questionBank.explanationOf(q),
+      image:        typeof q.image === 'string' ? q.image : '',
+    }));
+
+    if (incoming.length === 0) {
+      return res.status(400).json({ ok: false, error: 'không đọc được câu hỏi nào trong file' });
+    }
+
+    const total = questionBank.replaceExamBank(boss, incoming);
+    res.json({ ok: true, boss, total, permanent: db.isMongoConnected(), dropped });
+  } catch (e) {
+    console.error('[admin/exam/upload]', e.message);
     res.status(500).json({ ok: false, error: e.message });
   }
 });

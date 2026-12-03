@@ -1,0 +1,785 @@
+[
+  {
+    "id": 1,
+    "question": "Hình cắt là hình biểu diễn phần vật thể",
+    "options": [
+      "ở sau mặt phẳng cắt",
+      "ở trước mặt phẳng cắt",
+      "ở bên trái mặt phẳng cắt",
+      "ở bên phải mặt phẳng cắt"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Tưởng tượng bỏ phần trước mặt phẳng cắt, chiếu phần còn lại phía sau.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 2,
+    "question": "Hình cắt dùng để",
+    "options": [
+      "biểu diễn rõ kích thước bên trong",
+      "biểu diễn rõ màu sắc bên trong",
+      "biểu diễn rõ hình dạng bên trong của vật thể",
+      "biểu diễn rõ hình chiếu bên trong"
+    ],
+    "answer": 2,
+    "subject": "Công nghệ",
+    "explanation": "Hình cắt thể hiện hình dạng bên trong (lỗ, rãnh…).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 3,
+    "question": "Kí hiệu ∅ trong bản vẽ kĩ thuật chỉ kích thước",
+    "options": [
+      "chiều cao",
+      "chiều dài",
+      "chiều rộng",
+      "đường kính"
+    ],
+    "answer": 3,
+    "subject": "Công nghệ",
+    "explanation": "∅ là đường kính.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 4,
+    "question": "Bản vẽ chi tiết được dùng để",
+    "options": [
+      "thiết kế, lắp ráp và sử dụng sản phẩm",
+      "thiết kế và kiểm tra chi tiết",
+      "chế tạo và thi công",
+      "chế tạo và kiểm tra chi tiết máy"
+    ],
+    "answer": 3,
+    "subject": "Công nghệ",
+    "explanation": "Bản vẽ chi tiết dùng để chế tạo và kiểm tra chi tiết.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 5,
+    "question": "Nội dung bản vẽ chi tiết gồm",
+    "options": [
+      "hình biểu diễn, khung tên, kích thước, yêu cầu kĩ thuật",
+      "hình biểu diễn, khung tên, kích thước, bảng kê",
+      "cả 5 nội dung có bảng kê",
+      "hình biểu diễn, khung tên, yêu cầu kĩ thuật, bảng kê"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Bản vẽ chi tiết KHÔNG có bảng kê.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 6,
+    "question": "Nội dung nào KHÔNG có trong bước đọc khung tên của bản vẽ chi tiết?",
+    "options": [
+      "Tên gọi chi tiết",
+      "Tỉ lệ",
+      "Vật liệu",
+      "Yêu cầu kĩ thuật"
+    ],
+    "answer": 3,
+    "subject": "Công nghệ",
+    "explanation": "Yêu cầu kĩ thuật là một bước đọc riêng.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 7,
+    "question": "Bản vẽ lắp được dùng để",
+    "options": [
+      "thiết kế, thi công ngôi nhà",
+      "thiết kế và kiểm tra công trình",
+      "chế tạo chi tiết máy",
+      "thiết kế, lắp ráp và sử dụng sản phẩm"
+    ],
+    "answer": 3,
+    "subject": "Công nghệ",
+    "explanation": "Bản vẽ lắp dùng trong thiết kế, lắp ráp, sử dụng sản phẩm.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 8,
+    "question": "Nội dung bản vẽ lắp gồm",
+    "options": [
+      "hình biểu diễn, khung tên, kích thước, yêu cầu kĩ thuật",
+      "hình biểu diễn, khung tên, kích thước, bảng kê",
+      "cả 5 nội dung",
+      "hình biểu diễn, khung tên, yêu cầu kĩ thuật, bảng kê"
+    ],
+    "answer": 1,
+    "subject": "Công nghệ",
+    "explanation": "Bản vẽ lắp có bảng kê, không có yêu cầu kĩ thuật.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 9,
+    "question": "Bản vẽ chi tiết thuộc loại bản vẽ nào?",
+    "options": [
+      "Bản vẽ cơ khí",
+      "Bản vẽ xây dựng",
+      "Bản vẽ lắp",
+      "Bản vẽ nhà"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Bản vẽ chi tiết là bản vẽ cơ khí.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 10,
+    "question": "Trình tự đọc bản vẽ lắp: 1 Hình biểu diễn, 2 Phân tích chi tiết, 3 Tổng hợp, 4 Khung tên, 5 Kích thước, 6 Bảng kê",
+    "options": [
+      "3-6-5-1-2-4",
+      "4-6-1-5-2-3",
+      "4-6-3-1-5-2",
+      "2-4-6-1-5-3"
+    ],
+    "answer": 1,
+    "subject": "Công nghệ",
+    "explanation": "Khung tên → Bảng kê → Hình biểu diễn → Kích thước → Phân tích chi tiết → Tổng hợp.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 11,
+    "question": "Bản vẽ nhà được dùng để",
+    "options": [
+      "thiết kế, thi công xây dựng ngôi nhà",
+      "thiết kế và kiểm tra công trình",
+      "chế tạo chi tiết máy",
+      "lắp ráp sản phẩm"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Bản vẽ nhà dùng thiết kế và thi công ngôi nhà.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 12,
+    "question": "Bản vẽ nhà có mấy bước đọc?",
+    "options": [
+      "7",
+      "6",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "subject": "Công nghệ",
+    "explanation": "4 bước: khung tên, hình biểu diễn, kích thước, các bộ phận.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 13,
+    "question": "Bản vẽ nhà thuộc loại bản vẽ nào?",
+    "options": [
+      "Bản vẽ xây dựng",
+      "Bản vẽ cơ khí",
+      "Bản vẽ chi tiết",
+      "Bản vẽ lắp"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Bản vẽ nhà là bản vẽ xây dựng.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 14,
+    "question": "Trình tự đọc bản vẽ nhà: 1 Hình biểu diễn, 2 Khung tên, 3 Các bộ phận, 4 Kích thước",
+    "options": [
+      "3-1-2-4",
+      "2-1-3-4",
+      "1-2-3-4",
+      "2-1-4-3"
+    ],
+    "answer": 3,
+    "subject": "Công nghệ",
+    "explanation": "Khung tên → Hình biểu diễn → Kích thước → Các bộ phận.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 15,
+    "question": "Mặt bằng của ngôi nhà là",
+    "options": [
+      "hình chiếu bằng của ngôi nhà",
+      "hình cắt mặt bằng",
+      "hình chiếu vuông góc phần còn lại sau khi tưởng tượng cắt bỏ phần trên bằng mặt phẳng nằm ngang",
+      "hình cắt có mặt phẳng cắt song song mặt phẳng chiếu đứng"
+    ],
+    "answer": 2,
+    "subject": "Công nghệ",
+    "explanation": "Mặt bằng là hình cắt bằng mặt phẳng nằm ngang (qua cửa sổ).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 16,
+    "question": "Mặt đứng của ngôi nhà là",
+    "options": [
+      "hình chiếu bằng",
+      "hình cắt mặt bằng",
+      "hình chiếu vuông góc các mặt ngoài lên mặt phẳng chiếu đứng hoặc chiếu cạnh",
+      "hình cắt song song mặt phẳng chiếu đứng"
+    ],
+    "answer": 2,
+    "subject": "Công nghệ",
+    "explanation": "Mặt đứng thể hiện hình dáng bên ngoài.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 17,
+    "question": "Mặt cắt của ngôi nhà là",
+    "options": [
+      "hình chiếu bằng",
+      "hình cắt mặt bằng",
+      "hình chiếu các mặt ngoài",
+      "hình cắt có mặt phẳng cắt song song với mặt phẳng chiếu đứng hoặc chiếu cạnh"
+    ],
+    "answer": 3,
+    "subject": "Công nghệ",
+    "explanation": "Mặt cắt cho thấy chiều cao, kết cấu bên trong.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 18,
+    "question": "Hình bên là kí hiệu của",
+    "options": [
+      "Cửa sổ đơn",
+      "Cửa sổ kép",
+      "Cửa đi một cánh",
+      "Cửa đi đơn hai cánh"
+    ],
+    "answer": 2,
+    "subject": "Công nghệ",
+    "explanation": "Một cánh cửa với một cung tròn mở.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN",
+    "image": "/assets/exam/cn_kh_cua_1.webp"
+  },
+  {
+    "id": 19,
+    "question": "Hình bên là kí hiệu của",
+    "options": [
+      "Cửa sổ đơn",
+      "Cửa sổ kép",
+      "Cửa đi một cánh",
+      "Cửa đi đơn hai cánh"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Mặt bằng cửa sổ chỉ có một lớp khung (một cặp nét mảnh).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN",
+    "image": "/assets/exam/cn_kh_cua_2.webp"
+  },
+  {
+    "id": 20,
+    "question": "Hình bên là kí hiệu của",
+    "options": [
+      "Cửa sổ đơn",
+      "Cửa sổ kép",
+      "Cửa đi một cánh",
+      "Cửa đi đơn hai cánh"
+    ],
+    "answer": 3,
+    "subject": "Công nghệ",
+    "explanation": "Hai cánh cửa với hai cung tròn mở.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN",
+    "image": "/assets/exam/cn_kh_cua_3.webp"
+  },
+  {
+    "id": 21,
+    "question": "Hình bên là kí hiệu của",
+    "options": [
+      "Cửa sổ đơn",
+      "Cửa sổ kép",
+      "Cửa đi một cánh",
+      "Cửa đi đơn hai cánh"
+    ],
+    "answer": 1,
+    "subject": "Công nghệ",
+    "explanation": "Mặt bằng cửa sổ có hai lớp khung (nhiều nét mảnh hơn cửa sổ đơn).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN",
+    "image": "/assets/exam/cn_kh_cua_4.webp"
+  },
+  {
+    "id": 22,
+    "question": "Hình bên là kí hiệu của",
+    "options": [
+      "Cầu thang trên mặt cắt",
+      "Cửa sổ kép",
+      "Cầu thang trên mặt bằng",
+      "Cửa đi đơn hai cánh"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Hình nhìn từ cạnh thấy các bậc thang → cầu thang trên mặt cắt.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN",
+    "image": "/assets/exam/cn_kh_cau_thang.webp"
+  },
+  {
+    "id": 23,
+    "question": "Vật thể A có hình chiếu đứng – bằng – cạnh lần lượt là",
+    "options": [
+      "3-5-8",
+      "3-6-8",
+      "3-4-9",
+      "3-4-8"
+    ],
+    "answer": 3,
+    "subject": "Công nghệ",
+    "explanation": "Đứng: chữ L (3); bằng: một nét của tấm đứng (4); cạnh: một nét của tấm đế (8).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN",
+    "image": "/assets/exam/cn_hinh_chieu_abc.webp"
+  },
+  {
+    "id": 24,
+    "question": "Vật thể B có hình chiếu đứng – bằng – cạnh lần lượt là",
+    "options": [
+      "1-5-7",
+      "1-5-8",
+      "1-6-8",
+      "1-6-9"
+    ],
+    "answer": 2,
+    "subject": "Công nghệ",
+    "explanation": "Đứng: chữ T ngược (1); bằng: hai nét liền của vách giữa (6); cạnh: nét của tấm đế (8).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN",
+    "image": "/assets/exam/cn_hinh_chieu_abc.webp"
+  },
+  {
+    "id": 25,
+    "question": "Vật thể C có hình chiếu đứng – bằng – cạnh lần lượt là",
+    "options": [
+      "2-6-7",
+      "2-5-7",
+      "2-6-8",
+      "2-5-9"
+    ],
+    "answer": 1,
+    "subject": "Công nghệ",
+    "explanation": "Đứng: chữ I (2); bằng: vách giữa bị che → nét đứt (5); cạnh: hai nét của hai tấm (7).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN",
+    "image": "/assets/exam/cn_hinh_chieu_abc.webp"
+  },
+  {
+    "id": 26,
+    "question": "Dựa vào các hình chiếu, chi tiết A là",
+    "options": [
+      "Hình trụ",
+      "Hình hộp",
+      "Hình chóp cụt",
+      "Hình nón cụt"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Chiếu đứng là hình chữ nhật, chiếu bằng là hình tròn → hình trụ.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN",
+    "image": "/assets/exam/cn_khoi_abc.webp"
+  },
+  {
+    "id": 27,
+    "question": "Dựa vào các hình chiếu, chi tiết B là",
+    "options": [
+      "Hình trụ",
+      "Hình hộp",
+      "Hình chóp cụt",
+      "Hình nón cụt"
+    ],
+    "answer": 2,
+    "subject": "Công nghệ",
+    "explanation": "Chiếu đứng hình thang, chiếu bằng hai hình vuông lồng nhau có các cạnh xiên → hình chóp cụt.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN",
+    "image": "/assets/exam/cn_khoi_abc.webp"
+  },
+  {
+    "id": 28,
+    "question": "Dựa vào các hình chiếu, chi tiết C là",
+    "options": [
+      "Hình trụ",
+      "Hình hộp",
+      "Hình chóp cụt",
+      "Hình nón cụt"
+    ],
+    "answer": 1,
+    "subject": "Công nghệ",
+    "explanation": "Chiếu đứng hình chữ nhật, chiếu bằng hình vuông → hình hộp.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN",
+    "image": "/assets/exam/cn_khoi_abc.webp"
+  },
+  {
+    "id": 29,
+    "question": "Dựa vào các hình chiếu, chi tiết A là",
+    "options": [
+      "Hình trụ",
+      "Hình chỏm cầu",
+      "Hình chóp cụt",
+      "Hình nón cụt"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Chiếu đứng hình chữ nhật, chiếu bằng hình tròn → hình trụ.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN",
+    "image": "/assets/exam/cn_khoi_chom_cau.webp"
+  },
+  {
+    "id": 30,
+    "question": "Dựa vào các hình chiếu, chi tiết B là",
+    "options": [
+      "Hình trụ",
+      "Hình chỏm cầu",
+      "Hình chóp cụt",
+      "Hình nón cụt"
+    ],
+    "answer": 3,
+    "subject": "Công nghệ",
+    "explanation": "Chiếu đứng hình thang, chiếu bằng hình tròn → hình nón cụt (C phía dưới là chỏm cầu).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN",
+    "image": "/assets/exam/cn_khoi_chom_cau.webp"
+  },
+  {
+    "id": 31,
+    "question": "Theo bản vẽ, tên gọi của chi tiết là gì?",
+    "options": [
+      "Ống lót",
+      "Trục",
+      "Bản lề",
+      "Vòng đệm"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Khung tên ghi: ỐNG LÓT.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_ong_lot.webp"
+  },
+  {
+    "id": 32,
+    "question": "Theo bản vẽ ống lót, tỉ lệ bản vẽ là",
+    "options": [
+      "1:1",
+      "1:2",
+      "2:1",
+      "1:10"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Khung tên ghi tỉ lệ 1:1 (ý '1:2' trong đề cương là SAI).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_ong_lot.webp"
+  },
+  {
+    "id": 33,
+    "question": "Theo bản vẽ ống lót, kích thước chung của chi tiết là",
+    "options": [
+      "∅14 và 18",
+      "∅28 và 35",
+      "∅8 và 18",
+      "∅14 và 8"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Đường kính ngoài ∅14, chiều dài 18 (ý '∅28; 35' là SAI).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_ong_lot.webp"
+  },
+  {
+    "id": 34,
+    "question": "Theo bản vẽ ống lót, đường kính lỗ bên trong là",
+    "options": [
+      "∅8",
+      "∅14",
+      "∅18",
+      "∅10"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Lỗ trong ∅8.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_ong_lot.webp"
+  },
+  {
+    "id": 35,
+    "question": "Theo bản vẽ ống lót, yêu cầu kĩ thuật là",
+    "options": [
+      "Làm tù cạnh, mạ kẽm",
+      "Tôi cứng bề mặt",
+      "Sơn đỏ",
+      "Không có yêu cầu"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Yêu cầu kĩ thuật: 1. Làm tù cạnh; 2. Mạ kẽm.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_ong_lot.webp"
+  },
+  {
+    "id": 36,
+    "question": "Theo bản vẽ lắp bộ bản lề, sản phẩm gồm bao nhiêu chi tiết?",
+    "options": [
+      "3 chi tiết",
+      "4 chi tiết (3 loại)",
+      "2 chi tiết",
+      "5 chi tiết"
+    ],
+    "answer": 1,
+    "subject": "Công nghệ",
+    "explanation": "Bảng kê: chốt 1, vòng đệm 1, bản lề 2 → 4 chi tiết thuộc 3 loại.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_ban_le.webp"
+  },
+  {
+    "id": 37,
+    "question": "Theo bản vẽ bộ bản lề, tỉ lệ bản vẽ là",
+    "options": [
+      "1:1",
+      "1:2",
+      "2:1",
+      "1:5"
+    ],
+    "answer": 1,
+    "subject": "Công nghệ",
+    "explanation": "Khung tên ghi tỉ lệ 1:2.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_ban_le.webp"
+  },
+  {
+    "id": 38,
+    "question": "Theo bản vẽ bộ bản lề, kích thước chung của sản phẩm là",
+    "options": [
+      "100, 78, 20",
+      "100, 40, 20",
+      "40, 33, 10",
+      "78, 33, 6"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Dài 100, cao 78, rộng 20.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_ban_le.webp"
+  },
+  {
+    "id": 39,
+    "question": "Theo bản vẽ bộ bản lề, các lỗ bắt vít trên mỗi bản lề có kích thước",
+    "options": [
+      "2 × ∅6",
+      "∅10",
+      "∅20",
+      "4 × ∅8"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Mỗi lá bản lề có 2 lỗ ∅6 (∅6 không phải kích thước lắp).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_ban_le.webp"
+  },
+  {
+    "id": 40,
+    "question": "Theo bản vẽ nhà một tầng, tỉ lệ bản vẽ là",
+    "options": [
+      "1:10",
+      "1:50",
+      "1:100",
+      "1:1000"
+    ],
+    "answer": 2,
+    "subject": "Công nghệ",
+    "explanation": "Khung tên ghi tỉ lệ 1:100 (ý '1:10' là SAI).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_nha_mot_tang.webp"
+  },
+  {
+    "id": 41,
+    "question": "Theo bản vẽ nhà một tầng, kích thước chung của ngôi nhà (dài × rộng × cao) là",
+    "options": [
+      "15660 × 4500 × 6350",
+      "15600 × 1350 × 3700",
+      "5000 × 3150 × 2200",
+      "4500 × 3150 × 6350"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Dài 15 660, rộng 4 500, cao 6 350 (mm).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_nha_mot_tang.webp"
+  },
+  {
+    "id": 42,
+    "question": "Theo bản vẽ nhà một tầng, kích thước phòng ngủ 1 là",
+    "options": [
+      "3400 × 3150",
+      "3000 × 3150",
+      "5000 × 3150",
+      "3400 × 1350"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Phòng ngủ 1: 3 400 × 3 150.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_nha_mot_tang.webp"
+  },
+  {
+    "id": 43,
+    "question": "Theo bản vẽ nhà một tầng, phòng khách – bếp – ăn có kích thước",
+    "options": [
+      "5000 × 3150",
+      "3400 × 3150",
+      "3000 × 3150",
+      "4500 × 860"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Phòng khách, bếp, ăn: 5 000 × 3 150.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_nha_mot_tang.webp"
+  },
+  {
+    "id": 44,
+    "question": "Theo bản vẽ nhà một tầng, hành lang rộng bao nhiêu?",
+    "options": [
+      "1350",
+      "3150",
+      "4500",
+      "860"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Hành lang rộng 1 350 mm.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_nha_mot_tang.webp"
+  },
+  {
+    "id": 45,
+    "question": "Theo bản vẽ trục, kích thước chung của chi tiết là",
+    "options": [
+      "140 và ∅36",
+      "40 và ∅26",
+      "140 và ∅26",
+      "60 và ∅36"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Dài 140, đường kính lớn nhất ∅36.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_truc.webp"
+  },
+  {
+    "id": 46,
+    "question": "Theo bản vẽ trục, phần trụ nhỏ có kích thước",
+    "options": [
+      "dài 40, ∅26",
+      "dài 36, ∅60",
+      "dài 140, ∅26",
+      "dài 40, ∅36"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Trụ nhỏ: 40, ∅26 (ý 'trụ lớn 36, ∅60' là SAI).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_truc.webp"
+  },
+  {
+    "id": 47,
+    "question": "Theo bản vẽ trục, chi tiết được làm bằng vật liệu gì?",
+    "options": [
+      "Thép",
+      "Nhôm",
+      "Đồng",
+      "Gang"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Khung tên ghi vật liệu: Thép.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_truc.webp"
+  },
+  {
+    "id": 48,
+    "question": "Theo bản vẽ lắp bộ giá đỡ, kích thước chung của sản phẩm là",
+    "options": [
+      "186, 60, 60",
+      "186, 156, 60",
+      "156, 30, 60",
+      "186, 30, 20"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Dài 186, rộng 60, cao 60.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_gia_do.webp"
+  },
+  {
+    "id": 49,
+    "question": "Theo bản vẽ bộ giá đỡ, kích thước lắp ghép giữa trục và giá đỡ là",
+    "options": [
+      "∅20",
+      "∅8",
+      "∅30",
+      "∅60"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Trục lắp vào giá đỡ với ∅20.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_gia_do.webp"
+  },
+  {
+    "id": 50,
+    "question": "Theo bản vẽ bộ giá đỡ, mỗi giá đỡ có mấy lỗ ∅8?",
+    "options": [
+      "2 lỗ",
+      "4 lỗ",
+      "1 lỗ",
+      "8 lỗ"
+    ],
+    "answer": 0,
+    "subject": "Công nghệ",
+    "explanation": "Cả bộ có 4 × ∅8, chia cho 2 giá đỡ → mỗi giá đỡ 2 lỗ.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "BV",
+    "image": "/assets/exam/cn_gia_do.webp"
+  }
+]

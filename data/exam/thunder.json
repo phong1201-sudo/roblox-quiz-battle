@@ -1,0 +1,752 @@
+[
+  {
+    "id": 1,
+    "question": "Trường hợp nào sau đây KHÔNG xảy ra phản ứng hóa học?",
+    "options": [
+      "Đốt cao su có mùi hắc rất khó chịu",
+      "Trên bề mặt hố tôi vôi để lâu ngày có lớp màng mỏng màu trắng",
+      "Quả bóng bay trên cao rồi nổ tung",
+      "Chiên trứng quá lửa có mùi khét"
+    ],
+    "answer": 2,
+    "subject": "KHTN",
+    "explanation": "Bóng nổ chỉ là biến đổi vật lí (không tạo chất mới). Các trường hợp còn lại đều tạo chất mới.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 2,
+    "question": "Thể tích của 0,5 mol khí CO₂ ở điều kiện chuẩn (25 °C, 1 bar) là",
+    "options": [
+      "12,395 lít",
+      "11,550 lít",
+      "11,200 lít",
+      "10,950 lít"
+    ],
+    "answer": 0,
+    "subject": "KHTN",
+    "explanation": "V = n × 24,79 = 0,5 × 24,79 = 12,395 lít.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 3,
+    "question": "Số mol chất tan có trong 400 mL dung dịch NaCl 0,2 M là",
+    "options": [
+      "0,08 mol",
+      "0,04 mol",
+      "80 mol",
+      "0,2 mol"
+    ],
+    "answer": 0,
+    "subject": "KHTN",
+    "explanation": "n = CM × V = 0,2 × 0,4 = 0,08 mol (đổi 400 mL = 0,4 L).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 4,
+    "question": "Tỉ khối của khí O₂ đối với không khí gần bằng",
+    "options": [
+      "0,55",
+      "1,10",
+      "1,38",
+      "2,00"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "d = M(O₂)/29 = 32/29 ≈ 1,10.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 5,
+    "question": "Ủ kín chất thải hữu cơ tạo khí biogas (quá trình 1), rồi đốt khí biogas lấy nhiệt (quá trình 2). Phát biểu nào đúng nhất?",
+    "options": [
+      "Không có quá trình nào là biến đổi hóa học",
+      "Cả hai quá trình 1 và 2 đều là biến đổi hóa học",
+      "Chỉ quá trình 1 là biến đổi hóa học",
+      "Chỉ quá trình 2 là biến đổi hóa học"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "Ủ phân hủy chất hữu cơ tạo khí mới và đốt cháy khí đều tạo chất mới → cả hai là biến đổi hóa học.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 6,
+    "question": "Dung dịch là",
+    "options": [
+      "hỗn hợp không đồng nhất của hai chất",
+      "hỗn hợp đồng nhất của chất tan và dung môi",
+      "chất tinh khiết chỉ gồm một chất",
+      "hỗn hợp gồm các chất rắn không tan"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "Dung dịch là hỗn hợp đồng nhất của chất tan và dung môi.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 7,
+    "question": "Trong nước muối, nước đóng vai trò là",
+    "options": [
+      "chất tan",
+      "chất kết tủa",
+      "dung môi",
+      "chất kết tinh"
+    ],
+    "answer": 2,
+    "subject": "KHTN",
+    "explanation": "Nước hòa tan muối nên nước là dung môi, muối là chất tan.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 8,
+    "question": "Độ tan của một chất trong nước ở nhiệt độ xác định cho biết",
+    "options": [
+      "số gam chất tan có trong 1 lít nước",
+      "số gam chất tan tối đa tan trong 100 g nước để tạo dung dịch bão hòa",
+      "khối lượng dung dịch tạo thành",
+      "thể tích dung môi cần dùng"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "Độ tan S = số gam chất tan tối đa trong 100 g nước ở nhiệt độ đó.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 9,
+    "question": "Công thức tính nồng độ phần trăm của dung dịch là",
+    "options": [
+      "C% = (m chất tan / m dung dịch) × 100%",
+      "C% = (m dung dịch / m chất tan) × 100%",
+      "C% = (m chất tan / m dung môi) × 100%",
+      "C% = (m dung môi / m chất tan) × 100%"
+    ],
+    "answer": 0,
+    "subject": "KHTN",
+    "explanation": "C% = m(ct)/m(dd) × 100%, với m(dd) = m(ct) + m(dung môi).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 10,
+    "question": "Hòa tan 10 g muối vào 90 g nước. Nồng độ phần trăm của dung dịch thu được là",
+    "options": [
+      "9%",
+      "10%",
+      "11,1%",
+      "90%"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "m(dd) = 10 + 90 = 100 g → C% = 10/100 × 100% = 10%.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 11,
+    "question": "Công thức tính nồng độ mol của dung dịch là",
+    "options": [
+      "CM = m chất tan / V dung dịch",
+      "CM = V dung dịch / m dung dịch",
+      "CM = n chất tan / V dung dịch",
+      "CM = V dung dịch / n chất tan"
+    ],
+    "answer": 2,
+    "subject": "KHTN",
+    "explanation": "CM = n/V (mol/L).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 12,
+    "question": "Độ tan của chất A ở 20 °C là 30 g/100 g nước. Lượng A tối đa tan được trong 200 g nước là",
+    "options": [
+      "30 g",
+      "45 g",
+      "60 g",
+      "90 g"
+    ],
+    "answer": 2,
+    "subject": "KHTN",
+    "explanation": "200 g nước gấp đôi 100 g → 30 × 2 = 60 g.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 13,
+    "question": "1 mol chất bất kì chứa khoảng bao nhiêu nguyên tử hoặc phân tử chất đó?",
+    "options": [
+      "6,022 × 10²³",
+      "6,022 × 10²²",
+      "22,4",
+      "24,79"
+    ],
+    "answer": 0,
+    "subject": "KHTN",
+    "explanation": "Số Avogadro N = 6,022 × 10²³ hạt/mol.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 14,
+    "question": "Khối lượng của 1,5 mol khí oxygen (O₂) là",
+    "options": [
+      "24 g",
+      "32 g",
+      "48 g",
+      "96 g"
+    ],
+    "answer": 2,
+    "subject": "KHTN",
+    "explanation": "m = n × M = 1,5 × 32 = 48 g.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 15,
+    "question": "Tỉ khối của khí A đối với khí B được tính bằng",
+    "options": [
+      "d(A/B) = M(A) / M(B)",
+      "d(A/B) = M(B) / M(A)",
+      "d(A/B) = M(A) × M(B)",
+      "d(A/B) = M(A) − M(B)"
+    ],
+    "answer": 0,
+    "subject": "KHTN",
+    "explanation": "d(A/B) = M(A)/M(B). Ý 'M(B)/M(A)' trong đề cương là SAI.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 16,
+    "question": "Trong dung dịch nước đường, chất nào là chất tan?",
+    "options": [
+      "Nước",
+      "Đường",
+      "Cả nước và đường",
+      "Không có chất tan"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "Đường bị hòa tan → chất tan; nước là dung môi.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 17,
+    "question": "Khi tăng nhiệt độ, độ tan của đa số chất rắn trong nước thường",
+    "options": [
+      "tăng",
+      "giảm",
+      "không đổi",
+      "bằng 0"
+    ],
+    "answer": 0,
+    "subject": "KHTN",
+    "explanation": "Đa số chất rắn tan nhiều hơn khi nước nóng hơn. Độ tan có phụ thuộc nhiệt độ.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 18,
+    "question": "Để pha 500 g dung dịch NaCl 0,9% (nước muối sinh lí) cần lấy bao nhiêu gam NaCl?",
+    "options": [
+      "0,9 g",
+      "4,5 g",
+      "9 g",
+      "45 g"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "m(NaCl) = 500 × 0,9/100 = 4,5 g.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  },
+  {
+    "id": 19,
+    "question": "Để pha 250 mL dung dịch CuSO₄ 0,2 M cần cân bao nhiêu gam CuSO₄ (M = 160)?",
+    "options": [
+      "4 g",
+      "8 g",
+      "16 g",
+      "40 g"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "n = 0,2 × 0,25 = 0,05 mol → m = 0,05 × 160 = 8 g.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  },
+  {
+    "id": 20,
+    "question": "Độ tan của chất A ở 20 °C là 35 g/100 g nước. Nồng độ phần trăm của dung dịch A bão hòa ở 20 °C khoảng",
+    "options": [
+      "25,9%",
+      "35%",
+      "53,8%",
+      "70%"
+    ],
+    "answer": 0,
+    "subject": "KHTN",
+    "explanation": "C% = 35/(100 + 35) × 100% ≈ 25,9%.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  },
+  {
+    "id": 21,
+    "question": "Hòa tan 17,55 g NaCl (M = 58,5) vào nước được 500 mL dung dịch. Nồng độ mol của dung dịch là",
+    "options": [
+      "0,3 M",
+      "0,6 M",
+      "1,2 M",
+      "3,5 M"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "n = 17,55/58,5 = 0,3 mol → CM = 0,3/0,5 = 0,6 M.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  },
+  {
+    "id": 22,
+    "question": "Đơn vị hợp pháp của áp suất là",
+    "options": [
+      "Niutơn (N)",
+      "Mét vuông (m²)",
+      "Pascal (Pa), với 1 Pa = 1 N/m²",
+      "Kilôgam trên mét khối (kg/m³)"
+    ],
+    "answer": 2,
+    "subject": "KHTN",
+    "explanation": "Áp suất đo bằng pascal: 1 Pa = 1 N/m².",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 23,
+    "question": "Chất lỏng đứng yên gây ra áp suất theo hướng nào?",
+    "options": [
+      "Chỉ theo phương thẳng đứng từ trên xuống",
+      "Chỉ lên đáy bình",
+      "Chỉ lên thành bình",
+      "Theo mọi phương (lên đáy, thành bình và các vật trong lòng chất lỏng)"
+    ],
+    "answer": 3,
+    "subject": "KHTN",
+    "explanation": "Chất lỏng gây áp suất theo mọi phương.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 24,
+    "question": "M và N ở trong cùng một chất lỏng đứng yên, N sâu hơn M. Nhận xét nào đúng?",
+    "options": [
+      "Áp suất tại M lớn hơn tại N",
+      "Áp suất tại M bằng tại N",
+      "Áp suất tại N lớn hơn tại M",
+      "Không đủ dữ kiện để so sánh"
+    ],
+    "answer": 2,
+    "subject": "KHTN",
+    "explanation": "p = d·h: càng sâu áp suất càng lớn.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 25,
+    "question": "Máy nén thủy lực hoạt động chủ yếu dựa trên nguyên lí nào?",
+    "options": [
+      "Chất lỏng có trọng lượng riêng rất lớn ở mọi độ sâu",
+      "Chất lỏng trong bình kín truyền nguyên vẹn độ tăng áp suất theo mọi phương",
+      "Khí quyển ép lên mặt thoáng chất lỏng",
+      "Ma sát giữa pít-tông và xi lanh làm tăng lực nâng"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "Nguyên lí Pascal: độ tăng áp suất được truyền nguyên vẹn.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 26,
+    "question": "Công thức của máy nén thủy lực (F, S: lực và diện tích pít-tông lớn; f, s: pít-tông nhỏ) là",
+    "options": [
+      "F/f = S/s",
+      "F/f = s/S",
+      "F·S = f·s",
+      "F + f = S + s"
+    ],
+    "answer": 0,
+    "subject": "KHTN",
+    "explanation": "Áp suất bằng nhau: F/S = f/s ⇒ F/f = S/s.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 27,
+    "question": "Máy nén thủy lực có s = 5 cm², S = 250 cm². Tác dụng f = 40 N lên pít-tông nhỏ thì lực nâng ở pít-tông lớn là",
+    "options": [
+      "200 N",
+      "800 N",
+      "2 000 N",
+      "10 000 N"
+    ],
+    "answer": 2,
+    "subject": "KHTN",
+    "explanation": "F = f × S/s = 40 × 50 = 2 000 N.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 28,
+    "question": "Dùng ống hút uống nước, điều gì thực sự làm nước dâng lên trong ống?",
+    "options": [
+      "Miệng kéo trực tiếp các phân tử nước lên",
+      "Hút bớt không khí trong ống, áp suất khí quyển trên mặt nước trong cốc lớn hơn nên đẩy nước lên",
+      "Hiện tượng mao dẫn",
+      "Trọng lượng không khí trong ống giảm nên nước nổi lên"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "Áp suất trong ống giảm, áp suất khí quyển ngoài cốc đẩy nước lên.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 29,
+    "question": "Càng lên cao so với mặt đất, áp suất khí quyển",
+    "options": [
+      "càng tăng",
+      "càng giảm",
+      "không đổi",
+      "tăng rồi giảm"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "Lên cao lớp không khí phía trên mỏng hơn → áp suất khí quyển giảm.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 30,
+    "question": "Bể nước (d = 10 000 N/m³): A cách mặt thoáng 0,5 m, B cách 1,5 m. Áp suất của nước tại B là",
+    "options": [
+      "5 000 Pa",
+      "10 000 Pa",
+      "15 000 Pa",
+      "20 000 Pa"
+    ],
+    "answer": 2,
+    "subject": "KHTN",
+    "explanation": "p = d·h = 10 000 × 1,5 = 15 000 Pa (tại A chỉ 5 000 Pa, nên pA < pB).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 31,
+    "question": "Giác mút cao su dính chặt vào mặt kính phẳng nhẵn là nhờ",
+    "options": [
+      "lực hút của kính",
+      "áp suất khí quyển",
+      "keo dính trên giác mút",
+      "lực từ"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "Không khí bên trong bị đẩy ra, áp suất khí quyển bên ngoài ép giác mút vào kính.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 32,
+    "question": "Khối hộp nặng 60 N đặt trên bàn, diện tích tiếp xúc 0,02 m². Áp suất lên mặt bàn là",
+    "options": [
+      "30 Pa",
+      "1 200 Pa",
+      "3 000 Pa",
+      "6 000 Pa"
+    ],
+    "answer": 2,
+    "subject": "KHTN",
+    "explanation": "p = F/S = 60/0,02 = 3 000 Pa.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  },
+  {
+    "id": 33,
+    "question": "Máy nén thủy lực có s = 2 cm², S = 200 cm². Tác dụng f = 50 N lên pít-tông nhỏ thì lực nâng ở pít-tông lớn là",
+    "options": [
+      "500 N",
+      "1 000 N",
+      "5 000 N",
+      "10 000 N"
+    ],
+    "answer": 2,
+    "subject": "KHTN",
+    "explanation": "F = 50 × 200/2 = 5 000 N.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  },
+  {
+    "id": 34,
+    "question": "Người nặng 50 kg đứng bằng hai chân, mỗi bàn chân tiếp xúc 150 cm². Áp suất lên mặt đất khoảng",
+    "options": [
+      "1 667 Pa",
+      "16 667 Pa",
+      "33 333 Pa",
+      "3 333 Pa"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "F = 500 N; S = 2 × 150 = 300 cm² = 0,03 m² → p ≈ 16 667 Pa (đứng một chân gấp đôi ≈ 33 333 Pa).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  },
+  {
+    "id": 35,
+    "question": "Máy nén thủy lực: f = 300 N nâng được vật F = 18 000 N. Lực nâng gấp bao nhiêu lần lực tác dụng?",
+    "options": [
+      "6 lần",
+      "60 lần",
+      "600 lần",
+      "18 lần"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "18 000/300 = 60 lần, nên S = 60 × 15 cm² = 900 cm².",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  },
+  {
+    "id": 36,
+    "question": "Trong khói thuốc lá, chất nào là tác nhân chính gây nghiện?",
+    "options": [
+      "Oxygen",
+      "Nicotine",
+      "Nitrogen",
+      "Hơi nước"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "Nicotine gây nghiện, khiến người hút khó cai.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 37,
+    "question": "Sản phẩm bài tiết: (1) CO₂; (2) mồ hôi; (3) nước tiểu; (4) bilirubin. Thứ tự thải chủ yếu qua da, gan, phổi, thận là",
+    "options": [
+      "(4), (2), (1), (3)",
+      "(2), (4), (3), (1)",
+      "(2), (3), (4), (1)",
+      "(2), (4), (1), (3)"
+    ],
+    "answer": 3,
+    "subject": "KHTN",
+    "explanation": "Da: mồ hôi; gan: bilirubin; phổi: CO₂; thận: nước tiểu.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 38,
+    "question": "Hệ bài tiết nước tiểu ở người gồm",
+    "options": [
+      "thận, ống đái, da, bóng đái",
+      "thận, gan, ống dẫn nước tiểu, bóng đái",
+      "thận, ống dẫn nước tiểu, bóng đái, ống đái",
+      "thận, ống dẫn nước tiểu, bóng đái, phổi"
+    ],
+    "answer": 2,
+    "subject": "KHTN",
+    "explanation": "Thận → ống dẫn nước tiểu → bóng đái → ống đái.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 39,
+    "question": "Mỗi đơn vị chức năng của thận (nephron) gồm",
+    "options": [
+      "cầu thận và ống thận",
+      "vỏ thận và tủy thận",
+      "cầu thận và nang cầu thận",
+      "động mạch thận và tĩnh mạch thận"
+    ],
+    "answer": 0,
+    "subject": "KHTN",
+    "explanation": "Nephron gồm cầu thận (có nang cầu thận bao quanh) và ống thận.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 40,
+    "question": "Anh Nam hay ăn mặn, ngại uống nước, nhịn tiểu. Thói quen này làm tăng nguy cơ",
+    "options": [
+      "viêm phế quản và hen suyễn",
+      "sỏi thận và viêm đường tiết niệu",
+      "cận thị và thoái hóa điểm vàng",
+      "rối loạn tiền đình"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "Ít nước, ăn mặn, nhịn tiểu dễ gây sỏi thận, viêm đường tiết niệu.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 41,
+    "question": "Môi trường trong của cơ thể người gồm",
+    "options": [
+      "máu, nước mô và bạch huyết",
+      "máu, dịch tiêu hóa và nước tiểu",
+      "huyết tương, hồng cầu và bạch cầu",
+      "nước mô, dịch mật và bạch huyết"
+    ],
+    "answer": 0,
+    "subject": "KHTN",
+    "explanation": "Môi trường trong = máu, nước mô, bạch huyết.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 42,
+    "question": "Hệ thần kinh người gồm hai bộ phận là",
+    "options": [
+      "não bộ và tủy sống",
+      "bộ phận thụ cảm và bộ phận phản ứng",
+      "bộ phận trung ương và bộ phận ngoại biên",
+      "dây thần kinh và hạch thần kinh"
+    ],
+    "answer": 2,
+    "subject": "KHTN",
+    "explanation": "Trung ương (não, tủy sống) và ngoại biên (dây, hạch thần kinh).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 43,
+    "question": "Thứ tự ánh sáng đi từ vật tới tế bào thụ cảm ở mắt: (1) thủy tinh thể, (2) giác mạc, (3) võng mạc",
+    "options": [
+      "(1) → (2) → (3)",
+      "(1) → (3) → (2)",
+      "(2) → (1) → (3)",
+      "(3) → (1) → (2)"
+    ],
+    "answer": 2,
+    "subject": "KHTN",
+    "explanation": "Giác mạc → thủy tinh thể → võng mạc.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 44,
+    "question": "Nhai kẹo cao su hoặc ngáp khi máy bay cất/hạ cánh giúp giảm ù tai vì mở",
+    "options": [
+      "ống tai ngoài",
+      "vòi nhĩ",
+      "ống bán khuyên",
+      "tiền đình"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "Vòi nhĩ mở để cân bằng áp suất hai bên màng nhĩ.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 45,
+    "question": "Thứ tự truyền sóng âm tới tế bào thụ cảm: (1) màng nhĩ, (2) chuỗi xương tai, (3) ốc tai, (4) ống tai",
+    "options": [
+      "(1) → (4) → (2) → (3)",
+      "(4) → (2) → (1) → (3)",
+      "(1) → (2) → (3) → (4)",
+      "(4) → (1) → (2) → (3)"
+    ],
+    "answer": 3,
+    "subject": "KHTN",
+    "explanation": "Ống tai → màng nhĩ → chuỗi xương tai → ốc tai.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 46,
+    "question": "Khi hít vào bình thường, cơ liên sườn ngoài và cơ hoành",
+    "options": [
+      "cùng co lại, làm tăng thể tích lồng ngực",
+      "cùng dãn ra, làm tăng thể tích lồng ngực",
+      "cùng dãn ra, làm giảm thể tích lồng ngực",
+      "một cơ co, một cơ dãn"
+    ],
+    "answer": 0,
+    "subject": "KHTN",
+    "explanation": "Hít vào: các cơ CO lại (ý 'dãn ra' trong đề cương là SAI).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 47,
+    "question": "Anh A có glucose máu lúc đói 7,4 mmol/L (bình thường 3,9–6,4). Nhận định nào đúng?",
+    "options": [
+      "Glucose máu bình thường",
+      "Glucose máu cao hơn bình thường, có nguy cơ rối loạn đường huyết",
+      "Nên ăn nhiều đồ ngọt để ổn định",
+      "Nên hạn chế vận động"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "7,4 > 6,4 → cao. Cần giảm đồ ngọt, tăng vận động.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 48,
+    "question": "Anh A (nam) có acid uric máu 380 µmol/L, chỉ số bình thường ở nam là 210 – 420. Nhận định nào đúng?",
+    "options": [
+      "Anh A bị tăng acid uric, chắc chắn bị gout",
+      "Chỉ số acid uric của anh A nằm trong ngưỡng bình thường",
+      "Chỉ số này thấp hơn bình thường",
+      "Không thể so sánh"
+    ],
+    "answer": 1,
+    "subject": "KHTN",
+    "explanation": "380 nằm trong 210 – 420 nên bình thường (ý 'đang bị tăng acid uric' là SAI). Vẫn nên uống đủ nước, hạn chế rượu bia, hải sản, nội tạng.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 49,
+    "question": "Mỗi phút có khoảng 1 lít máu chảy qua hai thận. Trong một ngày, thể tích máu chảy qua thận là",
+    "options": [
+      "24 lít",
+      "144 lít",
+      "1 440 lít",
+      "14 400 lít"
+    ],
+    "answer": 2,
+    "subject": "KHTN",
+    "explanation": "1 lít × 60 phút × 24 giờ = 1 440 lít.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  },
+  {
+    "id": 50,
+    "question": "Cận thị, viêm kết mạc, viễn thị, tăng nhãn áp, viêm tai giữa, loạn thị, đục thủy tinh thể, Parkinson, khô mắt, rối loạn tiền đình, Alzheimer, nhược thị: có bao nhiêu bệnh/tật về mắt?",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answer": 2,
+    "subject": "KHTN",
+    "explanation": "Về mắt: cận thị, viêm kết mạc, viễn thị, tăng nhãn áp, loạn thị, đục thủy tinh thể, khô mắt, nhược thị = 8.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  }
+]

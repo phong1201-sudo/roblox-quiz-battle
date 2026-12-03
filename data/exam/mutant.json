@@ -1,0 +1,755 @@
+[
+  {
+    "id": 1,
+    "question": "Nút lệnh có biểu tượng A → Z dùng để làm gì với cột dữ liệu kiểu số?",
+    "options": [
+      "Sắp xếp giảm dần",
+      "Sắp xếp tăng dần",
+      "Lọc ra các số lớn nhất",
+      "Xóa giá trị trùng lặp"
+    ],
+    "answer": 1,
+    "subject": "Tin học",
+    "explanation": "A → Z: sắp xếp tăng dần (số nhỏ lên trước).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 2,
+    "question": "Chức năng lọc dữ liệu của phần mềm bảng tính dùng để",
+    "options": [
+      "chọn và không hiển thị các dòng thỏa mãn điều kiện",
+      "chọn các dòng thỏa mãn điều kiện",
+      "chọn và chỉ hiển thị các dòng thỏa mãn điều kiện",
+      "chọn các cột thỏa mãn điều kiện"
+    ],
+    "answer": 2,
+    "subject": "Tin học",
+    "explanation": "Lọc = chỉ hiển thị những dòng thỏa mãn điều kiện.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 3,
+    "question": "Quan sát bảng và biểu đồ thanh ngang. Muốn số bàn thắng thấp nhất ở dưới cùng, cao nhất ở trên cùng thì làm gì?",
+    "options": [
+      "Sắp xếp cột Cầu thủ theo bảng chữ cái",
+      "Sắp xếp cột Số bàn thắng tăng dần",
+      "Sắp xếp bằng tay các thành phần biểu đồ",
+      "Sắp xếp cột Số bàn thắng giảm dần"
+    ],
+    "answer": 1,
+    "subject": "Tin học",
+    "explanation": "Biểu đồ thanh vẽ dòng đầu tiên ở dưới cùng, nên sắp tăng dần thì số nhỏ ở dưới.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN",
+    "image": "/assets/exam/tin_world_cup.webp"
+  },
+  {
+    "id": 4,
+    "question": "Bảng cơ cấu diện tích lúa (%) năm 2010 và 2016 nên được thể hiện bằng biểu đồ nào?",
+    "options": [
+      "Biểu đồ đường",
+      "Biểu đồ cột",
+      "Biểu đồ miền",
+      "Biểu đồ tròn"
+    ],
+    "answer": 3,
+    "subject": "Tin học",
+    "explanation": "Số liệu cơ cấu (%) của từng năm → biểu đồ tròn.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN",
+    "image": "/assets/exam/tin_lua.webp"
+  },
+  {
+    "id": 5,
+    "question": "Địa chỉ tương đối có đặc điểm gì?",
+    "options": [
+      "Không đổi khi sao chép, giữ nguyên vị trí tương đối",
+      "Tự động thay đổi khi sao chép nhưng vẫn giữ nguyên vị trí tương đối giữa ô công thức và ô được tham chiếu",
+      "Tự động thay đổi và không giữ vị trí tương đối",
+      "Không đổi và không giữ vị trí tương đối"
+    ],
+    "answer": 1,
+    "subject": "Tin học",
+    "explanation": "Địa chỉ tương đối thay đổi theo vị trí ô chép tới.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 6,
+    "question": "Khi lọc dữ liệu, những hàng không thỏa mãn điều kiện sẽ",
+    "options": [
+      "bị xóa vĩnh viễn",
+      "bị ẩn tạm thời",
+      "được tô màu khác",
+      "chuyển xuống cuối bảng"
+    ],
+    "answer": 1,
+    "subject": "Tin học",
+    "explanation": "Hàng không thỏa mãn chỉ bị ẩn, bỏ lọc là hiện lại.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 7,
+    "question": "Địa chỉ nào là địa chỉ tuyệt đối?",
+    "options": [
+      "B5",
+      "$B5",
+      "B$5",
+      "$B$5"
+    ],
+    "answer": 3,
+    "subject": "Tin học",
+    "explanation": "Có $ trước cả tên cột và số hàng.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 8,
+    "question": "Biểu đồ đoạn thẳng (đường) được dùng để",
+    "options": [
+      "phân loại dữ liệu",
+      "so sánh dữ liệu",
+      "hiển thị dữ liệu",
+      "quan sát xu hướng tăng giảm của dữ liệu theo thời gian"
+    ],
+    "answer": 3,
+    "subject": "Tin học",
+    "explanation": "Biểu đồ đường thể hiện xu hướng theo thời gian.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 9,
+    "question": "Bảng dữ liệu trong hình đã được lọc theo cột nào (nhìn biểu tượng ở hàng tiêu đề)?",
+    "options": [
+      "TÊN",
+      "TỔ",
+      "NỘI DUNG",
+      "HỌ ĐỆM"
+    ],
+    "answer": 1,
+    "subject": "Tin học",
+    "explanation": "Cột TỔ có biểu tượng phễu lọc.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN",
+    "image": "/assets/exam/tin_loc.webp"
+  },
+  {
+    "id": 10,
+    "question": "Công thức tại D3 là =B3*C3. Sao chép đến D8 thì D8 có công thức là",
+    "options": [
+      "=E8*C8",
+      "=B3*C3",
+      "=B8*C8",
+      "=C3*D3"
+    ],
+    "answer": 2,
+    "subject": "Tin học",
+    "explanation": "Địa chỉ tương đối dịch xuống 5 hàng: =B8*C8.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 11,
+    "question": "Tôn trọng bản quyền và trung thực khi tạo sản phẩm số có ý nghĩa gì?",
+    "options": [
+      "Tăng dung lượng tệp",
+      "Tránh vi phạm pháp luật, giữ uy tín và đạo đức",
+      "Máy chạy nhanh hơn",
+      "Tự lưu lên đám mây"
+    ],
+    "answer": 1,
+    "subject": "Tin học",
+    "explanation": "Đó là trách nhiệm pháp lí và đạo đức.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 12,
+    "question": "Để tạo biểu đồ, sau khi chọn vùng dữ liệu em vào thẻ nào?",
+    "options": [
+      "Insert",
+      "Layout",
+      "Review",
+      "Mailings"
+    ],
+    "answer": 0,
+    "subject": "Tin học",
+    "explanation": "Insert → Charts.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 13,
+    "question": "Trong hộp thoại Sort, nút Add Level dùng để",
+    "options": [
+      "xóa một tiêu chí sắp xếp",
+      "thêm một tiêu chí sắp xếp phụ",
+      "đảo ngược thứ tự sắp xếp",
+      "ẩn dòng tiêu đề"
+    ],
+    "answer": 1,
+    "subject": "Tin học",
+    "explanation": "Add Level thêm tiêu chí sắp xếp thứ hai, thứ ba…",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 14,
+    "question": "Nhấn phím nào để chuyển địa chỉ tương đối thành tuyệt đối trong Excel?",
+    "options": [
+      "F1",
+      "F3",
+      "F2",
+      "F4"
+    ],
+    "answer": 3,
+    "subject": "Tin học",
+    "explanation": "Phím F4 đổi qua lại các dạng địa chỉ.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 15,
+    "question": "Kí hiệu nào dùng để chỉ định địa chỉ tuyệt đối?",
+    "options": [
+      "$",
+      "#",
+      "@",
+      "&"
+    ],
+    "answer": 0,
+    "subject": "Tin học",
+    "explanation": "Dấu $.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 16,
+    "question": "Hành vi nào KHÔNG vi phạm đạo đức và pháp luật khi dùng thiết bị số?",
+    "options": [
+      "Phát trực tiếp hiện trường tai nạn để câu view",
+      "Nhắc nhở người quay phim ở khu vực có biển cấm",
+      "Rủ người khác vào web cá cược",
+      "Chụp lén tài khoản, mật khẩu người khác"
+    ],
+    "answer": 1,
+    "subject": "Tin học",
+    "explanation": "Nhắc nhở người vi phạm là hành vi đúng.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 17,
+    "question": "Biểu đồ đường thích hợp nhất để thể hiện",
+    "options": [
+      "cơ cấu phần trăm",
+      "xu hướng biến đổi của dữ liệu theo thời gian",
+      "danh sách tên đối tượng",
+      "địa chỉ ô tính"
+    ],
+    "answer": 1,
+    "subject": "Tin học",
+    "explanation": "Biểu đồ đường → xu hướng theo thời gian.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 18,
+    "question": "Trong công thức “Doanh thu của công ti = Doanh thu × Tỉ lệ”, giá trị nào cố định (dùng địa chỉ tuyệt đối)?",
+    "options": [
+      "Tỉ lệ",
+      "Doanh thu",
+      "Doanh thu của công ti",
+      "Tỉ lệ và doanh thu"
+    ],
+    "answer": 0,
+    "subject": "Tin học",
+    "explanation": "Tỉ lệ dùng chung cho mọi dòng → địa chỉ tuyệt đối.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 19,
+    "question": "Sắp xếp tăng dần dữ liệu dạng văn bản A010, A100, A011 thì thứ tự đúng là",
+    "options": [
+      "A010 – A100 – A011",
+      "A010 – A011 – A100",
+      "A100 – A010 – A011",
+      "A011 – A010 – A100"
+    ],
+    "answer": 1,
+    "subject": "Tin học",
+    "explanation": "So sánh từng kí tự: A010 < A011 < A100.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 20,
+    "question": "Địa chỉ ô KHÔNG thay đổi khi sao chép công thức gọi là",
+    "options": [
+      "địa chỉ tương đối",
+      "địa chỉ tuyệt đối",
+      "địa chỉ hỗn hợp",
+      "địa chỉ ô tính"
+    ],
+    "answer": 1,
+    "subject": "Tin học",
+    "explanation": "Địa chỉ tuyệt đối (ý 'tương đối' trong đề cương là SAI).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 21,
+    "question": "Muốn thể hiện tỉ lệ phần trăm học sinh từng câu lạc bộ so với tổng số, nên chọn biểu đồ",
+    "options": [
+      "cột",
+      "thanh ngang",
+      "đường",
+      "hình tròn"
+    ],
+    "answer": 3,
+    "subject": "Tin học",
+    "explanation": "Cơ cấu % → biểu đồ tròn; so sánh số lượng → cột/thanh.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 22,
+    "question": "Khi số liệu trong bảng nguồn thay đổi, biểu đồ đã tạo sẽ",
+    "options": [
+      "tự động cập nhật theo",
+      "phải vẽ lại từ đầu",
+      "bị xóa",
+      "không thay đổi"
+    ],
+    "answer": 0,
+    "subject": "Tin học",
+    "explanation": "Biểu đồ liên kết với dữ liệu nguồn.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 23,
+    "question": "Để thêm tiêu đề biểu đồ hoặc nhãn số liệu trên cột, em dùng",
+    "options": [
+      "thẻ Insert, chọn lại loại biểu đồ mới",
+      "nút Chart Elements (dấu +) cạnh biểu đồ hoặc thẻ Chart Design",
+      "thẻ Review",
+      "phím F4"
+    ],
+    "answer": 1,
+    "subject": "Tin học",
+    "explanation": "Không cần vẽ lại biểu đồ (ý 'vào Insert chọn lại' là SAI).",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 24,
+    "question": "Đang lọc học sinh có điểm Tin ≥ 8, sửa điểm một bạn từ 7,5 thành 8,5. Bạn đó sẽ",
+    "options": [
+      "tự hiện ngay trong danh sách",
+      "chỉ hiện khi lọc lại (Reapply)",
+      "bị xóa khỏi bảng",
+      "chuyển xuống cuối bảng"
+    ],
+    "answer": 1,
+    "subject": "Tin học",
+    "explanation": "Bộ lọc không tự áp dụng lại, cần lọc lại.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 25,
+    "question": "Nếu chỉ sắp xếp riêng cột Ngày mượn mà không mở rộng vùng sắp xếp thì",
+    "options": [
+      "không có gì thay đổi",
+      "ngày mượn có thể không còn khớp với họ tên, tên sách",
+      "toàn bộ bảng được sắp xếp đúng",
+      "bảng bị xóa"
+    ],
+    "answer": 1,
+    "subject": "Tin học",
+    "explanation": "Phải chọn Expand the selection để các cột đi cùng nhau.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 26,
+    "question": "Sau khi tạo biểu đồ, tiêu đề và nhãn dữ liệu",
+    "options": [
+      "không thể chỉnh sửa",
+      "vẫn chỉnh sửa được",
+      "chỉ sửa được khi vẽ lại",
+      "tự mất đi"
+    ],
+    "answer": 1,
+    "subject": "Tin học",
+    "explanation": "Có thể sửa tiêu đề, nhãn bất cứ lúc nào.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 27,
+    "question": "Bảng tính giúp giải quyết những bài toán nào?",
+    "options": [
+      "Chỉ bài toán kế toán",
+      "Nhiều bài toán thực tế như quản lí điểm, thu chi, thống kê",
+      "Chỉ vẽ biểu đồ",
+      "Chỉ soạn thảo văn bản"
+    ],
+    "answer": 1,
+    "subject": "Tin học",
+    "explanation": "Bảng tính hỗ trợ nhiều bài toán thực tế.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 28,
+    "question": "Để lọc dữ liệu trong Excel, em chọn",
+    "options": [
+      "Data → Filter",
+      "Insert → Chart",
+      "Home → Bold",
+      "View → Zoom"
+    ],
+    "answer": 0,
+    "subject": "Tin học",
+    "explanation": "Data → Filter.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  },
+  {
+    "id": 29,
+    "question": "Những điều đúng đắn, phù hợp với đạo lí và lợi ích chung của xã hội được gọi là",
+    "options": [
+      "khiêm tốn",
+      "lẽ phải",
+      "công bằng",
+      "trung thực"
+    ],
+    "answer": 1,
+    "subject": "GDCD",
+    "explanation": "Đó là khái niệm lẽ phải.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 30,
+    "question": "Để góp phần bảo vệ môi trường, em có thể làm gì?",
+    "options": [
+      "Xả thật nhiều nước khi tắm, giặt",
+      "Không tắt điện khi ra khỏi nhà",
+      "Dùng túi vải, túi giấy thay túi ni-lông",
+      "Phun thuốc trừ sâu diệt côn trùng"
+    ],
+    "answer": 2,
+    "subject": "GDCD",
+    "explanation": "Hạn chế túi ni-lông giúp giảm rác thải nhựa.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 31,
+    "question": "Bảo vệ lẽ phải góp phần đẩy lùi",
+    "options": [
+      "cái đúng",
+      "cái sai",
+      "sự thật",
+      "chính nghĩa"
+    ],
+    "answer": 1,
+    "subject": "GDCD",
+    "explanation": "Bảo vệ lẽ phải để đẩy lùi cái sai, cái xấu.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 32,
+    "question": "Để phòng chống lũ lụt, chúng ta cần làm gì?",
+    "options": [
+      "Đốt rừng làm nương rẫy",
+      "Chặt cây lấy đất làm nhà",
+      "Phủ xanh đồi trọc bằng cách trồng thêm cây",
+      "Thu hoạch cây gỗ bán lấy tiền"
+    ],
+    "answer": 2,
+    "subject": "GDCD",
+    "explanation": "Rừng giữ đất, giữ nước, giảm lũ lụt.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 33,
+    "question": "Hành vi nào đúng quy định pháp luật về bảo vệ tài nguyên thiên nhiên?",
+    "options": [
+      "Sử dụng tiết kiệm điện, nước, khoáng sản",
+      "Dùng mìn, kích điện đánh bắt cá",
+      "Phá rừng nguyên sinh trồng cà phê",
+      "Săn bắt, buôn bán động vật quý hiếm"
+    ],
+    "answer": 0,
+    "subject": "GDCD",
+    "explanation": "Tiết kiệm tài nguyên là hành vi đúng pháp luật.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 34,
+    "question": "Mọi người trong xóm lén vào núi đào vàng, P rủ K đi cùng. Nếu là K, em nên làm gì?",
+    "options": [
+      "Mặc kệ vì không ảnh hưởng đến mình",
+      "Khuyên P không tham gia và báo cơ quan chức năng",
+      "Từ chối nhưng không can ngăn P",
+      "Đồng ý và rủ thêm người"
+    ],
+    "answer": 1,
+    "subject": "GDCD",
+    "explanation": "Khai thác trái phép phá hoại tài nguyên; cần can ngăn và báo cơ quan chức năng.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 35,
+    "question": "Biện pháp nào góp phần bảo vệ tài nguyên và môi trường?",
+    "options": [
+      "Tăng nhập khẩu phế liệu",
+      "Mở rộng bãi chôn lấp trực tiếp",
+      "Đẩy mạnh khai thác rừng",
+      "Mở rộng trồng rừng đầu nguồn"
+    ],
+    "answer": 3,
+    "subject": "GDCD",
+    "explanation": "Rừng đầu nguồn giữ nước, chống xói mòn.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 36,
+    "question": "Ý nào đúng khi bàn về bảo vệ môi trường và tài nguyên thiên nhiên?",
+    "options": [
+      "Là vấn đề cấp bách của mỗi quốc gia",
+      "Là trách nhiệm riêng của nhà nước",
+      "Phát triển kinh tế thì phải chấp nhận ô nhiễm",
+      "Phải phun nhiều thuốc trừ sâu hóa học"
+    ],
+    "answer": 0,
+    "subject": "GDCD",
+    "explanation": "Bảo vệ môi trường là vấn đề cấp bách, trách nhiệm của mọi người.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 37,
+    "question": "Câu tục ngữ nào nói về tôn trọng lẽ phải?",
+    "options": [
+      "Ăn có mời, làm có khiến",
+      "Có công mài sắt, có ngày nên kim",
+      "Áo rách cốt cách người thương",
+      "Nói phải củ cải cũng nghe"
+    ],
+    "answer": 3,
+    "subject": "GDCD",
+    "explanation": "Điều đúng đắn thì ai cũng nghe theo.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 38,
+    "question": "Ý kiến nào đúng khi nói về bảo vệ lẽ phải?",
+    "options": [
+      "Chỉ người có chức quyền mới cần bảo vệ lẽ phải",
+      "Bảo vệ lẽ phải là phẩm chất đạo đức tốt đẹp cần có ở mỗi người",
+      "Bảo vệ lẽ phải chỉ thiệt thòi cho bản thân",
+      "Học sinh còn nhỏ không cần rèn luyện"
+    ],
+    "answer": 1,
+    "subject": "GDCD",
+    "explanation": "Ai cũng cần rèn luyện phẩm chất bảo vệ lẽ phải.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 39,
+    "question": "Việc làm nào thể hiện bảo vệ lẽ phải của học sinh?",
+    "options": [
+      "Không đội mũ bảo hiểm khi ngồi xe máy",
+      "Không vượt đèn đỏ khi tham gia giao thông",
+      "Đi xe đạp hàng hai, hàng ba",
+      "Đá bóng dưới lòng đường"
+    ],
+    "answer": 1,
+    "subject": "GDCD",
+    "explanation": "Chấp hành luật giao thông là làm theo điều đúng.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 40,
+    "question": "“Những của cải có sẵn trong tự nhiên mà con người có thể khai thác, chế biến, sử dụng” là khái niệm",
+    "options": [
+      "tài nguyên thiên nhiên",
+      "thiên nhiên",
+      "tự nhiên",
+      "môi trường"
+    ],
+    "answer": 0,
+    "subject": "GDCD",
+    "explanation": "Đó là tài nguyên thiên nhiên.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 41,
+    "question": "Tác động tiêu cực của con người đến hệ thực vật là",
+    "options": [
+      "canh tác trồng trọt",
+      "trồng cây gây rừng",
+      "khai thác cạn kiệt các loài quý hiếm",
+      "lai tạo giống cây mới"
+    ],
+    "answer": 2,
+    "subject": "GDCD",
+    "explanation": "Khai thác cạn kiệt làm mất đa dạng sinh học.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 42,
+    "question": "Hành vi nào thể hiện việc bảo vệ lẽ phải?",
+    "options": [
+      "Im lặng khi thấy hành vi sai trái",
+      "Bao che cho bạn thân mắc lỗi",
+      "Dũng cảm lên tiếng khi chứng kiến hành vi sai trái",
+      "Đồng tình với ý kiến sai để khỏi mất lòng"
+    ],
+    "answer": 2,
+    "subject": "GDCD",
+    "explanation": "Lên tiếng trước cái sai là bảo vệ lẽ phải.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 43,
+    "question": "Hành vi nào thể hiện rõ nhất việc biết bảo vệ lẽ phải?",
+    "options": [
+      "Việc gì có lợi cho mình cũng phải làm bằng được",
+      "Luôn bảo vệ mọi ý kiến của mình",
+      "Lắng nghe ý kiến mọi người để tìm ra tiếng nói chung",
+      "Luôn làm theo số đông"
+    ],
+    "answer": 2,
+    "subject": "GDCD",
+    "explanation": "Lắng nghe để tìm ra điều đúng, không cố chấp hay a dua.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 44,
+    "question": "Việc làm nào KHÔNG thể hiện giữ gìn vệ sinh môi trường trường học?",
+    "options": [
+      "Cùng dọn vệ sinh lớp và sân trường",
+      "Xả rác bừa bãi ra lớp học",
+      "Không vứt giấy rác ra sân trường",
+      "Trồng thêm cây xanh"
+    ],
+    "answer": 1,
+    "subject": "GDCD",
+    "explanation": "Xả rác bừa bãi làm ô nhiễm môi trường.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 45,
+    "question": "Ngày Môi trường thế giới là ngày nào?",
+    "options": [
+      "5/7",
+      "5/6",
+      "5/8",
+      "5/9"
+    ],
+    "answer": 1,
+    "subject": "GDCD",
+    "explanation": "Ngày 5 tháng 6 hằng năm.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TN"
+  },
+  {
+    "id": 46,
+    "question": "Ý kiến nào ĐÚNG về bảo vệ môi trường và tài nguyên thiên nhiên?",
+    "options": [
+      "Bảo vệ môi trường chỉ là trách nhiệm của các nhà máy lớn",
+      "Tài nguyên thiên nhiên là vô tận, có thể khai thác tùy ý",
+      "Giảm rác thải nhựa, tiết kiệm điện nước là hành động bảo vệ môi trường",
+      "Bảo vệ môi trường không liên quan đến phát triển kinh tế"
+    ],
+    "answer": 2,
+    "subject": "GDCD",
+    "explanation": "Mỗi người đều có thể góp phần bảo vệ môi trường từ việc nhỏ.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 47,
+    "question": "Thấy trên mạng có tin chưa kiểm chứng xúc phạm người khác, nhiều người chia sẻ. Em nên làm gì?",
+    "options": [
+      "Chia sẻ ngay vì nhiều người đồng tình",
+      "Tìm hiểu sự thật trước khi nhận xét hoặc chia sẻ",
+      "Bình luận chê bai theo mọi người",
+      "Nhiều người đồng tình thì thông tin chắc chắn đúng"
+    ],
+    "answer": 1,
+    "subject": "GDCD",
+    "explanation": "Cần kiểm chứng; phản đối thông tin sai lệch cũng là bảo vệ lẽ phải.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 48,
+    "question": "H trốn học chơi điện tử. K khuyên H không nên, còn T nói “Việc ai nấy làm”. Ai đã bảo vệ lẽ phải?",
+    "options": [
+      "K",
+      "T",
+      "Cả K và T",
+      "Không ai"
+    ],
+    "answer": 0,
+    "subject": "GDCD",
+    "explanation": "K góp ý chân thành giúp bạn sửa sai; T thờ ơ.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "DS"
+  },
+  {
+    "id": 49,
+    "question": "Bố mẹ bạn H dùng rất nhiều thuốc trừ sâu, diệt cỏ khi trồng rau bán. Em đánh giá thế nào?",
+    "options": [
+      "Đồng tình vì rau sạch sâu, bán được nhiều",
+      "Không đồng tình vì gây hại sức khỏe người ăn và ô nhiễm môi trường",
+      "Không liên quan đến pháp luật",
+      "Chỉ cần rửa rau là hết độc"
+    ],
+    "answer": 1,
+    "subject": "GDCD",
+    "explanation": "Lạm dụng thuốc bảo vệ thực vật gây ngộ độc, ô nhiễm đất và nước.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  },
+  {
+    "id": 50,
+    "question": "Ý nghĩa của việc bảo vệ lẽ phải là",
+    "options": [
+      "giúp con người có cách ứng xử phù hợp, góp phần xây dựng xã hội lành mạnh, công bằng",
+      "giúp mình luôn thắng trong tranh luận",
+      "giúp được lòng mọi người",
+      "giúp tránh mọi rắc rối"
+    ],
+    "answer": 0,
+    "subject": "GDCD",
+    "explanation": "Bảo vệ lẽ phải giúp xã hội lành mạnh, đẩy lùi cái sai.",
+    "source": "Đề cương HK1 khối 8 (2026–2027)",
+    "origin": "TL"
+  }
+]

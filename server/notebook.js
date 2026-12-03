@@ -111,6 +111,7 @@ async function record(userId, a) {
       options:     Array.isArray(a.options) ? a.options.slice(0, 4).map(o => _str(o, 400)) : (entry.options || []),
       correctText: _str(a.correctText, 400) || entry.correctText || '',
       explanation: _str(a.explanation, 600) || entry.explanation || '',
+      image:       _str(a.image, 300) || entry.image || '',
       lastChosen:  a.chosenText ? _str(a.chosenText, 400) : '(hết giờ)',
       wrongCount:  (entry.wrongCount || 0) + 1,
       streak:      0,

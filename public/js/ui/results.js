@@ -138,6 +138,11 @@ export function init(data, gameState) {
     if (btnPlayAgain) {
         btnPlayAgain.onclick = () => {
             resetGameMatch();
+            // Luyện thi: replay the same boss's 50-question exam set
+            if (window.gameState?.mode === 'exam') {
+                window.startExamMatch?.(window.gameState.bossElement || 'thunder');
+                return;
+            }
             const currentEl = window.gameState?.bossElement || 'thunder';
             const diff      = window.gameState?.difficulty  || 'medium';
             const testGear  = window.gameState?.testGear    || null;
@@ -165,6 +170,13 @@ export function init(data, gameState) {
     if (btnNextBoss) {
         btnNextBoss.onclick = () => {
             resetGameMatch();
+            // Luyện thi: next of the 4 exam sets (thunder -> fire -> frost -> mutant)
+            if (window.gameState?.mode === 'exam') {
+                const EXAM_CYCLE = ['thunder', 'fire', 'frost', 'mutant'];
+                const i = EXAM_CYCLE.indexOf(window.gameState.bossElement);
+                window.startExamMatch?.(EXAM_CYCLE[(i + 1) % EXAM_CYCLE.length]);
+                return;
+            }
             const BOSS_CYCLE = ['thunder', 'fire', 'frost'];
             const currentEl  = window.gameState?.bossElement || 'thunder';
             const curIdx     = BOSS_CYCLE.indexOf(currentEl);
