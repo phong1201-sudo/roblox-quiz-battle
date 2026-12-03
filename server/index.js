@@ -885,6 +885,7 @@ app.post('/api/notebook/answer', async (req, res) => {
       correct:     Boolean(b.correct),
       subject:     (fromBank && fromBank.subject) || b.subject,
       explanation: (fromBank && fromBank.explanation) || b.explanation,
+      image:       b.image,
     });
     res.status(result.ok ? 200 : 400).json(result);
   } catch (e) {

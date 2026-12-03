@@ -783,6 +783,85 @@ export async function startSinglePlayerMatch({ bossElement = 'thunder', difficul
   }
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// EXAM MATCH CONTROLLER (Luyện thi — doc AG_LUYEN_THI.md §2-3)
+// Fixed 50 questions, already shuffled server-side (no pickDistinct/group
+// filter, no difficulty); uses the outfit/weapon worn in Luyện tập; no gear
+// rewards. Shares presentSinglePlayerQuestion/finishSinglePlayerMatch with
+// Luyện tập — both branch on window.gameState.mode where they differ.
+export async function startExamMatch(bossElement) {
+  try {
+    const user = Auth.getCurrentUser ? Auth.getCurrentUser() : null;
+    const myOutfit = (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('selectedOutfit')) || 'default';
+    const isFullSet = (myOutfit !== 'default' && ['thunder', 'fire', 'frost'].includes(myOutfit));
+
+    let questions = [];
+    try {
+      const res = await fetch(`/api/exam/questions/${bossElement}`);
+      const data = await res.json();
+      if (data && data.ok && Array.isArray(data.questions)) questions = data.questions;
+    } catch (e) {
+      console.warn('[ExamMatch] Failed to fetch exam questions:', e);
+    }
+    if (!questions.length) {
+      alert('Không tải được đề Luyện thi, thử lại nhé.');
+      return;
+    }
+
+    window.gameState = {
+      myId: 'single_player',
+      myName: user?.username || 'Người chơi',
+      myColor: '#ff6b35',
+      code: null,
+      isHost: true,
+      isSinglePlayer: true,
+      mode: 'exam',
+      stage: bossElement,
+      bossElement,
+      difficulty: null,
+      totalHp: questions.length,
+      totalQuestions: questions.length,
+      currentQuestionIndex: 0,
+      questions,
+      playerHp: questions.length,
+      bossHp: questions.length,
+      userId: user?.id || null,
+      unlockedSets: user?.unlockedSets || [],
+      inventory: user?.inventory || { thunder: [], fire: [], frost: [] },
+      equipped: { outfit: myOutfit, weapon: myOutfit },
+      equippedSet: isFullSet ? myOutfit : null,
+      damagePerHit: isFullSet ? 2 : 1,
+      hasFullSet: isFullSet,
+      players: [
+        {
+          id: 'single_player',
+          name: user?.username || 'Người chơi',
+          color: '#ff6b35',
+          hp: questions.length,
+          ready: true,
+          equipped: { outfit: myOutfit, weapon: myOutfit },
+          equippedSet: isFullSet ? myOutfit : null,
+        },
+      ],
+    };
+
+    Armory.releasePreviews();
+    showScreen('game');
+    Audio.setInBattle(true);
+
+    requestAnimationFrame(() => {
+      const canvas = document.getElementById('game-canvas');
+      if (canvas && scene.initScene) scene.initScene(canvas);
+      if (hud.init) hud.init(window.gameState);
+      if (scene.startGame) scene.startGame(window.gameState);
+      setTimeout(() => { presentSinglePlayerQuestion(0); }, 1400);
+    });
+  } catch (err) {
+    console.error('[startExamMatch] Error launching match:', err);
+    alert('Không thể khởi tạo trận Luyện thi: ' + err.message);
+  }
+}
+
 export function presentSinglePlayerQuestion(qIndex) {
   if (!window.gameState || !window.gameState.isSinglePlayer) return;
   const questions = window.gameState.questions || [];
@@ -809,6 +888,7 @@ export function presentSinglePlayerQuestion(qIndex) {
     question: q.question,
     options: optionsObj,
     timeLimit: 30,
+    image: q.image || '',
   };
 
   // The scene shows it (and holds it back while the 3D models are still loading);
@@ -852,6 +932,20 @@ export function finishSinglePlayerMatch() {
 
   if (verdict === 'PERFECT') {
     try { window.__arenaReact?.('perfect'); } catch (e) {}
+  }
+
+  if (window.gameState.mode === 'exam') {
+    // Luyện thi: no gear rewards, just the boss's plays/wins/perfects stats and,
+    // on a PERFECT run, +10 minutes in the phone-time wallet (doc §4).
+    const gs = window.gameState;
+    if (gs.userId) {
+      ExamWallet.reportExamResult(gs.userId, gs.bossElement, verdict).then((data) => {
+        if (data && data.gained) {
+          EndScreen.afterIntro(() => ExamWallet.showWalletReveal(data.gained, data.newTier), 1600);
+        }
+      });
+    }
+  } else if (verdict === 'PERFECT') {
     if (window.gameState.bossElement === 'mutant') {
       // The special boss gives a phone-time card instead of outfit pieces
       const gs = window.gameState;
@@ -910,6 +1004,7 @@ function savePerfectReward(gs) {
 
 if (typeof window !== 'undefined') {
   window.startSinglePlayerMatch = startSinglePlayerMatch;
+  window.startExamMatch = startExamMatch;
   window.presentSinglePlayerQuestion = presentSinglePlayerQuestion;
   window.finishSinglePlayerMatch = finishSinglePlayerMatch;
 }

@@ -45,6 +45,7 @@ export function recordAnswer(a) {
     correctText: options[a.correctIndex] ?? '',
     chosenText: a.chosenIndex == null ? null : (options[a.chosenIndex] ?? null),
     correct: Boolean(a.correct),
+    image: a.image || '',
   };
   try {
     fetch('/api/notebook/answer', {
@@ -220,8 +221,15 @@ function entryCard(e) {
   const meta = el('div', 'notebook-meta');
   if (e.subject) meta.appendChild(el('span', 'notebook-subject', e.subject));
   if (e.element) meta.appendChild(el('span', 'notebook-element', `Hệ ${ELEMENT_NAMES[e.element] || e.element}`));
+  if (e.game === 'exam') meta.appendChild(el('span', 'notebook-element', 'Luyện thi'));
   card.appendChild(meta);
   card.appendChild(el('div', 'notebook-question', e.question));
+  if (e.image) {
+    const img = el('img', 'notebook-image');
+    img.src = e.image;
+    img.alt = '';
+    card.appendChild(img);
+  }
   const right = el('div', 'notebook-right');
   right.appendChild(el('span', null, 'Đáp án đúng: '));
   right.appendChild(el('b', null, e.correctText || '—'));
@@ -265,6 +273,12 @@ function showReviewQuestion(body, run) {
 
   body.appendChild(el('div', 'review-progress', `Câu ${run.i + 1}/${run.items.length}${e.subject ? ' · ' + e.subject : ''}`));
   body.appendChild(el('div', 'review-question', e.question));
+  if (e.image) {
+    const img = el('img', 'notebook-image');
+    img.src = e.image;
+    img.alt = '';
+    body.appendChild(img);
+  }
   const grid = el('div', 'review-options');
   const feedback = el('div', 'review-feedback');
   const buttons = opts.map((text, idx) => {
@@ -295,7 +309,7 @@ function showReviewQuestion(body, run) {
       e.wrongCount = (e.wrongCount || 0) + 1;
       e.lastChosen = opts[idx];
     }
-    recordAnswer({ game: 'notebook', element: e.element, question: e.question, options: opts, correctIndex: correctIdx, chosenIndex: idx, correct: ok });
+    recordAnswer({ game: 'notebook', element: e.element, question: e.question, options: opts, correctIndex: correctIdx, chosenIndex: idx, correct: ok, image: e.image });
 
     feedback.appendChild(el('div', `review-verdict ${ok ? 'right' : 'wrong'}`, ok
       ? (e.mastered ? '✓ Chính xác! Câu này đã được gạch khỏi sổ.' : '✓ Chính xác! Đúng thêm 1 lần nữa là thuộc.')
