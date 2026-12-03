@@ -140,6 +140,22 @@ function modal(title) {
   return body;
 }
 
+/** Fill any container with the player's Lá bài Trùm collection (used by the Túi đồ bag). */
+export async function renderCollectionInto(body) {
+  const userId = currentUserId();
+  body.innerHTML = '';
+  if (!userId) { body.appendChild(el('p', 'notebook-empty', 'Hãy đăng nhập để giữ lá bài của em.')); return; }
+  body.appendChild(el('p', 'notebook-empty', 'Đang mở bộ sưu tập…'));
+  try {
+    const data = await (await fetch(`/api/cards/${userId}`)).json();
+    if (!data.ok) throw new Error(data.error);
+    renderCollection(body, data.cards || [], userId);
+  } catch (e) {
+    body.innerHTML = '';
+    body.appendChild(el('p', 'notebook-empty', 'Không mở được bộ sưu tập, em thử lại sau nhé.'));
+  }
+}
+
 export async function openCardCollection() {
   const body = modal('🃏 Bộ sưu tập lá bài');
   const userId = currentUserId();

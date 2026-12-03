@@ -137,11 +137,12 @@ export async function renderWalletStrip(container, userId) {
     return;
   }
   const strip = el('div', 'examw-strip');
-  strip.appendChild(el('div', 'examw-total', `🎒 Ví Luyện thi: ${wallet.minutes} phút`));
-  const grid = el('div', 'examw-grid');
+  strip.appendChild(el('div', 'examw-total', `Thẻ Luyện thi · tổng ${wallet.minutes} phút`));
+  const grid = el('div', 'lbt-grid examw-grid');
   TIER_ORDER.forEach((tier) => {
     const count = wallet.cards[tier] || 0;
     const cell = el('div', 'lbt-cell examw-cell');
+    if (!count) cell.classList.add('examw-empty');
     const card = renderWalletCard(tier, { compact: true });
     cell.appendChild(card);
     cell.appendChild(el('div', 'lbt-caption', `${TIER_STYLE[tier].label} × ${count}`));
