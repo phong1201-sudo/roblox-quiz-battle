@@ -1183,5 +1183,155 @@
     "explanation": "3Ba(OH)₂ + 2H₃PO₄ → Ba₃(PO₄)₂ + 6H₂O: 3 Ba, 2 nhóm PO₄, 12 H và 14 O ở mỗi vế.",
     "batch": 1,
     "batchLabel": "CLB KHTN 8 – Hóa: Bài 5"
+  },
+  {
+    "id": 80,
+    "question": "Dấu hiệu nào cho thấy có phản ứng hóa học xảy ra?",
+    "options": [
+      "Nước bay hơi",
+      "Đá tan",
+      "Có khí thoát ra khi giấm tác dụng với baking soda",
+      "Muối tan trong nước"
+    ],
+    "answer": 2,
+    "subject": "Hóa học",
+    "explanation": "Có khí mới (CO₂) tạo thành → phản ứng hóa học.",
+    "batch": 2,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
+  },
+  {
+    "id": 81,
+    "question": "Số mol trong 11,2 g Fe (M = 56 g/mol) là",
+    "options": [
+      "0,1 mol",
+      "0,2 mol",
+      "2 mol",
+      "5 mol"
+    ],
+    "answer": 1,
+    "subject": "Hóa học",
+    "explanation": "n = 11,2/56 = 0,2 mol.",
+    "batch": 2,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
+  },
+  {
+    "id": 82,
+    "question": "Thể tích 0,5 mol khí ở điều kiện chuẩn (24,79 L/mol) là",
+    "options": [
+      "4,96 L",
+      "12,40 L",
+      "24,79 L",
+      "49,58 L"
+    ],
+    "answer": 1,
+    "subject": "Hóa học",
+    "explanation": "V = 0,5 × 24,79 ≈ 12,40 L.",
+    "batch": 2,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
+  },
+  {
+    "id": 83,
+    "question": "Số mol chất tan trong 400 mL dung dịch NaCl 0,25 M là",
+    "options": [
+      "0,01 mol",
+      "0,1 mol",
+      "0,625 mol",
+      "1,0 mol"
+    ],
+    "answer": 1,
+    "subject": "Hóa học",
+    "explanation": "n = 0,25 × 0,4 = 0,1 mol.",
+    "batch": 2,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
+  },
+  {
+    "id": 84,
+    "question": "Khối lượng NaCl có trong 200 g dung dịch NaCl 5,85% là",
+    "options": [
+      "11,7 g",
+      "5,85 g",
+      "200 g",
+      "58,5 g"
+    ],
+    "answer": 0,
+    "subject": "Hóa học",
+    "explanation": "m = 200 × 5,85/100 = 11,7 g.",
+    "batch": 2,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
+  },
+  {
+    "id": 85,
+    "question": "Dung dịch 2 M nghĩa là",
+    "options": [
+      "có 2 mol chất tan trong 1 L dung dịch",
+      "có 2 g chất tan trong 1 L dung dịch",
+      "có 2 mol chất tan trong 1 L nước",
+      "có 2 mol chất tan trong 100 g dung dịch"
+    ],
+    "answer": 0,
+    "subject": "Hóa học",
+    "explanation": "CM = n/V: 2 M là 2 mol chất tan trong 1 lít dung dịch.",
+    "batch": 2,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
+  },
+  {
+    "id": 86,
+    "question": "Thêm dung môi vào dung dịch, lượng chất tan không đổi thì nồng độ phần trăm",
+    "options": [
+      "tăng",
+      "giảm",
+      "không đổi",
+      "tăng gấp đôi"
+    ],
+    "answer": 1,
+    "subject": "Hóa học",
+    "explanation": "Khối lượng dung dịch tăng mà chất tan giữ nguyên → C% giảm (pha loãng).",
+    "batch": 2,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
+  },
+  {
+    "id": 87,
+    "question": "Cần bao nhiêu gam KCl để pha 250 g dung dịch KCl 8%?",
+    "options": [
+      "8 g",
+      "20 g",
+      "25 g",
+      "31,25 g"
+    ],
+    "answer": 1,
+    "subject": "Hóa học",
+    "explanation": "m = 250 × 8/100 = 20 g.",
+    "batch": 2,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
+  },
+  {
+    "id": 88,
+    "question": "Ở 30 °C, độ tan của chất A là 35 g/100 g nước. Khối lượng A tối đa tan trong 240 g nước là",
+    "options": [
+      "35 g",
+      "70 g",
+      "84 g",
+      "105 g"
+    ],
+    "answer": 2,
+    "subject": "Hóa học",
+    "explanation": "35 × 240/100 = 84 g.",
+    "batch": 2,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
+  },
+  {
+    "id": 89,
+    "question": "Ở 30 °C, độ tan của chất A là 35 g/100 g nước. Nồng độ phần trăm dung dịch A bão hòa khoảng",
+    "options": [
+      "25,9%",
+      "35%",
+      "26,9%",
+      "53,8%"
+    ],
+    "answer": 0,
+    "subject": "Hóa học",
+    "explanation": "C% = 35/(100 + 35) × 100% ≈ 25,9%.",
+    "batch": 2,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
   }
 ]
