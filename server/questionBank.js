@@ -388,6 +388,11 @@ function _repoSeedVersion() {
   catch (e) { return null; }
 }
 
+function _repoSeedMode() {
+  try { return JSON.parse(fs.readFileSync(SEED_FILE, 'utf8')).mode || 'replace'; }
+  catch (e) { return 'replace'; }
+}
+
 // Optional "elements": ["fire"] in seed.json limits the install to those
 // banks; the others keep whatever the database holds (admin uploads included).
 function _repoSeedElements() {
@@ -419,6 +424,22 @@ async function hydrate(store) {
   try {
     const repoSeed = _repoSeedVersion();
     let installed = [];
+    // "mode": "append" — add the repository's NEW questions (by text) to the
+    // banks in the database, keeping everything already there (admin uploads).
+    if (repoSeed && _repoSeedMode() === 'append' && (await store.kvGet('question_seed')) !== repoSeed) {
+      for (const el of _repoSeedElements()) {
+        const repoBank = _loadBank(el);
+        const saved = await store.kvGet(`questions:${el}`);
+        if (!Array.isArray(saved)) { await store.kvSet(`questions:${el}`, repoBank); continue; }
+        const have = new Set(saved.map(q => _norm(q.text || q.question)));
+        let nextId = saved.reduce((m, q) => Math.max(m, Number(q.id) || 0), 0);
+        const fresh = repoBank.filter(q => !have.has(_norm(q.text || q.question)))
+          .map(q => ({ ...q, id: ++nextId }));
+        if (fresh.length) await store.kvSet(`questions:${el}`, saved.concat(fresh));
+        console.log(`[questionBank] Seed "${repoSeed}": +${fresh.length} new "${el}" questions appended.`);
+      }
+      await store.kvSet('question_seed', repoSeed);
+    }
     if (repoSeed && (await store.kvGet('question_seed')) !== repoSeed) {
       installed = _repoSeedElements();
       for (const el of installed) await store.kvSet(`questions:${el}`, _loadBank(el));

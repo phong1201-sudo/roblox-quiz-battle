@@ -1,4 +1,5 @@
 {
-  "version": "2026-12-02-fire-80",
-  "elements": ["fire"]
+  "version": "2026-12-04-hk1-append",
+  "elements": ["frost", "thunder", "fire"],
+  "mode": "append"
 }

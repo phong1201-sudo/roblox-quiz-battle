@@ -1200,5 +1200,140 @@
     "explanation": "Dòng điện qua cơ thể gây tác dụng sinh lí mạnh (co giật cơ, rối loạn tim, ngừng thở) và tác dụng nhiệt (gây bỏng), rất nguy hiểm.",
     "batch": 2,
     "batchLabel": "Lý: Điện học – nhiễm điện, dòng điện, mạch điện"
+  },
+  {
+    "id": 81,
+    "question": "Công thức tính áp suất là",
+    "options": [
+      "p = F.S",
+      "p = S/F",
+      "p = F/S",
+      "p = m/V"
+    ],
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "p = F/S (lực ép chia diện tích bị ép).",
+    "batch": 3,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
+  },
+  {
+    "id": 82,
+    "question": "Trong chất lỏng đứng yên, càng xuống sâu thì áp suất",
+    "options": [
+      "càng giảm",
+      "càng tăng",
+      "không đổi",
+      "bằng 0"
+    ],
+    "answer": 1,
+    "subject": "Vật lí",
+    "explanation": "p = d.h, h càng lớn p càng lớn.",
+    "batch": 3,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
+  },
+  {
+    "id": 83,
+    "question": "Lực ép 180 N tác dụng lên diện tích 0,06 m² tạo áp suất",
+    "options": [
+      "300 Pa",
+      "1 080 Pa",
+      "3 000 Pa",
+      "10 800 Pa"
+    ],
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "p = 180/0,06 = 3 000 Pa.",
+    "batch": 3,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
+  },
+  {
+    "id": 84,
+    "question": "Chất lỏng có trọng lượng riêng 9 000 N/m³. Áp suất tại điểm M sâu 0,3 m là",
+    "options": [
+      "2 700 Pa",
+      "3 000 Pa",
+      "27 000 Pa",
+      "300 Pa"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "p = d.h = 9 000 × 0,3 = 2 700 Pa.",
+    "batch": 3,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
+  },
+  {
+    "id": 85,
+    "question": "Chất lỏng có d = 9 000 N/m³; M sâu 0,3 m, N sâu 0,8 m. So sánh áp suất tại hai điểm",
+    "options": [
+      "pN = 7 200 Pa, lớn hơn pM",
+      "pN nhỏ hơn pM",
+      "pN = pM",
+      "pN = 2 700 Pa"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "pN = 9 000 × 0,8 = 7 200 Pa > pM = 2 700 Pa.",
+    "batch": 3,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
+  },
+  {
+    "id": 86,
+    "question": "Trong cùng một chất lỏng đứng yên, các điểm ở cùng độ sâu có áp suất",
+    "options": [
+      "bằng nhau",
+      "khác nhau tùy vị trí",
+      "điểm gần thành bình lớn hơn",
+      "điểm ở giữa lớn hơn"
+    ],
+    "answer": 0,
+    "subject": "Vật lí",
+    "explanation": "Cùng độ sâu thì áp suất chất lỏng bằng nhau.",
+    "batch": 3,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
+  },
+  {
+    "id": 87,
+    "question": "Tủ tác dụng áp lực 360 N lên sàn, diện tích tiếp xúc 0,12 m². Áp suất lên sàn là",
+    "options": [
+      "30 Pa",
+      "300 Pa",
+      "3 000 Pa",
+      "43,2 Pa"
+    ],
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "p = 360/0,12 = 3 000 Pa.",
+    "batch": 3,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
+  },
+  {
+    "id": 88,
+    "question": "Học sinh nặng 500 N, diện tích hai bàn chân 0,025 m². Áp suất khi đứng hai chân là",
+    "options": [
+      "2 000 Pa",
+      "12,5 Pa",
+      "20 000 Pa",
+      "40 000 Pa"
+    ],
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "p = 500/0,025 = 20 000 Pa.",
+    "batch": 3,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
+  },
+  {
+    "id": 89,
+    "question": "Học sinh nặng 500 N, đứng một chân với diện tích 0,0125 m². Áp suất so với khi đứng hai chân (0,025 m²) sẽ",
+    "options": [
+      "giảm một nửa",
+      "không đổi",
+      "tăng gấp đôi, thành 40 000 Pa",
+      "tăng gấp bốn"
+    ],
+    "answer": 2,
+    "subject": "Vật lí",
+    "explanation": "Diện tích giảm một nửa → p = 500/0,0125 = 40 000 Pa, gấp đôi.",
+    "batch": 3,
+    "batchLabel": "Đề KT cuối kì 1 KHTN 8 (mã C)"
   }
 ]
