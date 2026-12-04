@@ -54,11 +54,7 @@ export async function openExamLobby(onEnter) {
   const userId = currentUserId();
   if (walletHost) {
     walletHost.innerHTML = '';
-    const bagBtn = el('button', 'bag-open-btn', '🎒 Túi đồ');
-    bagBtn.type = 'button';
-    bagBtn.onclick = () => import('./bag.js').then(m => m.openBag('exam', () => openExamLobby(onEnter)));
-    walletHost.appendChild(bagBtn);
-    if (userId) ExamWallet.fetchWallet(userId).then(w => { if (w) bagBtn.textContent = `🎒 Túi đồ · ${w.minutes} phút`; });
+    import('./bag.js').then(m => walletHost.appendChild(m.createBagButton()));
   }
 
   let payload;

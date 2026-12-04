@@ -536,6 +536,7 @@ export function renderArmory(container, user = null, onChange = null) {
 
   // 4 Outfit Cards Grid
   const grid = document.createElement('div');
+  grid.className = 'armory-grid';
   grid.style.cssText = `
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

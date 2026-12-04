@@ -1,22 +1,40 @@
 // public/js/ui/bag.js
-// "🎒 Túi đồ" — one bag for everything the child owns, opened from a single
-// button (Luyện thi lobby and the Luyện tập menu) instead of long lists on
-// the lobby screens:
-//   👕 Bộ đồ           the outfit picker (same grid as the Luyện tập lobby)
-//   🎯 Thẻ Luyện thi   the minutes wallet (Cực phẩm / Khá khẩm / Phế phẩm)
-//   🃏 Lá bài Trùm     the Luyện tập reward cards
+// "🎒 Túi đồ" — the ONE place to pick the character and see/use cards, opened
+// from a single button on every lobby (Luyện tập solo + room, Luyện thi):
+//   👕 Nhân vật       4 outfits, locked ones dark as before; tap to wear
+//   🃏 Thẻ & lá bài   Lá bài Trùm row + Thẻ Luyện thi row, with counts
+//   ✔ Xong / ✕       always back to the lobby it was opened from
 import * as Auth from '../auth.js';
 import * as Armory from '../armory.js';
 import * as ExamWallet from './examWallet.js';
 import * as Cards from './cards.js';
 
-const TABS = [
-  { id: 'outfit', label: '👕 Bộ đồ' },
-  { id: 'exam',   label: '🎯 Thẻ Luyện thi' },
-  { id: 'cards',  label: '🃏 Lá bài Trùm' },
-];
+const OUTFIT_NAME = { default: 'Thường', frost: 'Băng', fire: 'Lửa', thunder: 'Sét' };
+const OUTFIT_ICON = { default: '⚔️', frost: '❄️', fire: '🔥', thunder: '⚡' };
 
-export function openBag(startTab = 'outfit', onClose = null) {
+function currentOutfit() {
+  try {
+    const eq = JSON.parse(localStorage.getItem('player_equipped') || '{}');
+    return eq.outfit || window.gameState?.equipped?.outfit || 'default';
+  } catch (e) { return 'default'; }
+}
+
+/** The lobby button: "🎒 Túi đồ · ⚡ Sét". Refreshes itself when the bag closes. */
+export function createBagButton(onClosed) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'bag-open-btn';
+  const paint = () => {
+    const o = currentOutfit();
+    btn.innerHTML = `🎒 Túi đồ <span class="bag-open-sub">· Đang mặc: ${OUTFIT_ICON[o] || ''} ${OUTFIT_NAME[o] || o}</span>`;
+  };
+  paint();
+  btn.onclick = () => openBag(() => { paint(); if (onClosed) onClosed(currentOutfit()); });
+  return btn;
+}
+
+export function openBag(onClose = null) {
+  if (typeof onClose === 'string') onClose = null;          // old callers passed a tab name
   document.getElementById('bag-modal')?.remove();
   const overlay = document.createElement('div');
   overlay.id = 'bag-modal';
@@ -32,41 +50,44 @@ export function openBag(startTab = 'outfit', onClose = null) {
   x.className = 'notebook-close'; x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Đóng');
   head.appendChild(x);
 
-  const tabs = document.createElement('div');
-  tabs.className = 'bag-tabs';
   const body = document.createElement('div');
   body.className = 'notebook-body bag-body';
-  panel.append(head, tabs, body);
+  const section = (title) => {
+    const h = document.createElement('div'); h.className = 'bag-section-title'; h.textContent = title;
+    const box = document.createElement('div'); box.className = 'bag-section';
+    body.append(h, box); return box;
+  };
+  const outfitBox = section('👕 Nhân vật');
+  const cardBox = section('🃏 Thẻ & lá bài');
+  const trumBox = document.createElement('div'); trumBox.className = 'bag-cardrow';
+  const examBox = document.createElement('div'); examBox.className = 'bag-cardrow';
+  cardBox.append(trumBox, examBox);
+
+  const foot = document.createElement('div');
+  foot.className = 'bag-foot';
+  const done = document.createElement('button');
+  done.type = 'button'; done.className = 'bag-done-btn'; done.textContent = '✔ Xong';
+  foot.appendChild(done);
+
+  panel.append(head, body, foot);
   document.body.appendChild(overlay);
 
+  const user = Auth.getCurrentUser ? Auth.getCurrentUser() : null;
+  Armory.renderArmory(outfitBox, user, () => {
+    try { window.updateLobbyReadyUI?.(window.gameState?.players); } catch (e) {}
+  });
+  Cards.renderTrumRow(trumBox);
+  if (user?.id) ExamWallet.renderWalletStrip(examBox, user.id);
+
+  let closed = false;
   const close = () => {
+    if (closed) return; closed = true;
     try { Armory.releasePreviews(); } catch (e) {}
     overlay.remove();
     if (onClose) onClose();
   };
   x.onclick = close;
+  done.onclick = close;
   overlay.onclick = (e) => { if (e.target === overlay) close(); };
-
-  const show = (id) => {
-    [...tabs.children].forEach(b => b.classList.toggle('active', b.dataset.tab === id));
-    try { Armory.releasePreviews(); } catch (e) {}
-    body.innerHTML = '';
-    const user = Auth.getCurrentUser ? Auth.getCurrentUser() : null;
-    if (id === 'outfit') {
-      Armory.renderArmory(body, user, () => { try { window.updateLobbyReadyUI?.(window.gameState?.players); } catch (e) {} });
-    } else if (id === 'exam') {
-      if (!user?.id) { body.innerHTML = '<p class="notebook-empty">Hãy đăng nhập để xem thẻ.</p>'; return; }
-      ExamWallet.renderWalletStrip(body, user.id);
-    } else {
-      Cards.renderCollectionInto(body);
-    }
-  };
-  TABS.forEach(t => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'bag-tab'; b.dataset.tab = t.id; b.textContent = t.label;
-    b.onclick = () => show(t.id);
-    tabs.appendChild(b);
-  });
-  show(TABS.some(t => t.id === startTab) ? startTab : 'outfit');
 }
 window.openBag = openBag;
