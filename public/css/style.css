@@ -2417,3 +2417,30 @@ body.results-over-arena #screen-results {
 }
 /* smoother title shadow for the non-pixel font */
 .game-title { text-shadow: 0 2px 0 rgba(0,0,0,.6), 0 0 14px rgba(167,139,250,.35) !important; }
+
+/* ─── Túi đồ v2: one page, sticky ✔ Xong ─────────────────────────────────── */
+#bag-modal { z-index: 9500; }
+#bag-modal .bag-panel {
+    display: flex; flex-direction: column;
+    max-height: calc(100dvh - 24px); width: min(640px, 100%);
+}
+#bag-modal .bag-body { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+.bag-section-title {
+    font-family: 'Be Vietnam Pro', sans-serif; font-weight: 900; font-size: 15px;
+    color: #fde047; margin: 6px 0 8px; padding-bottom: 4px;
+    border-bottom: 1px solid rgba(253,224,71,.35);
+}
+.bag-section { margin-bottom: 14px; }
+.bag-cardrow { margin-bottom: 14px; }
+.bag-foot { padding: 10px 14px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.1); }
+.bag-done-btn {
+    width: 100%; padding: 13px; border-radius: 10px; cursor: pointer;
+    border: 2px solid #34d399; background: linear-gradient(135deg, #06d6a0, #059669); color: #fff;
+    font-family: 'Be Vietnam Pro', sans-serif; font-weight: 900; font-size: 16px; letter-spacing: 1px;
+}
+.bag-open-sub { font-weight: 700; font-size: 13px; opacity: .9; }
+/* bag: outfits 2×2, smaller 3D views and text */
+#bag-modal .armory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+#bag-modal .armory-card { padding: 8px !important; font-size: 11px; }
+#bag-modal .armory-card-3d { height: 150px !important; }
+#bag-modal .armory-consolidated-wrap { padding: 0 !important; background: none !important; border: none !important; box-shadow: none !important; }

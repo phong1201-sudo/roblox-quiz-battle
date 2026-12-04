@@ -277,7 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (btn) btn.addEventListener('click', () => {
             if (!Auth.getCurrentUser()) { Auth.showAuthModal(); return; }
             // Menu: the whole bag; results of the special boss: straight to its cards
-            import('./ui/bag.js').then(m => m.openBag(id === 'btn-cards' ? 'outfit' : 'cards'));
+            import('./ui/bag.js').then(m => m.openBag());
         });
     });
 

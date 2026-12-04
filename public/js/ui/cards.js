@@ -11,9 +11,9 @@
 import * as Auth from '../auth.js';
 
 const TIER_STYLE = {
-  be:   { label: 'TRÙM BÉ' },
-  nho:  { label: 'TRÙM NHỠ' },
-  cuoi: { label: 'TRÙM CUỐI' },
+  be:   { label: 'TRÙM BÉ', minutes: 10 },
+  nho:  { label: 'TRÙM NHỠ', minutes: 20 },
+  cuoi: { label: 'TRÙM CUỐI', minutes: 30 },
 };
 const CARD_IMAGE = {
   be:   '/assets/cards/trum_be.webp',
@@ -154,6 +154,66 @@ export async function renderCollectionInto(body) {
     body.innerHTML = '';
     body.appendChild(el('p', 'notebook-empty', 'Không mở được bộ sưu tập, em thử lại sau nhé.'));
   }
+}
+
+/**
+ * One row of the three Lá bài Trùm (be / nho / cuoi) with how many unused cards
+ * of each the child has — same look as the Luyện thi card row. "Dùng" (two
+ * taps) uses the oldest unused card of that kind.
+ */
+export async function renderTrumRow(container) {
+  const userId = currentUserId();
+  container.innerHTML = '';
+  if (!userId) { container.appendChild(el('p', 'notebook-empty', 'Hãy đăng nhập để giữ lá bài của em.')); return; }
+  let cards = [];
+  try {
+    const data = await (await fetch(`/api/cards/${userId}`)).json();
+    if (!data.ok) throw new Error(data.error);
+    cards = data.cards || [];
+  } catch (e) {
+    container.appendChild(el('p', 'notebook-empty', 'Không tải được lá bài, em thử lại sau nhé.'));
+    return;
+  }
+  const unused = cards.filter(c => !c.usedAt).sort((a, b) => String(a.wonAt).localeCompare(String(b.wonAt)));
+  const minutes = unused.reduce((m, c) => m + (c.minutes || 0), 0);
+  container.appendChild(el('div', 'examw-total', `Lá bài Trùm · tổng ${minutes} phút`));
+  const grid = el('div', 'lbt-grid examw-grid');
+  ['cuoi', 'nho', 'be'].forEach((tier) => {
+    const mine = unused.filter(c => c.tier === tier);
+    const cell = el('div', 'lbt-cell examw-cell');
+    if (!mine.length) cell.classList.add('examw-empty');
+    const sample = mine[0] || { tier, minutes: TIER_STYLE[tier]?.minutes || 0 };
+    cell.appendChild(renderCard(sample, { compact: true }));
+    cell.appendChild(el('div', 'lbt-caption', `${TIER_STYLE[tier]?.label || tier} × ${mine.length}`));
+    const label = `Dùng ${sample.minutes || TIER_STYLE[tier]?.minutes || ''}'`;
+    const btn = el('button', 'lbt-btn examw-use-btn', label);
+    btn.type = 'button';
+    btn.disabled = !mine.length;
+    let armed = false;
+    btn.onclick = async () => {
+      if (!armed) {
+        armed = true;
+        btn.textContent = 'Bố mẹ đã xem? Bấm lần nữa';
+        btn.classList.add('lbt-btn-warn');
+        setTimeout(() => {
+          if (!btn.isConnected || btn.disabled) return;
+          armed = false; btn.textContent = label; btn.classList.remove('lbt-btn-warn');
+        }, 4000);
+        return;
+      }
+      btn.disabled = true;
+      try {
+        await fetch('/api/cards/use', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId, cardId: mine[0].id }),
+        });
+      } catch (e) { /* keep it */ }
+      renderTrumRow(container);
+    };
+    cell.appendChild(btn);
+    grid.appendChild(cell);
+  });
+  container.appendChild(grid);
 }
 
 export async function openCardCollection() {

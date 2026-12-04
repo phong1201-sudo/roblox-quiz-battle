@@ -11,6 +11,7 @@ import * as Notebook from './notebook.js';
 import * as Cards from './cards.js';
 import * as ExamWallet from './examWallet.js';
 import * as EndScreen from './endScreen.js';
+import { createBagButton } from './bag.js';
 // THREE is available as a global from the CDN script tag
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1350,17 +1351,17 @@ function _buildStudentLobby(container, gameState) {
     wrap.appendChild(roomSection);
   }
 
-  // ── Consolidated Armory: Kho Trang Phục Nguyên Tố ───────────────────────
+  // ── 🎒 Túi đồ: the one place to pick the character and see cards ─────────
+  // (the outfit picker used to sit here inline AND in the bag; now only the bag)
   const armoryContainer = document.createElement('div');
   armoryContainer.id = 'armory-section-wrap';
   wrap.appendChild(armoryContainer);
-
-  Armory.renderArmory(armoryContainer, user, (newOutfit) => {
+  armoryContainer.appendChild(createBagButton(() => {
     _syncEquippedState();
     if (typeof window.updateLobbyReadyUI === 'function') {
       window.updateLobbyReadyUI(window.gameState?.players);
     }
-  });
+  }));
 
   // ── 4. Ready & Battle Control Center (For BOTH Players) ──────────────────
   if (gameState.isSinglePlayer) {
