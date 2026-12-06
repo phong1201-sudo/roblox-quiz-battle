@@ -853,7 +853,7 @@ export function executeCombatTurn(ev, onDone) {
             Boss.setBossPose('idle');
             resetCameraToDefault(300, doneWrapper);
           }, 450);
-        }, () => {});
+        }, () => {}, { playerObject: victim?._rig ? victim._rig.root : victim?.group, playerHeight: 3.2, playerPos: victim?.group?.position });
       }, 400);
       return;
     } else if (ev.attackerId === 'boss' || ev.victimId) {
@@ -889,7 +889,10 @@ export function executeCombatTurn(ev, onDone) {
             Boss.setBossPose('idle');
             resetCameraToDefault(300, doneWrapper);
           }, 450);
-        }, () => {}, { playerObject: victimObj, playerHeight: 3.2, playerPos: victimObj?.position });
+        // Target the victim's WORLD position (its group), not the rig root
+        // inside it, whose local position is ~0 — the boss jumped to the arena
+        // centre instead of the player in team mode.
+        }, () => {}, { playerObject: victimObj, playerHeight: 3.2, playerPos: victim?.group?.position });
       }, 500);
       return;
     }

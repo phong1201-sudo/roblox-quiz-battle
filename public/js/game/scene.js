@@ -180,7 +180,13 @@ export function getActivePlayerOutfit() {
   return 'default';
 }
 
+// Multiplayer fires BOTH 'match_initialized' and 'game_started', so startGame
+// can run twice at once. Each call gets a generation number; a call that is
+// overtaken by a newer one throws away the fighters it loaded instead of
+// leaving them in the scene (that was the "two bosses / four fighters" bug).
+let _startGen = 0;
 export async function startGame(gameState) {
+  const myGen = ++_startGen;
   window.gameScene = scene;
   currentGameState = gameState;
   gameMode = gameState.mode || 'team_vs_boss';
@@ -298,11 +304,19 @@ export async function startGame(gameState) {
     if (oldBoss && scene.children.includes(oldBoss)) scene.remove(oldBoss);
   }
 
+  let loaded = [];
   try {
-    await Promise.all(loadTasks);
+    loaded = await Promise.all(loadTasks);
     console.log('[scene] Pre-battle gate: All 3D fighter assets mounted successfully!');
   } catch (err) {
     console.error('[scene] Pre-battle gate loading error:', err);
+  }
+  if (myGen !== _startGen) {
+    // A newer startGame took over while we were loading: drop our fighters.
+    for (const inst of loaded) {
+      if (inst && inst.group && inst !== player1Instance && inst !== player2Instance) scene.remove(inst.group);
+    }
+    return;
   }
 
   // Position boss & setup boss HUD
@@ -312,11 +326,9 @@ export async function startGame(gameState) {
       // Boss positioned at (5.0, 0, 0) and scaled 2.0x in Team vs Boss
       const bossPos = (isTeam && p2Data) ? new THREE.Vector3(5.0, 0, 0) : BOSS_HOME;
       bossObj.position.copy(bossPos);
-      if (isTeam && p2Data) {
-        bossObj.scale.set(2.0, 2.0, 2.0);
-      } else {
-        bossObj.scale.set(1.0, 1.0, 1.0);
-      }
+      // The rigged bosses are already built twice a player's height: no extra
+      // 2x in team mode (it made the boss ~4x a player and clipped the frame).
+      bossObj.scale.set(1.0, 1.0, 1.0);
       if (!scene.children.includes(bossObj)) scene.add(bossObj);
     }
 
