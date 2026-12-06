@@ -549,8 +549,8 @@ function loadRiggedSource(outfit) {
   }
   // No Draco on these GLBs (doc section 0), so no DRACOLoader needed here.
   p = Promise.all([
-    loader.loadAsync(`/assets/characters3d/${outfit}.glb?v=3`),
-    fetch(`/assets/characters3d/${outfit}.rig.json?v=3`).then(r => r.json()),
+    loader.loadAsync(`/assets/characters3d/${outfit}.glb?v=4`),
+    fetch(`/assets/characters3d/${outfit}.rig.json?v=4`).then(r => r.json()),
   ]).then(([gltf, rigJson]) => ({ scene: gltf.scene, rigJson }));
   riggedSourceCache.set(outfit, p);
   return p;
@@ -560,14 +560,14 @@ function loadRiggedSource(outfit) {
 // at rig rest pose, from docs/AG_NHAN_VAT_3D.md section 0. Used with aim()
 // to point the arm/weapon at a world-space direction for a pose.
 const REST_DIR = {
-  frost:   { armJoint: 'armR', arm: [-0.22, -0.15, 0], weapon: [0.095, 0.55, 0] },
-  // doc AG_DON_DANH_V2.md section 2a: weapon rest re-measured from the model
-  // ([-0.43,0.36,0] was the old approximation); armR now has its own rest
-  // direction too, for the new idle stance.
-  // Child's redraw (art-src/drawings/fire_v2.png): hammer held upright in one
-  // hand, arm out to the side — the rest pose already IS the idle stance.
-  fire:    { armJoint: 'armL', arm: [0.18, -0.13, 0], weapon: [0, 1, 0] },
-  thunder: { armJoint: 'armL', arm: [0.13, -0.24, 0], weapon: [0.30, 0.31, 0] },
+  // v3 models (2026-12-06, child's re-generated drawings): rest directions
+  // measured on the front/side views of the decimated GLBs.
+  // ❄️ staff now in armL (viewer's right) — v2 held it in armR.
+  frost:   { armJoint: 'armL', arm: [0.18, -0.15, 0], weapon: [0.07, 1, 0.18] },
+  // 🔥 hammer held upright in armL; the rest pose IS the idle stance.
+  fire:    { armJoint: 'armL', arm: [0.2, -0.11, 0], weapon: [0, 1, 0] },
+  // ⚡ katana in armL, blade forward (+Z) and up.
+  thunder: { armJoint: 'armL', arm: [0.15, -0.14, 0], weapon: [0.17, 1, 0.79] },
   // Default hero (single model, rigged like the others): sword held low in
   // armR (viewer's left), blade pointing forward across the body.
   default: { armJoint: 'armR', arm: [-0.09, -0.3, 0.04], weapon: [0.6, -0.14, 0.4] },
@@ -605,16 +605,16 @@ function getPoseDefs() {
 
   const defs = {};
 
-  // ❄️ Frost — one-hand staff, ported verbatim from the approved prototype
-  // (art-src/prototypes/frost_cast_proof.html), which is the "mẫu chuẩn".
+  // ❄️ Frost — one-hand staff in armL (v3), the approved cast mirrored from
+  // the v2 right-hand version (art-src/prototypes/frost_cast_proof.html).
   {
     const { arm, weapon } = REST_DIR.frost;
-    const qUp = aim(arm, [0.15, 1, 0.35]);
-    const qFwd = aim(arm, [0.05, 0.12, 1]);
+    const qUp = aim(arm, [-0.15, 1, 0.35]);
+    const qFwd = aim(arm, [-0.05, 0.12, 1]);
     defs.frost = {
       idle: {},
-      raise: { armR: qUp, weapon: local(qUp, weapon, [0, 1, 0.1]), torso: E(-0.08, -0.15, 0), head: E(-0.1, 0, 0), armL: E(-0.3, 0, 0.2) },
-      cast: { armR: qFwd, weapon: local(qFwd, weapon, [0, 0.25, 1]), torso: E(0.12, 0.2, 0), head: E(0.05, 0.1, 0), armL: E(0.4, 0, 0.35), legR: E(-0.25, 0, 0), legL: E(0.2, 0, 0), $offset: V(0, -0.02, 0.04) },
+      raise: { armL: qUp, weapon: local(qUp, weapon, [0, 1, 0.1]), torso: E(-0.08, 0.15, 0), head: E(-0.1, 0, 0), armR: E(-0.3, 0, -0.2) },
+      cast: { armL: qFwd, weapon: local(qFwd, weapon, [0, 0.25, 1]), torso: E(0.12, -0.2, 0), head: E(0.05, -0.1, 0), armR: E(0.4, 0, -0.35), legL: E(-0.25, 0, 0), legR: E(0.2, 0, 0), $offset: V(0, -0.02, 0.04) },
       hit: HIT, dodge: DODGE, unarmed: UNARMED,
     };
   }
@@ -779,11 +779,11 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
       // absolute-model-space point re-based into the weapon joint's local
       // space by subtracting the weapon part's own pivot.
       const weaponPivot = new THREE.Vector3(...(rigJson.parts.find(p => p.name === 'weapon')?.pivot || [0, 0, 0]));
-      const orbLocal = new THREE.Vector3(-0.25, 1.0, 0).sub(weaponPivot);
+      const orbLocal = new THREE.Vector3(...(rigJson.orb || [-0.25, 1.0, 0])).sub(weaponPivot);
       const start = performance.now();
       const grow = () => {
         const k = Math.min(1, (performance.now() - start) / 150);
-        const wj = r.joints.weapon || r.joints.armR;
+        const wj = r.joints.weapon || r.joints[REST_DIR.frost.armJoint];
         wj.updateMatrixWorld(true);
         const from = wj.localToWorld(orbLocal.clone());
         fx.set(from, bossHeadPos().add(new THREE.Vector3(0, -0.6, 0)), k);
@@ -794,7 +794,7 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
         const holdStart = performance.now();
         const step = () => {
           const el = performance.now() - holdStart;
-          const wj = r.joints.weapon || r.joints.armR;
+          const wj = r.joints.weapon || r.joints[REST_DIR.frost.armJoint];
           wj.updateMatrixWorld(true);
           const from = wj.localToWorld(orbLocal.clone());
           if (el < ATTACK.holdMs) {
