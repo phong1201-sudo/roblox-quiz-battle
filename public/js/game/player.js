@@ -295,7 +295,7 @@ export async function createPlayerInstance(scene, outfit = 'default', homePos = 
   if (RIGGED_OUTFITS.includes(activeOutfit)) {
     // Face the boss but turned 35° towards the camera so the drawing reads
     // clearly (doc section 1.1). Mirrored for the player on the right (P2).
-    const towardCamera = homePos.x <= -4.0 ? -0.6 : 0.6;
+    const towardCamera = Math.sin(facingY) >= 0 ? -0.6 : 0.6;   // by facing, not position: both 2 vs Boss players stand left
     const riggedInst = await createRiggedPlayerInstance(scene, activeOutfit, homePos, facingY + towardCamera);
     return riggedInst;
   }
@@ -740,7 +740,7 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
   };
   // "Straight at the boss" facing, before the 35°-towards-camera tilt added
   // in createPlayerInstance (doc section 1.5: only Sét re-faces mid-leap).
-  const towardCameraTilt = homePos.x <= -4.0 ? -0.6 : 0.6;
+  const towardCameraTilt = Math.sin(facingY) >= 0 ? -0.6 : 0.6;   // facing +x (towards the boss) -> tilted by -0.6
   const straightFacingY = facingY - towardCameraTilt;
   // One guarded tween helper for every leap/strike step below, so a missing
   // TWEEN library (shouldn't happen — it's loaded on every page) degrades to

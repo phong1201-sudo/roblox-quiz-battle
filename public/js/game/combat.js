@@ -765,20 +765,28 @@ function executeTeamRound(ev, doneWrapper) {
     if (pending === 0) { resetCameraToDefault(300, doneWrapper); return; }
 
     Boss.setBossPose('angry');
-    Boss.playBossRetreat?.();
+    // The counter starts only once BOTH the players' missed swings and the
+    // boss's step back (and return) are over — otherwise two tweens fight over
+    // the boss's position.
+    let swingsDone = false, retreatDone = !Boss.playBossRetreat, countered = false;
+    const maybeCounter = () => {
+      if (countered || !swingsDone || !retreatDone) return;
+      countered = true;
+      afterMissed();
+    };
+    Boss.playBossRetreat?.(() => { retreatDone = true; maybeCounter(); });
+    const swingDone = () => { pending--; if (pending <= 0) { swingsDone = true; maybeCounter(); } };
 
     entries.forEach(({ v, inst }) => {
-      if (!inst.playSlash) { pending--; if (pending <= 0) afterMissed(); return; }
+      if (!inst.playSlash) { swingDone(); return; }
       inst.playSlash({
+        flinchBoss: false,
         onHit: () => {
           try { Audio.playBlip?.(); } catch (e) {}
           const pos = inst.group.position;
           Effects.spawnDamageNumber(new THREE.Vector3(pos.x, pos.y + 2.0, pos.z), 'HỤT!', '#94a3b8', 32);
         },
-        onDone: () => {
-          pending--;
-          if (pending <= 0) afterMissed();
-        },
+        onDone: swingDone,
       });
     });
 

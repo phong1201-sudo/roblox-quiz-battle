@@ -1401,20 +1401,27 @@ export function playBossAttack(element, onPeak, onComplete, opts = {}) {
  * once (doc AG_DANH_CUNG_LUC.md §2b). Own position override, independent of
  * playBossAttack/playBossDoubleAttack's.
  */
-export function playBossRetreat(onDone) {
+export function playBossRetreat(onDone, { delayMs = 250, holdMs = 900 } = {}) {
   if (!bossGroup) { if (onDone) onDone(); return; }
-  setBossPositionOverride(true);
-  const home = { x: BOSS_HOME.x, y: BOSS_HOME.y, z: BOSS_HOME.z };
-  new TWEEN.Tween(bossGroup.position).to({ x: BOSS_HOME.x + 1.5 }, 250)
-    .easing(TWEEN.Easing.Quadratic.Out)
-    .onComplete(() => {
-      new TWEEN.Tween(bossGroup.position).to(home, 250)
-        .easing(TWEEN.Easing.Quadratic.In)
-        .onComplete(() => {
-          setBossPositionOverride(false);
-          if (onDone) onDone();
-        }).start();
-    }).start();
+  // Step back just before the players' blows land and stay out of reach until
+  // they have swung (thunder hits at ~450 ms, fire/frost a little later),
+  // otherwise the boss is already home again and seems to take the hits.
+  setTimeout(() => {
+    setBossPositionOverride(true);
+    const home = { x: BOSS_HOME.x, y: BOSS_HOME.y, z: BOSS_HOME.z };
+    new TWEEN.Tween(bossGroup.position).to({ x: BOSS_HOME.x + 1.8 }, 220)
+      .easing(TWEEN.Easing.Quadratic.Out)
+      .onComplete(() => {
+        setTimeout(() => {
+          new TWEEN.Tween(bossGroup.position).to(home, 280)
+            .easing(TWEEN.Easing.Quadratic.InOut)
+            .onComplete(() => {
+              setBossPositionOverride(false);
+              if (onDone) onDone();
+            }).start();
+        }, holdMs);
+      }).start();
+  }, delayMs);
 }
 
 /**
