@@ -119,6 +119,43 @@ export function buildRig(modelScene, rig, targetHeight = 3.2) {
     meshes[p.name] = m;
   });
 
+  // "solid": a paper-thin piece from the 3D pipeline (fire's hammer head came out
+  // as a flat sign) is swapped for a real block: its own triangles are hidden and
+  // a box with the drawing baked onto it (image) takes their place, with darker
+  // iron bands on the ends so it reads as a hammer.
+  for (const p of parts) {
+    const sd = p.solid;
+    if (!sd || !joints[p.name]) continue;
+    if (meshes[p.name]) meshes[p.name].visible = false;
+    const [sx, sy, sz] = sd.size;          // model axes; the long axis carries the drawing
+    const tex = new THREE.TextureLoader().load(sd.image);
+    if (src.material?.map) tex.encoding = src.material.map.encoding;
+    tex.anisotropy = 4;
+    const face = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, metalness: 0.05 });
+    const iron = new THREE.MeshStandardMaterial({ color: new THREE.Color(sd.endColor || '#3b2f2f'), roughness: 0.45, metalness: 0.6 });
+    const cap = new THREE.MeshStandardMaterial({ color: new THREE.Color(sd.capColor || '#b91c1c'), roughness: 0.6 });
+    const alongZ = sz >= sx;               // striking faces at the ends of the long axis
+    const g = new THREE.Group();
+    g.name = 'solid_' + p.name;
+    // BoxGeometry face order: +x, -x, +y, -y, +z, -z
+    const mats = alongZ ? [face, face, cap, cap, iron, iron] : [iron, iron, cap, cap, face, face];
+    const block = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mats);
+    block.castShadow = true;
+    g.add(block);
+    const band = sd.band ?? 0.03;
+    if (band > 0) {
+      for (const side of [-1, 1]) {
+        const b = alongZ
+          ? new THREE.Mesh(new THREE.BoxGeometry(sx * 1.08, sy * 1.08, band), iron)
+          : new THREE.Mesh(new THREE.BoxGeometry(band, sy * 1.08, sz * 1.08), iron);
+        if (alongZ) b.position.z = side * (sz / 2 - band / 2); else b.position.x = side * (sx / 2 - band / 2);
+        g.add(b);
+      }
+    }
+    g.position.fromArray(sd.center).sub(pivotOf[p.name]);
+    joints[p.name].add(g);
+  }
+
   const rest = {};
   for (const [n, j] of Object.entries(joints)) rest[n] = { q: j.quaternion.clone(), p: j.position.clone() };
   return { root, joints, parts: meshes, rest, height: targetHeight, hasWeapon: !!meshes.weapon };

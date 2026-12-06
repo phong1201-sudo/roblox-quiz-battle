@@ -348,10 +348,10 @@ class RoomManager {
       if (socketId && room.hostId !== socketId) {
         throw new Error('Cài đặt do Chủ phòng quyết định! Bạn không có quyền thay đổi độ khó.');
       }
-      const map = { 'easy': 'easy', '20': 'easy', 'medium': 'medium', '30': 'medium', 'hard': 'hard', '50': 'hard' };
+      const map = { 'easy': 'easy', '20': 'easy', 'medium': 'medium', '30': 'medium', 'hard': 'hard', '50': 'hard', 'exam': 'exam' };
       const diff = map[String(difficulty).toLowerCase()] || 'hard';
       room.difficulty = diff;
-      const countMap = { easy: 20, medium: 30, hard: 50 };
+      const countMap = { easy: 20, medium: 30, hard: 50, exam: 50 };
       room.totalHp = countMap[diff] || 50;
       room.bossHp = room.totalHp;
       return diff;

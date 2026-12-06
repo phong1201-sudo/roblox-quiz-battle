@@ -403,7 +403,7 @@ function loadRiggedPreviewModel(key) {
     const generation = VIEW.generation;
     Promise.all([
       new Promise((res, rej) => loader.load(`/assets/characters3d/${key}.glb?v=4`, res, undefined, rej)),
-      fetch(`/assets/characters3d/${key}.rig.json?v=4`).then(r => r.json()),
+      fetch(`/assets/characters3d/${key}.rig.json?v=6`).then(r => r.json()),
     ]).then(([gltf, rigJson]) => {
       if (generation !== VIEW.generation || !VIEW.scene) {
         disposeObject3D(gltf.scene);

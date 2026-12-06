@@ -13,6 +13,7 @@ import * as Notebook from './ui/notebook.js';
 import * as Cards from './ui/cards.js';
 import * as EndScreen from './ui/endScreen.js';
 import * as ExamLobby from './ui/examLobby.js';
+import * as ExamWallet from './ui/examWallet.js';
 
 // ─── Track whether Three.js scene has been initialised yet ───────────────────
 let sceneReady = false;
@@ -209,20 +210,37 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('mode-card-practice')?.classList.toggle('active-last', last === 'practice');
         document.getElementById('mode-card-exam')?.classList.toggle('active-last', last === 'exam');
     }
+    // Both modes now open the same menu (Chơi đơn / Chơi nhiều người / Sổ / Túi đồ);
+    // window.__playMode decides where "Chơi đơn" goes and what a new room plays.
+    function setPlayMode(mode) {
+        window.__playMode = mode;
+        const t = document.querySelector('#screen-menu .game-title');
+        const sub = document.querySelector('#screen-menu .game-subtitle');
+        if (t) t.textContent = mode === 'exam' ? '🎯 LUYỆN THI' : 'ROBLOX VS MONSTER';
+        if (sub) sub.textContent = mode === 'exam'
+            ? '4 bộ đề 50 câu · PERFECT đổi phút chơi điện thoại'
+            : 'Đấu Trí Voxel & Đại Chiến Quái Vật';
+    }
+    window.setPlayMode = setPlayMode;
+    function openExamSingle() {
+        showScreen('exam-lobby');
+        ExamLobby.openExamLobby((boss) => {
+            if (lobby.startExamMatch) lobby.startExamMatch(boss);
+        });
+    }
     document.getElementById('mode-card-practice')?.addEventListener('click', () => {
         try { localStorage.setItem(LAST_MODE_KEY, 'practice'); } catch(e) {}
+        setPlayMode('practice');
         showScreen('menu');
     });
     document.getElementById('mode-card-exam')?.addEventListener('click', () => {
         if (!Auth.getCurrentUser()) { Auth.showAuthModal(); return; }
         try { localStorage.setItem(LAST_MODE_KEY, 'exam'); } catch(e) {}
-        showScreen('exam-lobby');
-        ExamLobby.openExamLobby((boss) => {
-            if (lobby.startExamMatch) lobby.startExamMatch(boss);
-        });
+        setPlayMode('exam');
+        showScreen('menu');
     });
     document.getElementById('btn-menu-back-mode')?.addEventListener('click', () => showScreen('mode-choice'));
-    document.getElementById('btn-exam-back')?.addEventListener('click', () => showScreen('mode-choice'));
+    document.getElementById('btn-exam-back')?.addEventListener('click', () => showScreen('menu'));
 
     // ── Primary Navigation: Single Player vs Multiplayer Hub ────────────────
     const btnModeSingle = document.getElementById('btn-mode-single');
@@ -230,6 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btnModeSingle.addEventListener('click', () => {
             const user = Auth.getCurrentUser();
             if (!user) { Auth.showAuthModal(); return; }
+            if (window.__playMode === 'exam') { openExamSingle(); return; }
 
             const myColor = document.getElementById('player-color')?.value || '#ff6b35';
             window.gameState = makeGameState({
@@ -450,6 +469,9 @@ document.addEventListener('DOMContentLoaded', () => {
             // Special boss: reveal the phone-time card this player won (after the Perfect clip)
             const myCard = data.cardGrants?.find(g => g.playerId === socket.id);
             if (myCard?.card) EndScreen.afterIntro(() => Cards.showCardReveal(myCard.card), 1600);
+            // Luyện thi multi: the exam wallet's "+10 phút" reveal, like single-player exam
+            const myExam = data.examGrants?.find(g => g.playerId === socket.id);
+            if (myExam?.gained > 0) EndScreen.afterIntro(() => ExamWallet.showWalletReveal(myExam.gained, myExam.newTier), 1600);
         };
 
         // Show results / rewards only after the last combat animation has finished
