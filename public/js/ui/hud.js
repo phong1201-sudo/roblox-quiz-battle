@@ -40,7 +40,7 @@ export function setKnockedOut(on) {
   if (_knockedOut && !banner) {
     banner = document.createElement('div');
     banner.id = 'ko-banner';
-    banner.textContent = '💤 Đã gục – xem đồng đội chiến đấu';
+    banner.textContent = '💤 Oẳng rồi – xem đồng đội chiến đấu';
     banner.style.cssText = [
       'position:fixed', 'left:50%', 'top:calc(env(safe-area-inset-top,0px) + 64px)',
       'transform:translateX(-50%)', 'z-index:60', 'pointer-events:none',

@@ -696,7 +696,7 @@ export function executeCombatTurn(ev, onDone) {
     knockOutFighter(fallen);
     const isMe = !!ev.playerId && ev.playerId === hud.getMyId?.();
     if (isMe) hud.setKnockedOut?.(true);
-    VFX.showCombatFloatingBanner(isMe ? 'BẠN ĐÃ GỤC!' : (`${fallen?.name || 'ĐỒNG ĐỘI'} ĐÃ GỤC!`), '#94a3b8');
+    VFX.showCombatFloatingBanner(isMe ? 'BẠN OẲNG RỒI!' : (`${fallen?.name || 'ĐỒNG ĐỘI'} OẲNG RỒI!`), '#94a3b8');
     if (ev.bossHalved && Effects.spawnDamageNumber) {
       const bossObj = Boss.getBossObject?.();
       if (bossObj?.position) {
