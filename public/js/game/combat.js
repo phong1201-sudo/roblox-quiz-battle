@@ -928,6 +928,7 @@ export function executeCombatTurn(ev, onDone) {
 
       attacker.playSlash({
         ...duelSlashTargets(attacker, victim),
+        victim,
         flinchBoss: false,
         onHit: () => {
           try { Audio.playSlash?.(); } catch (e) {}
@@ -989,6 +990,7 @@ export function executeCombatTurn(ev, onDone) {
         setTimeout(showDodge, 380);
         striker.playSlash({
           ...duelSlashTargets(striker, target),
+          victim: target,
           flinchBoss: false,
           onHit: () => { try { Audio.playSlash?.(); } catch (e) {} },
           onDone: () => { resetCameraToDefault(300, doneWrapper); },

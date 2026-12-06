@@ -756,7 +756,17 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
     }
   };
 
-  const playSlash = ({ onHit, onDone, isMilestone, setTimeScale } = {}) => {
+  // Who the attack is aimed at: the boss, or in 1 vs 1 the opponent (`victim`
+  // instance passed to playSlash). The slashes used to always aim at the boss's
+  // spot, so in a duel the player on the right leapt away from the opponent.
+  let _victim = null;
+  const tgtFeet = () => (_victim && _victim.group) ? _victim.group.position.clone() : bossFeetPos();
+  const tgtHead = () => tgtFeet().add(new THREE.Vector3(0, _victim ? 2.2 : 3.0, 0));
+  const tgtRoot = () => _victim ? (_victim._rig ? _victim._rig.root : _victim.group) : (getBossRigRoot && getBossRigRoot());
+  const tgtHeight = () => (_victim ? 3.2 : 6.4);
+
+  const playSlash = ({ onHit, onDone, isMilestone, setTimeScale, victim = null } = {}) => {
+    _victim = victim || null;
     const weaponless = hasOutfit && !hasWeapon;
     if (weaponless || !ATTACK) {
       setPose('unarmed');
@@ -787,7 +797,7 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
         const wj = r.joints.weapon || r.joints[REST_DIR.frost.armJoint];
         wj.updateMatrixWorld(true);
         const from = wj.localToWorld(orbLocal.clone());
-        fx.set(from, bossHeadPos().add(new THREE.Vector3(0, -0.6, 0)), k);
+        fx.set(from, tgtHead().add(new THREE.Vector3(0, -0.6, 0)), k);
         if (k < 1) requestAnimationFrame(grow); else holdBeam();
       };
       const holdBeam = () => {
@@ -799,13 +809,13 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
           wj.updateMatrixWorld(true);
           const from = wj.localToWorld(orbLocal.clone());
           if (el < ATTACK.holdMs) {
-            fx.set(from, bossHeadPos().add(new THREE.Vector3(0, -0.6, 0)), 1);
+            fx.set(from, tgtHead().add(new THREE.Vector3(0, -0.6, 0)), 1);
             requestAnimationFrame(step);
           } else {
             const fadeStart = performance.now();
             const fade = () => {
               const fk = 1 - Math.min(1, (performance.now() - fadeStart) / 120);
-              fx.set(from, bossHeadPos().add(new THREE.Vector3(0, -0.6, 0)), fk);
+              fx.set(from, tgtHead().add(new THREE.Vector3(0, -0.6, 0)), fk);
               if (fk > 0) requestAnimationFrame(fade); else { fx.dispose(); finish(); }
             };
             fade();
@@ -828,10 +838,13 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
   // handleCorrectAnswer leap (same relative offsets from homePos so a
   // mirrored teammate on the other side leaps the right way).
   const thunderSlash = ({ onHit, onDone, isMilestone, setTimeScale, plain = false }) => {
-    const bossPos = bossFeetPos();
+    const bossPos = tgtFeet();
     const dir = Math.sign(bossPos.x - homePos.x) || 1;
-    const apex = { x: homePos.x + dir * 6.0, y: 3.8, z: homePos.z };
-    const strike = { x: homePos.x + dir * 7.7, y: 0.8, z: homePos.z };
+    // Same leap as before against the boss (9.3 away: apex 6.0, strike 7.7),
+    // scaled to the real distance so it also lands on a duel opponent.
+    const dist = Math.max(3, Math.abs(bossPos.x - homePos.x));
+    const apex = { x: homePos.x + dir * dist * 0.645, y: 3.8, z: _victim ? (homePos.z + bossPos.z) / 2 : homePos.z };
+    const strike = { x: homePos.x + dir * (dist - 1.6), y: 0.8, z: _victim ? bossPos.z : homePos.z };
     const leapMs = isMilestone ? 2800 : 450;
 
     group.rotation.y = straightFacingY;
@@ -845,12 +858,12 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
       setPose('chop');
       // Default hero: same leap-slash, no element effect ("không có hiệu ứng")
       if (!plain) {
-        Effects.spawnSkyThunderbolt?.(bossHeadPos());
+        Effects.spawnSkyThunderbolt?.(tgtHead());
         Effects.screenFlash?.('#ffffff', 0.18);
       }
       if (onHit) onHit();
       setTimeout(() => {
-        if (!plain) Effects.spawnSkyThunderbolt?.(bossHeadPos());
+        if (!plain) Effects.spawnSkyThunderbolt?.(tgtHead());
         tweenGroupTo(strike, 150, false, goBack);
       }, 130);
     };
@@ -870,7 +883,7 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
   // front (not the boss), fire catches at the impact point, then the ground
   // fire-wave travels from there to the boss feet (reusing spawnBossFireWave).
   const fireSlash = ({ onHit, onDone }) => {
-    const bossPos = bossFeetPos();
+    const bossPos = tgtFeet();
     const dir = Math.sign(bossPos.x - homePos.x) || 1;
     const hopX = homePos.x + dir * 1.0;
     const apex = { x: hopX, y: 3.0, z: homePos.z };
@@ -887,12 +900,12 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
       // (doc section 2b.3's "ngọn lửa bùng lên tại chỗ búa chạm").
       const impactPos = group.position.clone();
       Effects.triggerShake(0.3, 0.25);
-      const bossFeet = bossFeetPos();
+      const bossFeet = tgtFeet();
       Effects.spawnBossFireWave?.(impactPos, bossFeet, () => {
         if (onHit) onHit();
         setPose('dodge');
         leapArcBack(450, 1.2, () => { setPose('idle'); setTimeout(() => { if (onDone) onDone(); }, blendDur * 1000); });
-      }, getBossRigRoot && getBossRigRoot(), 6.4);
+      }, tgtRoot(), tgtHeight());
     };
 
     tweenGroupTo(apex, 400, true, slam);
