@@ -1,0 +1,5 @@
+# Nội dung thật (trích SGK, tài liệu của cô, tác phẩm còn bản quyền) KHÔNG đưa lên repo công khai.
+# Chỉ bộ mẫu kỹ thuật trong content/_mau/ được commit.
+content/*/
+!content/_mau/
+*.docx

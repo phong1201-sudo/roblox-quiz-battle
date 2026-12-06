@@ -63,7 +63,7 @@ Lược đồ chung: `01_KIEN_TRUC.md` §3. Nhiệm vụ G01:
 - HTML + JS module thuần, không framework, không build. Chạy độc lập bằng server tĩnh của `ngu-van/` (giữ tiền tố `/ngu-van/` để ghép vào sảnh không phải sửa đường dẫn).
 - Tiến trình lưu `localStorage` (bọc try/catch) trong giai đoạn thử. Tài khoản, Sổ ghi nhớ của sảnh: đợt ghép.
 - Hình ở `web/assets/g01/`, vị trí điểm chạm (theo % khung tranh) và tên tệp hình ở `web/g01/theme.js`. Đồ vật thứ k trong tranh ↔ `trang[k]`. Đổi tranh không đổi dữ liệu hay luật.
-- Chưa có tranh của Cương: dùng khung CSS + emoji.
+- Nhân vật thám tử: `web/assets/g01/tham-tu.webp` (640×1040, ~50 KB). Căn phòng chưa có tranh: khung CSS + emoji.
 
 ## 6. Skill (AG đọc, không cài plugin)
 
