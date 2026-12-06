@@ -1395,6 +1395,184 @@ export function playBossAttack(element, onPeak, onComplete, opts = {}) {
   }, 300);
 }
 
+/**
+ * Boss sidesteps back ~1.5 units on x and returns — the "né" beat of
+ * team_round's both_wrong outcome, just before it counters both players at
+ * once (doc AG_DANH_CUNG_LUC.md §2b). Own position override, independent of
+ * playBossAttack/playBossDoubleAttack's.
+ */
+export function playBossRetreat(onDone) {
+  if (!bossGroup) { if (onDone) onDone(); return; }
+  setBossPositionOverride(true);
+  const home = { x: BOSS_HOME.x, y: BOSS_HOME.y, z: BOSS_HOME.z };
+  new TWEEN.Tween(bossGroup.position).to({ x: BOSS_HOME.x + 1.5 }, 250)
+    .easing(TWEEN.Easing.Quadratic.Out)
+    .onComplete(() => {
+      new TWEEN.Tween(bossGroup.position).to(home, 250)
+        .easing(TWEEN.Easing.Quadratic.In)
+        .onComplete(() => {
+          setBossPositionOverride(false);
+          if (onDone) onDone();
+        }).start();
+    }).start();
+}
+
+/**
+ * Boss attacks BOTH players at once — team_round's both_wrong outcome (doc
+ * AG_DANH_CUNG_LUC.md §2c). Can't jump to one player since it must hit two
+ * targets simultaneously: stands at the arena centre instead.
+ * @param {string} element  boss weapon/element (bossEl), chooses the choreography
+ * @param {Array<{playerPos, playerObject, playerHeight}>} targets  exactly 2
+ * @param {(i:number)=>void} onPeak  called when the attack lands on targets[i]
+ * @param {Function} onComplete  called once, when the boss is back to idle
+ */
+export function playBossDoubleAttack(element, targets, onPeak, onComplete) {
+  if (!bossGroup || !targets || targets.length === 0) {
+    (targets || []).forEach((_, i) => onPeak && onPeak(i));
+    if (onComplete) onComplete();
+    return;
+  }
+  const weapon = bossRig ? bossEl : 'thunder';
+  const soundEl = element || currentBossData?.element || 'thunder';
+  const peaked = targets.map(() => false);
+  let completeFired = false;
+  const safePeak = (i) => { if (!peaked[i]) { peaked[i] = true; if (onPeak) onPeak(i); } };
+  const safePeakAll = () => targets.forEach((_, i) => safePeak(i));
+
+  let safetyTimer; // own slot (not anim._safetyTimer) — never clobbered by a concurrent playBossAttack
+  const finish = () => {
+    if (completeFired) return;
+    completeFired = true;
+    clearTimeout(safetyTimer);
+    safePeakAll();
+    setBossPose('idle');
+    if (bossRig) bossRig.root.rotation.y = 0.5;
+    setBossPositionOverride(false);
+    if (onComplete) onComplete();
+  };
+
+  setBossPositionOverride(true);
+  safetyTimer = setTimeout(() => {
+    console.warn('[boss] playBossDoubleAttack safety timeout triggered');
+    finish();
+  }, 3000);
+
+  setBossPose('angry');
+
+  setTimeout(() => {
+    if (weapon === 'frost') {
+      // ❄️ 2 tia cùng lúc, mỗi tia vào một người.
+      setBossPose('cast');
+      try { Audio.playFrost?.(); } catch (e) {}
+      const fxs = targets.map(() => Effects.createFrostBeamFX(bossScene));
+      const tipOffset = [0.02, 0.5, -0.01];
+      const headOf = (t) => new THREE.Vector3(t.playerPos.x, (t.playerPos.y || 0) + 1.6, t.playerPos.z);
+      const start = performance.now();
+      const grow = () => {
+        const k = Math.min(1, (performance.now() - start) / 150);
+        targets.forEach((t, i) => fxs[i].set(bossWeaponTip(tipOffset), headOf(t), k));
+        if (k < 1) requestAnimationFrame(grow); else hold();
+      };
+      const hold = () => {
+        safePeakAll();
+        const holdStart = performance.now();
+        const step = () => {
+          const el2 = performance.now() - holdStart;
+          if (el2 < 800) {
+            targets.forEach((t, i) => fxs[i].set(bossWeaponTip(tipOffset), headOf(t), 1));
+            requestAnimationFrame(step);
+          } else {
+            const fadeStart = performance.now();
+            const fade = () => {
+              const fk = 1 - Math.min(1, (performance.now() - fadeStart) / 120);
+              targets.forEach((t, i) => fxs[i].set(bossWeaponTip(tipOffset), headOf(t), fk));
+              if (fk > 0) requestAnimationFrame(fade);
+              else { fxs.forEach(fx => fx.dispose()); setBossPose('idle'); setTimeout(finish, 150); }
+            };
+            fade();
+          }
+        };
+        step();
+      };
+      requestAnimationFrame(grow);
+
+    } else if (weapon === 'fire') {
+      // 🔥 2 luồng lửa chạy trên mặt đất tới 2 người.
+      setBossPose('raise');
+      new TWEEN.Tween(bossGroup.position).to({ y: BOSS_HOME.y + 2.5 }, 400)
+        .easing(TWEEN.Easing.Quadratic.Out)
+        .onComplete(() => {
+          setBossPose('smash');
+          new TWEEN.Tween(bossGroup.position).to({ y: BOSS_HOME.y }, 150)
+            .easing(TWEEN.Easing.Quadratic.In)
+            .onComplete(() => {
+              try { Audio.playFire?.(); } catch (e) {}
+              Effects.triggerShake(0.3, 0.25);
+              const impact = bossWeaponTip([0, -0.3, 0.3]);
+              impact.y = 0;
+              let doneCount = 0;
+              targets.forEach((t, i) => {
+                const feet = { x: t.playerPos.x, y: 0, z: t.playerPos.z };
+                Effects.spawnBossFireWave?.(impact, feet, () => {
+                  safePeak(i);
+                  doneCount++;
+                  if (doneCount >= targets.length) { setBossPose('idle'); setTimeout(finish, 150); }
+                }, t.playerObject, t.playerHeight || 3.2);
+              });
+            }).start();
+        }).start();
+
+    } else {
+      // ⚡ Sét / 🧬 Đột biến: đứng tại chỗ (tiến ra giữa sân), chém, 2 luồng
+      // sét đánh xuống 2 người. Chỉ lửa sét khác nhau giữa Sét và Đột biến.
+      if (bossRig) bossRig.root.rotation.y = 0;
+      setBossPose('raise');
+      const center = { x: BOSS_HOME.x - 2.0, y: 4.5, z: BOSS_HOME.z };
+      const strike = { x: BOSS_HOME.x - 2.0, y: 0.5, z: BOSS_HOME.z };
+
+      const goBack = () => {
+        setBossPose('idle');
+        new TWEEN.Tween(bossGroup.position)
+          .to({ x: BOSS_HOME.x, y: BOSS_HOME.y, z: BOSS_HOME.z }, 450)
+          .easing(TWEEN.Easing.Quadratic.Out)
+          .onUpdate((k) => { bossGroup.position.y = BOSS_HOME.y + Math.sin(k * Math.PI) * 1.8; })
+          .onComplete(() => {
+            if (bossRig) bossRig.root.rotation.y = 0.5;
+            setTimeout(finish, 150);
+          }).start();
+      };
+
+      new TWEEN.Tween(bossGroup.position).to(center, 450)
+        .easing(TWEEN.Easing.Quadratic.Out)
+        .onComplete(() => {
+          setBossPose('chop');
+          new TWEEN.Tween(bossGroup.position).to(strike, 150)
+            .easing(TWEEN.Easing.Quadratic.In)
+            .onComplete(() => {
+              const headOf = (t) => new THREE.Vector3(t.playerPos.x, (t.playerPos.y || 0) + 2.2, t.playerPos.z);
+              if (weapon === 'thunder') {
+                try { Audio.playThunder?.(); } catch (e) {}
+                targets.forEach((t) => Effects.spawnSkyThunderbolt?.(headOf(t)));
+                Effects.screenFlash?.('#ffffff', 0.18);
+                setTimeout(() => {
+                  targets.forEach((t) => Effects.spawnSkyThunderbolt?.(headOf(t)));
+                  safePeakAll();
+                  goBack();
+                }, 130);
+              } else {
+                // mutant: 2 vệt chém, không tia sét — flare trắng + rung nhẹ.
+                try { Audio[`play${soundEl[0].toUpperCase()}${soundEl.slice(1)}`]?.(); } catch (e) {}
+                Effects.screenFlash?.('#ffffff', 0.1);
+                Effects.triggerShake(0.25, 0.2);
+                safePeakAll();
+                goBack();
+              }
+            }).start();
+        }).start();
+    }
+  }, 300);
+}
+
 let currentHpPercent = 100;
 
 export function triggerBossDefeat(element, onComplete) {

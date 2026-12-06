@@ -515,6 +515,73 @@ class RoomManager {
         const order = [faster, slower].filter(p => !p.knockedOut);
         const correctOf = new Map([[faster.id, fasterCorrect], [slower.id, slowerCorrect]]);
 
+        if (order.length >= 2) {
+          // Both still standing at the start of this turn: diễn cả lượt cùng
+          // lúc, một sự kiện team_round duy nhất (doc AG_DANH_CUNG_LUC.md §1),
+          // thay cho 2 sự kiện attack riêng của người nhanh/người chậm.
+          const bossMaxHpPreKnockout = room.bossMaxHp;
+          const hits = [];
+          const victims = [];
+          const justKnockedOut = [];
+          for (const p of order) {
+            const hasElem = checkHasElemental(p);
+            if (correctOf.get(p.id)) {
+              room.bossHp = Math.max(0, room.bossHp - 1);
+              p.correctAnswerCount = (p.correctAnswerCount || 0) + 1;
+              hits.push({ playerId: p.id, outfit: outfitOf(p) });
+            } else {
+              const damageTaken = hasElem ? 1 : 2;
+              p.hp = Math.max(0, p.hp - damageTaken);
+              victims.push({
+                victimId: p.id,
+                outfit: outfitOf(p),
+                damage: damageTaken,
+                hasElemental: hasElem,
+                remainingPlayerHp: p.hp,
+              });
+              if (p.hp <= 0 && !p.knockedOut) justKnockedOut.push(p);
+            }
+          }
+          const teamOutcome = victims.length === 0 ? 'both_correct' : (hits.length === 0 ? 'both_wrong' : 'split');
+          combatEvents.push({
+            type: 'team_round',
+            outcome: teamOutcome,
+            hits,
+            victims,
+            element: bossEl,
+            bossElement: bossEl,
+            currentBossHp: room.bossHp,
+            bossMaxHp: bossMaxHpPreKnockout,
+            totalQuestions: room.totalHp,
+            questionIndex: room.currentIndex,
+          });
+
+          // Knocked out: this player sits out the rest of the match. If a
+          // teammate is still standing, the boss drops this player's share of
+          // HP (2-player boss -> 1-player boss) so the survivor can still win
+          // with the questions that are left — no extra questions. Pushed
+          // AFTER team_round, carrying the post-halving bossHp/bossMaxHp.
+          for (const p of justKnockedOut) {
+            p.knockedOut = true;
+            const standing = players.filter(q => !q.knockedOut && (q.hp ?? 0) > 0);
+            if (standing.length > 0 && !room.bossHalved) {
+              room.bossHalved = true;
+              const survivorHits = standing.reduce((sum, q) => sum + (q.correctAnswerCount || 0), 0);
+              room.bossMaxHp = room.totalHp;
+              room.bossHp = Math.max(1, Math.min(room.bossHp, room.totalHp - survivorHits));
+            }
+            combatEvents.push({
+              type: 'knockout',
+              playerId: p.id,
+              bossHalved: standing.length > 0,
+              currentBossHp: room.bossHp,
+              bossMaxHp: room.bossMaxHp,
+              questionIndex: room.currentIndex,
+            });
+          }
+        } else {
+        // Chỉ còn 1 người đứng ở đầu lượt (người kia đã Oẳng): giữ nguyên
+        // luồng hiện tại (sự kiện attack từng người như chơi đơn).
         // Mỗi người một lượt, người nhanh trước — giống hệt chơi đơn:
         //   Đúng -> người đó chém Boss, Boss mất đúng 1 HP ẩn, Boss KHÔNG phản đòn.
         //   Sai / hết giờ -> Boss tấn công người đó (-1 đồ bộ, -2 đồ thường).
@@ -586,6 +653,7 @@ class RoomManager {
               });
             }
           }
+        }
         }
       } else {
         // Fallback for single player
