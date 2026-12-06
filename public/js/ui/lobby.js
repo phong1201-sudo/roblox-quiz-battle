@@ -1038,6 +1038,9 @@ function _buildStudentLobby(container, gameState) {
     { id: 'mutant',  label: '🧬 Chuyên', boss: 'Băng nhân đột biến', color: '#4ade80', glow: 'rgba(74, 222, 128, 0.35)', special: true },
   ];
 
+  // Luyện thi sets per boss (data/exam/index.json)
+  const EXAM_SUBJECTS = { thunder: 'Bộ 1 – KHTN', fire: 'Bộ 2 – Công nghệ', frost: 'Bộ 3 – Sử & Địa', mutant: 'Bộ 4 – Tin & GDCD' };
+
   const DIFFICULTIES = [
     { id: 'easy',   count: 20, label: 'Dễ (20 câu)',        color: '#06d6a0' },
     { id: 'medium', count: 30, label: 'Trung bình (30 câu)', color: '#ffcc00' },
@@ -1249,9 +1252,31 @@ function _buildStudentLobby(container, gameState) {
     });
     roomSection.appendChild(elemRow);
 
+    // Luyện thi room: the boss's fixed exam set instead of a difficulty
+    const isExamRoom = window.__playMode === 'exam';
+    if (isExamRoom) {
+      curDiff = 'exam'; selectedDiff = 'exam';
+      if (window.gameState) { window.gameState.difficulty = 'exam'; window.gameState.isExam = true; }
+      Multiplayer.setRoomDifficulty('exam');
+      elemLabel.textContent = '🎯 Chọn bộ đề Luyện thi:';
+      elemRow.querySelectorAll('button').forEach((b, i) => {
+        const sub = EXAM_SUBJECTS[ELEMENTS[i]?.id];
+        const line = b.querySelectorAll('span')[1];
+        if (sub && line) line.textContent = sub;
+        const card = b.querySelectorAll('span')[2];
+        if (card) card.remove();
+      });
+      const examNote = document.createElement('div');
+      examNote.style.cssText = "font-size:11px;font-weight:700;color:#c4b5fd;font-family:'Be Vietnam Pro',sans-serif;background:rgba(167,139,250,.12);border:1.5px solid #a78bfa;border-radius:6px;padding:8px;";
+      examNote.textContent = '📝 Đề thi 50 câu (như Luyện thi) · mỗi người thứ tự câu và đáp án riêng · PERFECT cộng 10 phút vào ví';
+      roomSection.appendChild(examNote);
+      wrap.appendChild(roomSection);
+    }
+
     // Difficulty Selector for Host
     const diffRow = document.createElement('div');
-    diffRow.style.cssText = 'display:flex;gap:6px;align-items:center;flex-wrap:wrap;';
+
+    diffRow.style.cssText = 'display:flex;gap:6px;align-items:center;flex-wrap:wrap;' + (isExamRoom ? 'display:none;' : '');
     const diffLabel = document.createElement('span');
     diffLabel.style.cssText = 'font-size:9px;color:#aaa;font-weight:700;width:100%;';
     diffLabel.textContent = '⚖️ Chọn Độ Khó:';
@@ -1283,7 +1308,7 @@ function _buildStudentLobby(container, gameState) {
     });
     roomSection.appendChild(diffRow);
 
-    wrap.appendChild(roomSection);
+    if (!roomSection.parentNode) wrap.appendChild(roomSection);
   } else {
     // ── Guest / Joiner UI (STRICT LOCKOUT - Host settings hidden) ───────────
     const roomSection = document.createElement('div');
@@ -1320,7 +1345,7 @@ function _buildStudentLobby(container, gameState) {
     const getHostName = () => (window.gameState?.players?.find(p => p.id === (window.gameState?.hostId || gameState.hostId))?.name) || 'Chủ phòng';
     const getModeName = (m) => (m === 'pvp_1v1' ? '⚔️ Đấu Đơn 1v1 (PvP)' : '👥 Đồng Đội vs Boss (Team)');
     const getStageName = (s) => ({ fire: '🔥 Hỏa (Hỏa Ma Vương)', frost: '❄️ Băng (Băng Tinh)', mutant: '🧬 Chuyên (Băng nhân đột biến)' }[s] || '⚡ Sét (Lôi Quái)');
-    const getDiffName = (d) => (d === 'easy' ? 'Dễ (20 câu)' : (d === 'hard' ? 'Khó (50 câu)' : 'Trung bình (30 câu)'));
+    const getDiffName = (d) => (d === 'exam' ? '📝 Đề Luyện thi (50 câu)' : d === 'easy' ? 'Dễ (20 câu)' : (d === 'hard' ? 'Khó (50 câu)' : 'Trung bình (30 câu)'));
 
     const updateGuestBanner = () => {
       lockedSettings.innerHTML = `
@@ -1328,7 +1353,7 @@ function _buildStudentLobby(container, gameState) {
           🎯 Phòng do <span style="color:#00cfff;">${getHostName()}</span> thiết lập
         </div>
         <div id="guest-room-status" style="font-size:10px;color:#cbd5e1;font-family:'Be Vietnam Pro',sans-serif;margin-top:2px;">
-          Chế độ: <b style="color:#00cfff;">${getModeName(curMode)}</b> | Ải Boss: <b style="color:#ffcc00;">${getStageName(curStage)}</b> | Độ khó: <b style="color:#34d399;">${getDiffName(curDiff)}</b>
+          Chế độ: <b style="color:#00cfff;">${getModeName(curMode)}</b> | Ải Boss: <b style="color:#ffcc00;">${getStageName(curStage)}${curDiff === 'exam' ? ' · ' + (EXAM_SUBJECTS[curStage] || '') : ''}</b> | Độ khó: <b style="color:#34d399;">${getDiffName(curDiff)}</b>
         </div>
         <div style="font-size:9.5px;color:#94a3b8;font-style:italic;margin-top:2px;">
           (Bạn chỉ cần chọn Trang phục bên dưới và bấm Sẵn sàng để xuất trận!)
