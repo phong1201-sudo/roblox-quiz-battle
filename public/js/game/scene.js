@@ -147,12 +147,14 @@ export function initScene(canvas) {
 let battleReady = false;
 let isMatchInitiated = false;
 let queuedQuestion = null;
+let _lastQuestion = null;   // last question received, to re-show Q1 if a match (re)start wiped it
 
 export function isBattleReady() {
   return battleReady;
 }
 
 export function queueFirstQuestion(data) {
+  if (data) data.__queuedAt = Date.now();
   queuedQuestion = data;
 }
 
@@ -195,7 +197,18 @@ export async function startGame(gameState) {
   isMatchInitiated = false;
   // A question left from the previous match must never open this one
   // (it showed up as a repeated question, scored against a different one).
-  queuedQuestion = null;
+  // But in multiplayer the server sends question 1 right after 'game_started',
+  // BEFORE this runs (it waits a frame) — keep a fresh question 1 of this match.
+  const freshQ1 = queuedQuestion && queuedQuestion.index === 1 &&
+    (Date.now() - (queuedQuestion.__queuedAt || 0)) < 20000;
+  if (!freshQ1) queuedQuestion = null;
+  // Q1 may also have been shown already (scene still "ready" from an earlier
+  // match) and then wiped by hud.init — queue it again so it's shown once loaded.
+  if (!queuedQuestion && _lastQuestion && _lastQuestion.index === 1 &&
+      (Date.now() - (_lastQuestion.__queuedAt || 0)) < 20000) {
+    queuedQuestion = _lastQuestion;
+  }
+  _lastQuestion = null;
 
   const isPvP  = (gameMode === 'pvp_1v1' || gameMode === 'pvp');
   const isTeam = (gameMode === 'team_vs_boss' || gameMode === 'pve');
@@ -396,7 +409,9 @@ export async function startGame(gameState) {
 }
 
 export function onQuestion(data) {
+  if (data) { data.__queuedAt = Date.now(); _lastQuestion = data; }
   if (!battleReady) {
+    if (data) data.__queuedAt = Date.now();
     queuedQuestion = data;
     console.log('[scene] Pre-battle gate active: Queuing Question 1 until models are ready');
     return;
@@ -609,6 +624,7 @@ export function resetGameMatch() {
   isMatchInitiated = false;
   battleReady = false;
   queuedQuestion = null;
+  _lastQuestion = null;
   if (socketMoveInterval) {
     clearInterval(socketMoveInterval);
     socketMoveInterval = null;

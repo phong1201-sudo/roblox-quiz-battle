@@ -282,6 +282,7 @@ class RoomManager {
   setQuestions(code, questions) {
     const room = this.rooms.get(code);
     if (!room) return;
+    room.playerQuestions = null;   // custom/uploaded questions: everyone shares them
 
     function shuffleArray(arr) {
       for (let i = arr.length - 1; i > 0; i--) {
@@ -430,6 +431,12 @@ class RoomManager {
     }
   }
 
+  /** The question this player sees at the current index (own set if any). */
+  questionFor(room, playerId) {
+    const own = room.playerQuestions && room.playerQuestions[playerId];
+    return (own && own[room.currentIndex]) || room.questions[room.currentIndex];
+  }
+
   scoreQuestion(code) {
     const room = this.rooms.get(code);
     if (!room) throw new Error('Room not found');
@@ -438,11 +445,18 @@ class RoomManager {
     const correct     = question.answer;
     const OPTS        = ['A','B','C','D'];
 
-    const isCorrect = (playerAnswer) => {
-      if (!playerAnswer) return false;
-      const ans = playerAnswer.toUpperCase();
-      if (ans === correct) return true;
-      if (question.correctIndex !== undefined) return OPTS.indexOf(ans) === question.correctIndex;
+    // Each player has their own question set (no shared questions, no prompting
+    // each other), so every answer is checked against THAT player's question.
+    const correctAnswers = {};
+    for (const p of room.players.values()) {
+      correctAnswers[p.id] = (this.questionFor(room, p.id) || question).answer;
+    }
+    const isCorrect = (p) => {
+      if (!p || !p.answer) return false;
+      const q = this.questionFor(room, p.id) || question;
+      const ans = String(p.answer).toUpperCase();
+      if (ans === q.answer) return true;
+      if (q.correctIndex !== undefined) return OPTS.indexOf(ans) === q.correctIndex;
       return false;
     };
 
@@ -486,8 +500,8 @@ class RoomManager {
           slower = p1;
         }
 
-        const fasterCorrect = isCorrect(faster.answer);
-        const slowerCorrect = isCorrect(slower.answer);
+        const fasterCorrect = isCorrect(faster);
+        const slowerCorrect = isCorrect(slower);
 
         const fasterHasElem = checkHasElemental(faster);
         const slowerHasElem = checkHasElemental(slower);
@@ -579,7 +593,7 @@ class RoomManager {
         if (p) {
           const hasElemental = checkHasElemental(p);
           const outfit = (p.equipped?.outfit || p.equippedSet || 'default').toLowerCase();
-          if (isCorrect(p.answer)) {
+          if (isCorrect(p)) {
             const damageDealt = 1; // outfit does not change boss damage (the 2nd hit is visual only)
             room.bossHp = Math.max(0, room.bossHp - damageDealt);
             p.correctAnswerCount = (p.correctAnswerCount || 0) + 1;
@@ -643,8 +657,8 @@ class RoomManager {
           slower = p1;
         }
 
-        const fasterCorrect = isCorrect(faster.answer);
-        const slowerCorrect = isCorrect(slower.answer);
+        const fasterCorrect = isCorrect(faster);
+        const slowerCorrect = isCorrect(slower);
 
         const fasterHasElem = checkHasElemental(faster);
         const slowerHasElem = checkHasElemental(slower);
@@ -719,6 +733,7 @@ class RoomManager {
     room.phase = 'REVIEW';
     return {
       correctAnswer: correct,
+      correctAnswers,
       answerCounts,
       combatEvents,
       hp,

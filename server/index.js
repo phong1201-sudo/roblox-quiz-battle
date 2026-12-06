@@ -1556,13 +1556,17 @@ const sendQuestion = (code) => {
 
   const timeLimit = 30; // 30 seconds per question for both PvE and PvP
 
-  io.to(code).emit('question', {
-    index:    room.currentIndex + 1,          // 1-based for display
-    total:    room.questions.length,
-    question: question.question,
-    options:  question.options,
-    timeLimit,
-  });
+  // Every player gets THEIR question (own set); shared set when there's none
+  for (const p of room.players.values()) {
+    const q = roomManager.questionFor(room, p.id) || question;
+    io.to(p.id).emit('question', {
+      index:    room.currentIndex + 1,          // 1-based for display
+      total:    room.questions.length,
+      question: q.question,
+      options:  q.options,
+      timeLimit,
+    });
+  }
 
   if (room.timer) clearTimeout(room.timer);
   room.timer = setTimeout(() => resolveQuestion(code), timeLimit * 1000);
@@ -1577,18 +1581,23 @@ const resolveQuestion = (code) => {
   // Mark any player who never answered as timed-out
   roomManager.finaliseAnswers(code);
 
-  const { correctAnswer, answerCounts, combatEvents, hp, bossHp, bossMaxHp, questionIndex, totalQuestions } =
+  const { correctAnswer, correctAnswers, answerCounts, combatEvents, hp, bossHp, bossMaxHp, questionIndex, totalQuestions } =
     roomManager.scoreQuestion(code);
 
-  // ① Result + counts, with the explanation now that everyone has answered
-  const answered = room.questions[room.currentIndex] || {};
-  const explanation = questionBank.explanationOf(answered);
-  const anyWrong = Array.from(room.players.values())
-    .some(p => String(p.answer || '').toUpperCase() !== correctAnswer);
-  io.to(code).emit('answer_result', {
-    correctAnswer, answerCounts, hp, bossHp, bossMaxHp, questionIndex, totalQuestions,
-    explanation, subject: answered.subject || '',
-  });
+  // ① Result, with the explanation of each player's OWN question
+  let anyWrong = false, anyExplanation = false;
+  for (const p of room.players.values()) {
+    const answered = roomManager.questionFor(room, p.id) || {};
+    const explanation = questionBank.explanationOf(answered);
+    const myCorrect = (correctAnswers && correctAnswers[p.id]) || correctAnswer;
+    if (String(p.answer || '').toUpperCase() !== myCorrect) anyWrong = true;
+    if (explanation) anyExplanation = true;
+    io.to(p.id).emit('answer_result', {
+      correctAnswer: myCorrect, answerCounts, hp, bossHp, bossMaxHp, questionIndex, totalQuestions,
+      explanation, subject: answered.subject || '',
+    });
+  }
+  const explanation = anyExplanation;
 
   // ② Combat animations
   if (combatEvents.length > 0) {
@@ -1750,6 +1759,15 @@ function startMatchForRoom(code, options = {}) {
   }
 
   roomManager.setQuestions(code, bankQuestions);
+  // Each player gets their own set from this boss's bank (no shared questions,
+  // so teammates/opponents can't prompt each other).
+  const playerIds = Array.from(room.players.keys());
+  const sets = questionBank.sampleQuestionSets(stage, options.difficulty || 'hard', playerIds.length);
+  if (sets.length === playerIds.length && sets.every(s => s.length === room.questions.length)) {
+    room.playerQuestions = {};
+    playerIds.forEach((id, i) => { room.playerQuestions[id] = sets[i]; });
+    room.questions = sets[0];
+  }
   room.stage = stage;
   room.bossElement = stage;
   room.bossIndex = bossIdx >= 0 ? bossIdx : 0;

@@ -2444,3 +2444,6 @@ body.results-over-arena #screen-results {
 #bag-modal .armory-card { padding: 8px !important; font-size: 11px; }
 #bag-modal .armory-card-3d { height: 150px !important; }
 #bag-modal .armory-consolidated-wrap { padding: 0 !important; background: none !important; border: none !important; box-shadow: none !important; }
+
+/* In battle the account badge (name / Đổi mật khẩu / Đăng xuất) covered the HP bars on phones */
+body:has(#screen-game.active) #user-badge { display: none !important; }
