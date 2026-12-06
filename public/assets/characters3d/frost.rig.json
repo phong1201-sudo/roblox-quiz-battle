@@ -1,60 +1,72 @@
 {
  "name": "frost",
- "note": "Coordinates in the model's own space after its node rotation (Y up, metres, facing +Z). Each triangle goes to the FIRST part whose box contains its centre; anything left over goes to 'torso'.",
+ "note": "v3 (2026-12-06): staff held in armL (viewer's right) \u2014 mirrored from v2 (armR). Coat stays on torso; legs are the parts below the hem.",
  "parts": [
   {
    "name": "weapon",
-   "parent": "armR",
+   "parent": "armL",
    "pivot": [
-    -0.33,
-    0.64,
-    0.032
+    0.265,
+    0.5,
+    0.0
    ],
    "boxes": [
     [
      [
-      -0.4,
-      0.88,
+      0.18,
+      0.75,
       -0.3
      ],
      [
-      -0.17,
-      1.2,
+      0.44,
+      1.01,
       0.3
      ]
+    ]
+   ],
+   "capsules": [
+    [
+     [
+      0.248,
+      0.13
+     ],
+     [
+      0.265,
+      0.43
+     ],
+     0.028
     ],
     [
      [
-      -0.4,
-      0.3,
-      -0.3
+      0.28,
+      0.57
      ],
      [
-      -0.26,
-      0.57,
-      0.3
-     ]
+      0.3,
+      0.8
+     ],
+     0.028
     ]
    ]
   },
   {
-   "name": "head",
+   "name": "armL",
    "parent": "torso",
    "pivot": [
-    0.03,
-    0.8,
-    -0.038
+    0.09,
+    0.65,
+    0.0
    ],
    "boxes": [
     [
      [
-      -0.16,
-      0.8,
+      0.077,
+      0.42,
       -0.3
      ],
      [
-      0.3,
-      1.2,
+      0.34,
+      0.71,
       0.3
      ]
     ]
@@ -64,43 +76,43 @@
    "name": "armR",
    "parent": "torso",
    "pivot": [
-    -0.11,
-    0.79,
-    -0.014
+    -0.19,
+    0.66,
+    0.0
    ],
    "boxes": [
     [
      [
-      -0.4,
-      0.5,
+      -0.38,
+      0.39,
       -0.3
      ],
      [
-      -0.128,
-      0.9,
+      -0.178,
+      0.72,
       0.3
      ]
     ]
    ]
   },
   {
-   "name": "armL",
+   "name": "head",
    "parent": "torso",
    "pivot": [
-    0.165,
-    0.79,
-    -0.023
+    -0.05,
+    0.69,
+    0.0
    ],
    "boxes": [
     [
      [
-      0.162,
-      0.47,
+      -0.23,
+      0.685,
       -0.3
      ],
      [
-      0.4,
-      0.88,
+      0.13,
+      1.01,
       0.3
      ]
     ]
@@ -110,20 +122,20 @@
    "name": "legR",
    "parent": "hips",
    "pivot": [
-    -0.03,
+    -0.12,
     0.3,
-    -0.001
+    0.0
    ],
    "boxes": [
     [
      [
-      -0.25,
+      -0.24,
       -0.01,
       -0.3
      ],
      [
-      0.045,
-      0.265,
+      -0.05,
+      0.165,
       0.3
      ]
     ]
@@ -133,20 +145,20 @@
    "name": "legL",
    "parent": "hips",
    "pivot": [
-    0.11,
+    0.03,
     0.3,
-    0.001
+    0.0
    ],
    "boxes": [
     [
      [
-      0.045,
+      -0.05,
       -0.01,
       -0.3
      ],
      [
-      0.25,
-      0.265,
+      0.14,
+      0.165,
       0.3
      ]
     ]
@@ -156,11 +168,16 @@
    "name": "torso",
    "parent": "hips",
    "pivot": [
-    0.03,
+    -0.05,
     0.36,
-    0.001
+    0.0
    ],
    "boxes": []
   }
+ ],
+ "orb": [
+  0.295,
+  0.9,
+  0.1
  ]
 }

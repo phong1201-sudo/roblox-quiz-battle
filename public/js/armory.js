@@ -402,8 +402,8 @@ function loadRiggedPreviewModel(key) {
     // No Draco on these GLBs (doc section 0): no DRACOLoader needed.
     const generation = VIEW.generation;
     Promise.all([
-      new Promise((res, rej) => loader.load(`/assets/characters3d/${key}.glb?v=3`, res, undefined, rej)),
-      fetch(`/assets/characters3d/${key}.rig.json?v=3`).then(r => r.json()),
+      new Promise((res, rej) => loader.load(`/assets/characters3d/${key}.glb?v=4`, res, undefined, rej)),
+      fetch(`/assets/characters3d/${key}.rig.json?v=4`).then(r => r.json()),
     ]).then(([gltf, rigJson]) => {
       if (generation !== VIEW.generation || !VIEW.scene) {
         disposeObject3D(gltf.scene);
