@@ -669,6 +669,202 @@ export function knockOutFighter(inst) {
   requestAnimationFrame(step);
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// 2 vs Boss: cả lượt diễn cùng lúc (doc AG_DANH_CUNG_LUC.md)
+// ─────────────────────────────────────────────────────────────────────────────
+function teamRoundHpUpdate(ev) {
+  if (ev.currentBossHp !== undefined && (ev.bossMaxHp || ev.totalQuestions)) {
+    const pct = (ev.currentBossHp / (ev.bossMaxHp || ev.totalQuestions)) * 100;
+    Boss.setBossHpPercent(pct);
+    hud.setBossVisualHpPercent?.(pct);
+  }
+}
+
+function executeTeamRound(ev, doneWrapper) {
+  const hits = ev.hits || [];
+  const victims = ev.victims || [];
+  const bossEl = visualElement(ev.element || ev.bossElement || Boss.getBossElement() || 'thunder');
+  const bossObj = Boss.getBossObject?.();
+  const bossPos = (bossObj && bossObj.position) ? bossObj.position : BOSS_VFX_POS;
+
+  const questionNumber = ev.questionNumber;
+  const isPlayerMilestone = !!questionNumber && questionNumber % 10 === 0;
+  const isBossMilestone = !!questionNumber && questionNumber % 10 === 5;
+  const firstHitOutfit = (hits[0] && hits[0].outfit !== 'default') ? hits[0].outfit : 'fire';
+
+  triggerCinematicShot(4); // wide shot: both players + boss in frame
+
+  const run = () => {
+    if (ev.outcome === 'both_correct') runBothCorrect();
+    else if (ev.outcome === 'both_wrong') runBothWrong();
+    else runSplit();
+  };
+
+  if (ev.outcome === 'both_correct' && isPlayerMilestone) {
+    playCutInBanner({ type: 'player', element: firstHitOutfit, onDone: run });
+    return;
+  }
+  if (ev.outcome === 'both_wrong' && isBossMilestone) {
+    playCutInBanner({ type: 'boss', element: bossEl, onDone: run });
+    return;
+  }
+  if (ev.outcome === 'split') {
+    if (isBossMilestone) { playCutInBanner({ type: 'boss', element: bossEl, onDone: run }); return; }
+    if (isPlayerMilestone) { playCutInBanner({ type: 'player', element: firstHitOutfit, onDone: run }); return; }
+  }
+  run();
+
+  // (a) Cùng đúng: cả hai playSlash cùng lúc, boss không phản đòn.
+  function runBothCorrect() {
+    let pending = hits.length;
+    let hurtFired = false;
+    if (pending === 0) { resetCameraToDefault(300, doneWrapper); return; }
+    hits.forEach((h) => {
+      const attacker = getFighterInstance(h.playerId);
+      if (!attacker || !attacker.playSlash) {
+        pending--;
+        if (pending <= 0) resetCameraToDefault(300, doneWrapper);
+        return;
+      }
+      attacker.playSlash({
+        onHit: () => {
+          try { Audio.playSlash?.(); } catch (e) {}
+          Effects.triggerShake(0.35, 0.3);
+          const outfit = h.outfit || attacker.outfit || 'default';
+          const dmgColor = outfit === 'fire' ? '#ff4500' : (outfit === 'frost' ? '#38bdf8' : (outfit === 'thunder' ? '#facc15' : '#ffffff'));
+          Effects.spawnDamageNumber(bossPos, '-1 HP', dmgColor, 32);
+          if (!hurtFired) {
+            hurtFired = true;
+            Boss.setBossPose('hit');
+            Boss.playBossHurt();
+            teamRoundHpUpdate(ev);
+            VFX.showCombatFloatingBanner('COMBO! -2 HP', '#ffee44');
+            setTimeout(() => Boss.setBossPose('idle'), 400);
+          }
+        },
+        onDone: () => {
+          pending--;
+          if (pending <= 0) resetCameraToDefault(300, doneWrapper);
+        },
+      });
+    });
+  }
+
+  // (b) Cùng sai: cả hai lao lên hụt, boss né rồi phản 2 đòn cùng lúc.
+  function runBothWrong() {
+    // Only victims whose fighter instance actually resolved take part in the
+    // double attack — a missing instance (disconnected mid-match, etc.) must
+    // never crash the turn (doc's "lượt không bao giờ bị kẹt").
+    const entries = victims
+      .map((v) => {
+        const inst = getFighterInstance(v.victimId);
+        return { v, inst, obj: inst?._rig ? inst._rig.root : inst?.group };
+      })
+      .filter(({ inst }) => !!inst);
+    let pending = entries.length;
+    if (pending === 0) { resetCameraToDefault(300, doneWrapper); return; }
+
+    Boss.setBossPose('angry');
+    // The counter starts only once BOTH the players' missed swings and the
+    // boss's step back (and return) are over — otherwise two tweens fight over
+    // the boss's position.
+    let swingsDone = false, retreatDone = !Boss.playBossRetreat, countered = false;
+    const maybeCounter = () => {
+      if (countered || !swingsDone || !retreatDone) return;
+      countered = true;
+      afterMissed();
+    };
+    Boss.playBossRetreat?.(() => { retreatDone = true; maybeCounter(); });
+    const swingDone = () => { pending--; if (pending <= 0) { swingsDone = true; maybeCounter(); } };
+
+    entries.forEach(({ v, inst }) => {
+      if (!inst.playSlash) { swingDone(); return; }
+      inst.playSlash({
+        flinchBoss: false,
+        onHit: () => {
+          try { Audio.playBlip?.(); } catch (e) {}
+          const pos = inst.group.position;
+          Effects.spawnDamageNumber(new THREE.Vector3(pos.x, pos.y + 2.0, pos.z), 'HỤT!', '#94a3b8', 32);
+        },
+        onDone: swingDone,
+      });
+    });
+
+    function afterMissed() {
+      VFX.showCombatFloatingBanner('BOSS NÉ ĐƯỢC!', '#94a3b8');
+      const targets = entries.map(({ inst, obj }) => ({
+        playerPos: inst?.group?.position,
+        playerObject: obj,
+        playerHeight: 3.2,
+      }));
+      Boss.playBossDoubleAttack(bossEl, targets, (i) => {
+        const { v, inst, obj } = entries[i];
+        try { Audio.playHit?.(); } catch (e) {}
+        Effects.triggerShake(0.45, 0.35);
+        Effects.screenFlash('rgba(239,35,60,0.4)', 0.3);
+        const pos = inst.group.position;
+        const textPos = new THREE.Vector3(pos.x, pos.y + 2.0, pos.z);
+        spawnIncomingDamageNumbers(textPos, v.damage, bossEl, 32);
+        Effects.triggerPlayerHitVFX(bossEl, obj, 3.2, { skipEngulf: bossEl === 'fire' });
+        inst.playHurt?.({ onDone: () => {} });
+        try { hud.updateHpBars?.({ [v.victimId]: v.remainingPlayerHp }, undefined); } catch (e) {}
+      }, () => {
+        Boss.setBossPose('idle');
+        resetCameraToDefault(300, doneWrapper);
+      });
+    }
+  }
+
+  // (d) 1 đúng 1 sai: người đúng chém trúng, ngay sau đó boss đánh người sai.
+  // Không có cảnh né đòn của người đúng.
+  function runSplit() {
+    const hit = hits[0];
+    const victim = victims[0];
+    const attacker = hit && getFighterInstance(hit.playerId);
+    const victimInst = victim && getFighterInstance(victim.victimId);
+    const victimObj = victimInst?._rig ? victimInst._rig.root : victimInst?.group;
+
+    const afterCorrectHit = () => {
+      if (!victim || !victimInst) { resetCameraToDefault(300, doneWrapper); return; }
+      Boss.setBossPose('angry');
+      setTimeout(() => {
+        Boss.setBossPose('attack');
+        Boss.playBossAttack(bossEl, () => {
+          try { Audio.playHit?.(); } catch (e) {}
+          Effects.triggerShake(0.45, 0.35);
+          Effects.screenFlash('rgba(239,35,60,0.4)', 0.3);
+          const pos = victimInst.group.position;
+          const textPos = new THREE.Vector3(pos.x, pos.y + 2.0, pos.z);
+          spawnIncomingDamageNumbers(textPos, victim.damage, bossEl, 32);
+          Effects.triggerPlayerHitVFX(bossEl, victimObj, 3.2, { skipEngulf: bossEl === 'fire' });
+          victimInst.playHurt?.({ onDone: () => {} });
+          try { hud.updateHpBars?.({ [victim.victimId]: victim.remainingPlayerHp }, ev.currentBossHp); } catch (e) {}
+          setTimeout(() => {
+            Boss.setBossPose('idle');
+            resetCameraToDefault(300, doneWrapper);
+          }, 450);
+        }, () => {}, { playerObject: victimObj, playerHeight: 3.2, playerPos: victimInst?.group?.position });
+      }, 500);
+    };
+
+    if (!hit || !attacker || !attacker.playSlash) { afterCorrectHit(); return; }
+    attacker.playSlash({
+      onHit: () => {
+        try { Audio.playSlash?.(); } catch (e) {}
+        Effects.triggerShake(0.35, 0.3);
+        const outfit = hit.outfit || attacker.outfit || 'default';
+        const dmgColor = outfit === 'fire' ? '#ff4500' : (outfit === 'frost' ? '#38bdf8' : (outfit === 'thunder' ? '#facc15' : '#ffffff'));
+        Effects.spawnDamageNumber(bossPos, '-1 HP', dmgColor, 32);
+        Boss.setBossPose('hit');
+        Boss.playBossHurt();
+        teamRoundHpUpdate(ev);
+        setTimeout(() => Boss.setBossPose('idle'), 400);
+      },
+      onDone: afterCorrectHit,
+    });
+  }
+}
+
 export function executeCombatTurn(ev, onDone) {
   let doneHandled = false;
   const safeOnDone = () => {
@@ -707,6 +903,11 @@ export function executeCombatTurn(ev, onDone) {
     if (window.gameState && ev.bossMaxHp) window.gameState.bossMaxHp = ev.bossMaxHp;
     try { hud.updateHpBars?.(null, ev.currentBossHp); } catch (e) {}
     setTimeout(doneWrapper, 1300);
+    return;
+  }
+
+  if (ev.type === 'team_round') {
+    executeTeamRound(ev, doneWrapper);
     return;
   }
 
