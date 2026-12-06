@@ -291,6 +291,24 @@ export function mountAudioToggle() {
 
   bar.prepend(btn);
   bar.prepend(musicBtn);
+  _dockAudioBarInBattle(bar);
+}
+
+// In battle the fixed top-right bar covered the boss name/HP on phones: while
+// the game screen is active, dock it at the bottom-right corner of the arena.
+function _dockAudioBarInBattle(bar) {
+  const game = document.getElementById('screen-game');
+  const arena = document.getElementById('arena-viewport');
+  if (!game || !arena || bar._docked) return;
+  bar._docked = true;
+  const home = bar.parentNode || document.body;
+  const sync = () => {
+    const inBattle = game.classList.contains('active');
+    if (inBattle && bar.parentNode !== arena) { arena.appendChild(bar); bar.classList.add('in-arena'); }
+    else if (!inBattle && bar.parentNode === arena) { home.appendChild(bar); bar.classList.remove('in-arena'); }
+  };
+  new MutationObserver(sync).observe(game, { attributes: true, attributeFilter: ['class'] });
+  sync();
 }
 
 // ── Bootstrap BGM on first user gesture ──────────────────────────────────────
