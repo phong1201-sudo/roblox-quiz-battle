@@ -2447,3 +2447,23 @@ body.results-over-arena #screen-results {
 
 /* In battle the account badge (name / Đổi mật khẩu / Đăng xuất) covered the HP bars on phones */
 body:has(#screen-game.active) #user-badge { display: none !important; }
+
+/* Full-screen figure viewer (tap figure to open; tap anywhere or ✕ Đóng to close) */
+#exam-image-viewer {
+    position: fixed; inset: 0; z-index: 2147483000;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,.94);
+    padding: calc(env(safe-area-inset-top,0px) + 56px) 10px calc(env(safe-area-inset-bottom,0px) + 16px);
+    box-sizing: border-box; cursor: zoom-out; touch-action: manipulation;
+}
+#exam-image-viewer img {
+    width: 100%; height: 100%; object-fit: contain;
+    background: #fff; padding: 6px; box-sizing: border-box; border-radius: 8px;
+}
+#exam-image-viewer .eiv-close {
+    position: absolute; top: calc(env(safe-area-inset-top,0px) + 10px); right: 12px;
+    font: 800 18px 'Be Vietnam Pro', system-ui, sans-serif;
+    color: #fff; background: #ef4444; border: 2px solid #fff; border-radius: 999px;
+    padding: 8px 18px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.5);
+}
+#exam-image-frame { cursor: zoom-in; }
