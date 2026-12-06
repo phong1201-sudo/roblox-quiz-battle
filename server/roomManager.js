@@ -390,10 +390,12 @@ class RoomManager {
     // (it reaches 0 only if both players answer everything correctly).
     const isTeam = !(room.mode === 'pvp_1v1' || room.mode === 'pvp');
     room.bossMaxHp = (isTeam && room.players.size >= 2) ? total * 2 : total;
+    room.bossHalved = false;
     room.bossHp    = room.bossMaxHp;
 
     for (const p of room.players.values()) {
       p.hp = total;
+      p.knockedOut = false;
       p.correctAnswerCount = 0;
       p.hasSubmitted = false;
       p.answer = null;
@@ -410,7 +412,9 @@ class RoomManager {
       player.answerTime   = (answer !== null) ? Date.now() : null;
       player.hasSubmitted = true;
     }
-    const allAnswered = Array.from(room.players.values()).every(p => p.hasSubmitted);
+    // A knocked-out teammate ("gục") no longer answers, so don't wait for them
+    const allAnswered = Array.from(room.players.values())
+      .every(p => p.hasSubmitted || p.knockedOut);
     return { allAnswered };
   }
 
@@ -493,7 +497,8 @@ class RoomManager {
 
         const bossEl = room.bossElement || room.stage || 'thunder';
         const outfitOf = (p) => (p.equipped?.outfit || p.equippedSet || 'default').toLowerCase();
-        const order = [faster, slower];   // the faster player always acts first
+        // the faster player always acts first; a knocked-out player ("gục") sits out
+        const order = [faster, slower].filter(p => !p.knockedOut);
         const correctOf = new Map([[faster.id, fasterCorrect], [slower.id, slowerCorrect]]);
 
         // Mỗi người một lượt, người nhanh trước — giống hệt chơi đơn:
@@ -541,6 +546,31 @@ class RoomManager {
               totalQuestions: room.totalHp,
               bossMaxHp: room.bossMaxHp,
             });
+            // Knocked out: this player sits out the rest of the match. If a
+            // teammate is still standing, the boss drops this player's share of
+            // HP (2-player boss -> 1-player boss) so the survivor can still win
+            // with the questions that are left — no extra questions.
+            if (p.hp <= 0 && !p.knockedOut) {
+              p.knockedOut = true;
+              const standing = players.filter(q => !q.knockedOut && (q.hp ?? 0) > 0);
+              if (standing.length > 0 && !room.bossHalved) {
+                room.bossHalved = true;
+                // Becomes the survivor's solo boss: 1-player HP minus every hit
+                // the survivor already landed — the result is exactly what the
+                // survivor would have got playing alone from the start.
+                const survivorHits = standing.reduce((sum, q) => sum + (q.correctAnswerCount || 0), 0);
+                room.bossMaxHp = room.totalHp;
+                room.bossHp = Math.max(1, Math.min(room.bossHp, room.totalHp - survivorHits));
+              }
+              combatEvents.push({
+                type: 'knockout',
+                playerId: p.id,
+                bossHalved: standing.length > 0,
+                currentBossHp: room.bossHp,
+                bossMaxHp: room.bossMaxHp,
+                questionIndex: room.currentIndex,
+              });
+            }
           }
         }
       } else {
@@ -753,20 +783,42 @@ class RoomManager {
   getPveVerdict(code) {
     const room = this.rooms.get(code);
     if (!room) return 'DEFEAT';
-    const allDead = Array.from(room.players.values()).every(p => (p.hp ?? 0) <= 0);
-    if (allDead) return 'DEFEAT';
-    // PERFECT allows ONE wrong answer per player ("suýt mất perfect");
-    // room.perfectNearMiss tells the client to show the warning line.
-    room.perfectNearMiss = false;
-    const n = room.questions?.length || room.totalHp || 0;
     const players = Array.from(room.players.values());
-    if (n > 0 && players.length && players.every(p => (p.correctAnswerCount || 0) >= n - 1)) {
-      room.perfectNearMiss = players.some(p => (p.correctAnswerCount || 0) < n);
-      return 'PERFECT';
+    room.perfectNearMiss = false;
+    if (players.every(p => (p.hp ?? 0) <= 0)) return 'DEFEAT';
+    // Team verdict = the best result any player standing at the end earned.
+    const order = ['DEFEAT', 'VICTORY', 'PERFECT'];
+    let best = 'DEFEAT';
+    for (const p of players) {
+      const v = this.getPlayerVerdict(code, p.id);
+      if (order.indexOf(v) > order.indexOf(best)) best = v;
     }
+    if (best === 'PERFECT') {
+      const n = room.questions?.length || room.totalHp || 0;
+      room.perfectNearMiss = players.some(p => !p.knockedOut && (p.correctAnswerCount || 0) < n);
+    }
+    return best;
+  }
+
+  /**
+   * Result for ONE player (team vs boss judged per player):
+   *  - knocked out ("gục"): no PERFECT and no reward; VICTORY if the team won
+   *  - PERFECT: at most one wrong answer (same rule as solo)
+   *  - VICTORY: the boss lost at least half its HP (its 1-player HP after a knockout)
+   */
+  getPlayerVerdict(code, playerId) {
+    const room = this.rooms.get(code);
+    if (!room) return 'DEFEAT';
+    const p = room.players.get(playerId);
+    if (!p) return 'DEFEAT';
+    const players = Array.from(room.players.values());
+    if (players.every(q => (q.hp ?? 0) <= 0)) return 'DEFEAT';
+    const n = room.questions?.length || room.totalHp || 0;
+    const teamWon = room.bossHp <= Math.floor((room.bossMaxHp || room.totalHp) * 0.5);
+    if (p.knockedOut || (p.hp ?? 0) <= 0) return teamWon ? 'VICTORY' : 'DEFEAT';
+    if (n > 0 && (p.correctAnswerCount || 0) >= n - 1) return 'PERFECT';
     if (room.bossHp === 0) return 'PERFECT';
-    if (room.bossHp <= Math.floor((room.bossMaxHp || room.totalHp) * 0.5)) return 'VICTORY';
-    return 'DEFEAT';
+    return teamWon ? 'VICTORY' : 'DEFEAT';
   }
 
   getPlayers(code) {
