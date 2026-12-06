@@ -1,0 +1,6 @@
+{
+  "name": "ngu-van",
+  "private": true,
+  "type": "module",
+  "description": "Series mini-game rèn kỹ năng Ngữ văn trong sảnh Vương Quốc Ngôn Từ. Chỉ khai báo ES module cho thư mục này; không có dependency riêng."
+}

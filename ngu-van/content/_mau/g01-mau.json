@@ -1,0 +1,105 @@
+{
+  "id": "g01-mau",
+  "game": "G01",
+  "tieu_de": "Bộ mẫu kỹ thuật — KHÔNG phải nội dung SGK",
+  "ghi_chu": "Văn bản do Claude tự viết chỉ để kiểm thử giao diện và luật chấm. Không gán cho tác phẩm hay sách nào. Không đưa vào bản chính thức.",
+  "trang_thai": "nhap",
+  "nguon": {
+    "bo_sach": "",
+    "lop": 8,
+    "tap": 1,
+    "bai": "",
+    "trang": "",
+    "tai_lieu_khac": "Văn bản kỹ thuật tự viết",
+    "doi_chieu_boi": "",
+    "ngay_doi_chieu": ""
+  },
+  "nhiem_vu": [
+    {
+      "id": "nv1",
+      "van_ban": {
+        "tieu_de": "Buổi sáng ở chợ quê (văn bản mẫu)",
+        "tac_gia": "",
+        "doan": [
+          [
+            "Trời vừa hửng, ",
+            { "id": "m1", "t": "bà đã quẩy gánh rau ra chợ" },
+            ". Con đường đất còn ướt sương, ",
+            { "id": "m2", "t": "hai bên là những ruộng lúa đang thì con gái" },
+            "."
+          ],
+          [
+            "Đến chợ, ",
+            { "id": "m3", "t": "bà xếp từng bó rau thật ngay ngắn" },
+            ", ",
+            { "id": "m4", "t": "vẩy nước cho lá khỏi héo" },
+            ". Có người trả giá rẻ, ",
+            { "id": "m5", "t": "bà vẫn cười hiền" },
+            ". ",
+            { "id": "m6", "t": "Tiếng gà gáy vọng từ xóm bên" },
+            "."
+          ],
+          [
+            "Trưa, chợ vãn. ",
+            { "id": "m7", "t": "Bà dúi vào tay đứa cháu nhà hàng xóm mấy củ khoai" },
+            " rồi mới thong thả gánh về."
+          ]
+        ]
+      },
+      "yeu_cau": "Tìm những chi tiết cho thấy bà là người chăm chỉ, cẩn thận.",
+      "bang_chung": {
+        "bat_buoc": ["m1", "m3", "m4"],
+        "chap_nhan": []
+      },
+      "phan_hoi": {
+        "m1": "Dậy sớm, quẩy gánh ra chợ khi trời vừa hửng: chăm chỉ.",
+        "m3": "Xếp từng bó thật ngay ngắn: cẩn thận.",
+        "m4": "Vẩy nước giữ rau tươi: chu đáo, cẩn thận với hàng của mình.",
+        "m2": "Đây là cảnh vật hai bên đường, không nói về bà.",
+        "m5": "Chi tiết này cho thấy bà hiền hậu, dễ chịu — không phải chăm chỉ hay cẩn thận.",
+        "m6": "Âm thanh làng quê, không liên quan đến nhân vật.",
+        "m7": "Chi tiết này cho thấy bà tốt bụng, thương người — một phẩm chất khác với yêu cầu."
+      },
+      "giai_thich_chung": "Yêu cầu hỏi hai phẩm chất: chăm chỉ và cẩn thận. Chỉ chọn chi tiết về việc làm của bà thể hiện đúng hai phẩm chất đó; chi tiết về cảnh vật hay phẩm chất khác (hiền hậu, tốt bụng) là nhiễu."
+    },
+    {
+      "id": "nv2",
+      "van_ban": {
+        "tieu_de": "Buổi sáng ở chợ quê (văn bản mẫu)",
+        "tac_gia": "",
+        "doan": [
+          [
+            "Đến chợ, bà xếp rau ngay ngắn. Có người trả giá rẻ, ",
+            { "id": "m1", "t": "bà vẫn cười hiền" },
+            ". ",
+            { "id": "m2", "t": "Thấy bà cụ bán trứng bên cạnh ế hàng" },
+            ", ",
+            { "id": "m3", "t": "bà mời khách mua giúp" },
+            "."
+          ],
+          [
+            "Trưa, chợ vãn. ",
+            { "id": "m4", "t": "Bà dúi vào tay đứa cháu nhà hàng xóm mấy củ khoai" },
+            ", ",
+            { "id": "m5", "t": "rồi mới thong thả gánh về" },
+            "."
+          ]
+        ]
+      },
+      "yeu_cau": "Tìm hai chi tiết cho thấy bà biết quan tâm đến người khác.",
+      "bang_chung": {
+        "bat_buoc": ["m3", "m4"],
+        "chap_nhan": ["m2"],
+        "toi_thieu": 2
+      },
+      "phan_hoi": {
+        "m3": "Mời khách mua giúp người bán bên cạnh: quan tâm đến người khác bằng việc làm.",
+        "m4": "Cho cháu hàng xóm khoai: quan tâm, chia sẻ.",
+        "m2": "Chi tiết này cho thấy bà để ý đến người khác; chọn cũng hợp lý, nhưng việc làm ở vế sau mới là bằng chứng rõ nhất.",
+        "m1": "Cười hiền cho thấy bà hiền hậu, chưa phải hành động quan tâm đến ai.",
+        "m5": "Chỉ là hành động kết thúc buổi chợ."
+      },
+      "giai_thich_chung": "Bằng chứng tốt nhất là hành động hướng tới người khác. Chi tiết về thái độ của riêng bà (cười hiền) chưa đủ."
+    }
+  ]
+}
