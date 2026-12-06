@@ -834,7 +834,9 @@ export function createFallbackBlockBoss(bossType = 'thunder') {
 
 export function getCurrentBossData() { return currentBossData; }
 
+let _bossLoadGen = 0;
 export async function loadBossPoses(scene, element = 'thunder') {
+  const myLoad = ++_bossLoadGen;
   let el = element;
   if (typeof element === 'number') {
     el = ['thunder', 'fire', 'frost', 'thunder'][element] || 'thunder';
@@ -893,6 +895,12 @@ export async function loadBossPoses(scene, element = 'thunder') {
       console.error(`[Asset Error] FAILED loading rigged boss "${modelEl}":`, err);
     }
   }
+
+  // A newer load started while this one was downloading: let that one build
+  // the boss, otherwise both rigs end up in bossGroup (two bosses on top of
+  // each other).
+  if (myLoad !== _bossLoadGen) return bossGroup;
+  while (bossGroup.children.length > 0) bossGroup.remove(bossGroup.children[0]);
 
   if (gltf && gltf.scene && rigJson) {
     const r = buildRig(gltf.scene, rigJson, 6.4);
