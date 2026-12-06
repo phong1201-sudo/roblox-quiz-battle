@@ -737,60 +737,36 @@ class RoomManager {
         const fasterDamageTaken = fasterHasElem ? 1 : 2;
         const slowerDamageTaken = slowerHasElem ? 1 : 2;
 
-        if (fasterCorrect && slowerCorrect) {
-          // Cả hai cùng ĐÚNG -> Người nhanh đánh trước, người chậm né được: không ai mất máu
-          faster.correctAnswerCount = (faster.correctAnswerCount || 0) + 1;
-          slower.correctAnswerCount = (slower.correctAnswerCount || 0) + 1;
-          combatEvents.push({
-            type: 'dodge',
-            targetId: slower.id,
-            attackerId: faster.id,
-          });
-        } else if (fasterCorrect) {
-          // Người nhanh ĐÚNG, người chậm SAI -> Người chậm trúng đòn (-HP theo bộ đồ người chậm)
-          slower.hp = Math.max(0, slower.hp - slowerDamageTaken);
-          faster.correctAnswerCount = (faster.correctAnswerCount || 0) + 1;
-
+        // Luật 1 vs 1 (người nhanh ra đòn trước):
+        //   Cùng đúng  -> người nhanh đánh trúng người chậm, người chậm phản đòn trúng người nhanh
+        //   1 đúng 1 sai -> người đúng đánh trúng người sai, không có phản đòn
+        //   Cùng sai   -> người nhanh đánh, người chậm né; người chậm phản, người nhanh né (không ai mất máu)
+        const hitEvent = (attacker, victim, dmg, victimHasElem) => {
+          victim.hp = Math.max(0, victim.hp - dmg);
           combatEvents.push({
             type: 'attack',
-            attackerId: faster.id,
-            victimId: slower.id,
-            damage: slowerDamageTaken,
-            hasElemental: slowerHasElem,
-            attackerOutfit: faster.equipped?.outfit || 'default',
-            victimRemainingHp: slower.hp,
+            attackerId: attacker.id,
+            victimId: victim.id,
+            damage: dmg,
+            hasElemental: victimHasElem,
+            attackerOutfit: attacker.equipped?.outfit || 'default',
+            victimRemainingHp: victim.hp,
           });
+        };
+        if (fasterCorrect) faster.correctAnswerCount = (faster.correctAnswerCount || 0) + 1;
+        if (slowerCorrect) slower.correctAnswerCount = (slower.correctAnswerCount || 0) + 1;
+
+        if (fasterCorrect && slowerCorrect) {
+          hitEvent(faster, slower, slowerDamageTaken, slowerHasElem);
+          // the counter only if the slower one is still standing
+          if (slower.hp > 0) hitEvent(slower, faster, fasterDamageTaken, fasterHasElem);
+        } else if (fasterCorrect) {
+          hitEvent(faster, slower, slowerDamageTaken, slowerHasElem);
+        } else if (slowerCorrect) {
+          hitEvent(slower, faster, fasterDamageTaken, fasterHasElem);
         } else {
-          // Trường hợp 2: Người nhanh trả lời SAI -> Người chậm né được
-          combatEvents.push({
-            type: 'dodge',
-            targetId: slower.id,
-            attackerId: faster.id,
-          });
-
-          // Có 2 trường hợp tiếp theo:
-          if (!slowerCorrect) {
-            // Trường hợp 2a: Người chậm trả lời SAI -> Người nhanh né được, CẢ 2 ĐỀU KHÔNG MẤT MÁU!
-            combatEvents.push({
-              type: 'dodge',
-              targetId: faster.id,
-              attackerId: slower.id,
-            });
-          } else {
-            // Trường hợp 2b: Người chậm trả lời ĐÚNG -> Người nhanh trúng đòn (-HP theo bộ đồ người nhanh)
-            faster.hp = Math.max(0, faster.hp - fasterDamageTaken);
-            slower.correctAnswerCount = (slower.correctAnswerCount || 0) + 1;
-
-            combatEvents.push({
-              type: 'attack',
-              attackerId: slower.id,
-              victimId: faster.id,
-              damage: fasterDamageTaken,
-              hasElemental: fasterHasElem,
-              attackerOutfit: slower.equipped?.outfit || 'default',
-              victimRemainingHp: faster.hp,
-            });
-          }
+          combatEvents.push({ type: 'dodge', targetId: slower.id, attackerId: faster.id });
+          combatEvents.push({ type: 'dodge', targetId: faster.id, attackerId: slower.id });
         }
       }
     }
