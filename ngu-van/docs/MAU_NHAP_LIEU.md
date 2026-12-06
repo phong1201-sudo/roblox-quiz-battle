@@ -15,9 +15,12 @@ Trang: 12–14
 
 Nhiệm vụ 1.
 Văn bản: <tiêu đề văn bản hoặc đoạn trích>
+## Con đường
 Trời vừa hửng, [[bà đã quẩy gánh rau ra chợ]]. Con đường đất còn ướt sương, [[hai bên là ruộng lúa]].
+## Sạp rau
 Đến chợ, [[bà xếp từng bó rau thật ngay ngắn]], [[vẩy nước cho lá khỏi héo]].
 Yêu cầu: Tìm những chi tiết cho thấy bà là người chăm chỉ, cẩn thận.
+Từ khóa: chăm chỉ, cẩn thận
 Đáp án: 1, 3, 4
 Chấp nhận:
 Tối thiểu:
@@ -34,6 +37,8 @@ Nhiệm vụ 2.
 ### Luật
 
 - Mỗi **dòng** giữa `Văn bản:` và `Yêu cầu:` là một đoạn. Thơ: mỗi dòng thơ một dòng.
+- Dòng bắt đầu bằng `## <tên đồ vật>` mở một **trang** mới trong căn phòng điều tra (vd `## Tủ sách`). Không có dòng `##` nào thì không có căn phòng, con đọc thẳng toàn văn. Nên chia 4–6 trang.
+- `Từ khóa:` các cụm từ quan trọng trong đề, cách nhau bằng dấu phẩy, phải chép **nguyên văn** từ dòng `Yêu cầu:`. Có thể để trống.
 - Cụm chọn được đặt trong **ngoặc vuông đôi** `[[ ... ]]` — cả bằng chứng đúng **lẫn chi tiết nhiễu**. Ngoặc đơn `[...]` (dấu lược trích) để nguyên.
 - Mảnh được đánh số 1, 2, 3… theo thứ tự xuất hiện **trong từng nhiệm vụ**.
 - `Đáp án:` số các mảnh bắt buộc. `Chấp nhận:` mảnh chọn cũng không sai (có thể để trống). `Tối thiểu:` để trống = phải chọn đủ đáp án.

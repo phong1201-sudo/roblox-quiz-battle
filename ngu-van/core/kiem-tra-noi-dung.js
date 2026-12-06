@@ -1,5 +1,6 @@
 // Kiểm tra một bộ nhiệm vụ theo luật ở docs/01_KIEN_TRUC.md §3. Hàm thuần, trả về danh sách lỗi.
 import { layCacManh } from './van-ban.js';
+import { tachTu, timCho } from './cham-tu-khoa.js';
 
 const TRANG_THAI = ['nhap', 'da_doi_chieu'];
 const NGUON_BAT_BUOC = ['bo_sach', 'bai', 'doi_chieu_boi', 'ngay_doi_chieu'];
@@ -90,5 +91,37 @@ function kiemTraNhiemVuG01(nv, ten, them) {
   }
   for (const id of Object.keys(nv.phan_hoi ?? {})) {
     if (!cacManh.has(id)) them(`${ten}: phan_hoi có id "${id}" không tồn tại trong văn bản`);
+  }
+
+  // tu_khoa (tùy chọn): mỗi cụm phải có nguyên văn trong yeu_cau
+  if (nv.tu_khoa !== undefined) {
+    if (!Array.isArray(nv.tu_khoa)) them(`${ten}: tu_khoa phải là mảng`);
+    else {
+      const tuDe = tachTu(nv.yeu_cau);
+      for (const c of nv.tu_khoa) {
+        if (timCho(tuDe, tachTu(c)).length === 0) them(`${ten}: từ khóa "${c}" không có nguyên văn trong yeu_cau`);
+      }
+    }
+  }
+
+  // trang (tùy chọn): mỗi đồ vật trong phòng mở một trang gồm vài đoạn; phải phủ đủ mọi đoạn đúng một lần
+  if (nv.trang !== undefined) {
+    if (!Array.isArray(nv.trang) || nv.trang.length === 0) {
+      them(`${ten}: trang phải là mảng không rỗng`);
+    } else {
+      const soDoan = nv.van_ban.doan.length;
+      const daDung = new Map();
+      for (const [k, tr] of nv.trang.entries()) {
+        if (!String(tr?.ten ?? '').trim()) them(`${ten}: trang[${k}] thiếu "ten" (tên đồ vật)`);
+        for (const i of tr?.doan ?? []) {
+          if (!Number.isInteger(i) || i < 0 || i >= soDoan) them(`${ten}: trang[${k}] trỏ tới đoạn ${i} không tồn tại`);
+          else if (daDung.has(i)) them(`${ten}: đoạn ${i} nằm ở cả trang[${daDung.get(i)}] và trang[${k}]`);
+          else daDung.set(i, k);
+        }
+      }
+      for (let i = 0; i < soDoan; i++) {
+        if (!daDung.has(i)) them(`${ten}: đoạn ${i} chưa thuộc trang nào`);
+      }
+    }
   }
 }

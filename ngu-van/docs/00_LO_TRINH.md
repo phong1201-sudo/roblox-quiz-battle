@@ -121,7 +121,7 @@ Một game chỉ được đánh dấu hoàn thành khi:
 | Mã | Game | Trạng thái | Đặc tả | Nhánh |
 |---|---|---|---|---|
 | — | Khung dùng chung | **Đang build** | `01_KIEN_TRUC.md` | `feat/ngu-van-khung` |
-| G01 | Truy Tìm Bằng Chứng | **Chờ build** | `G01_TRUY_TIM_BANG_CHUNG.md` | `feat/ngu-van-g01` |
+| G01 | Truy Tìm Bằng Chứng | **Chờ build** (web, đặc tả 1.1) | `G01_TRUY_TIM_BANG_CHUNG.md` | `feat/ngu-van-g01` |
 | G02 | Thợ Săn Đề Bài | Chưa bắt đầu | | |
 | G03 | Giải Mã Ý Nghĩa | Chưa bắt đầu | | |
 | G04 | Thợ Săn Ngôn Từ | Chưa bắt đầu | | |
