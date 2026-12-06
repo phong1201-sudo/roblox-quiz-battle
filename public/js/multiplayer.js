@@ -284,7 +284,9 @@ export function triggerCountdownOverlay(seconds = 3, { mode, stage, players } = 
       align-items: center;
       justify-content: center;
       gap: 16px;
-      font-family: 'Press Start 2P', cursive;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      font-weight: 800;
+      padding: 0 16px;
       color: #fff;
       backdrop-filter: blur(8px);
       text-align: center;
@@ -306,13 +308,13 @@ export function triggerCountdownOverlay(seconds = 3, { mode, stage, players } = 
 
   const renderCountdown = (num) => {
     overlay.innerHTML = `
-      <div style="font-size: 14px; color: #00cfff; letter-spacing: 2px;">2/2 NGƯỜI CHƠI ĐÃ SẴN SÀNG!</div>
-      <div style="font-size: 16px; color: #ffcc00; margin: 4px 0;">${modeTitle}</div>
-      <div style="font-size: 11px; color: #aaa; margin-bottom: 12px;">${stageName}</div>
-      <div style="font-size: 64px; color: #ea580c; text-shadow: 0 0 20px #f59e0b, 4px 4px 0 #000; animation: pulse 0.5s ease-in-out;">
+      <div style="font-size: clamp(15px, 3.6vw, 22px); color: #00cfff; letter-spacing: 1px;">2/2 NGƯỜI CHƠI ĐÃ SẴN SÀNG!</div>
+      <div style="font-size: clamp(18px, 4.6vw, 30px); color: #ffcc00; margin: 4px 0;">${modeTitle}</div>
+      <div style="font-size: clamp(13px, 3.2vw, 20px); color: #cbd5e1; font-weight: 700; margin-bottom: 12px;">${stageName}</div>
+      <div style="font-size: clamp(64px, 18vw, 120px); font-weight: 900; line-height: 1.1; color: #ea580c; text-shadow: 0 0 20px #f59e0b, 4px 4px 0 #000; animation: pulse 0.5s ease-in-out;">
         ${num > 0 ? num : 'CHIẾN!'}
       </div>
-      <div style="font-size: 10px; color: #06d6a0; margin-top: 10px;">Đang đồng bộ đấu trường 3D...</div>
+      <div style="font-size: clamp(13px, 3vw, 18px); font-weight: 600; color: #06d6a0; margin-top: 10px;">Đang đồng bộ đấu trường 3D...</div>
     `;
   };
 

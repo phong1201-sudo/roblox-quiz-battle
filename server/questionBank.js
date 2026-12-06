@@ -273,6 +273,51 @@ function getBankSize(element) {
 // ── Public: sample N questions & shuffle their options ───────────────────────
 // Returns array of { question, options:[A,B,C,D], correctIndex, answer } —
 // the same shape roomManager.setQuestions() already stores.
+function _formatSample(q, qIdx) {
+  const tagged = q.options.map((text, i) => ({ text, isCorrect: i === q.correctIndex }));
+  const shuffledOpts = _shuffle(tagged);
+  const newCorrectIndex = shuffledOpts.findIndex(o => o.isCorrect);
+  return {
+    id:           q.id ?? qIdx + 1,
+    question:     q.question,
+    options:      shuffledOpts.map(o => o.text),
+    correctIndex: newCorrectIndex,
+    answer:       LETTERS[newCorrectIndex] || 'A',
+    subject:      q.subject,
+    explanation:  q.explanation,
+  };
+}
+
+/**
+ * Multiplayer: one question set PER player, with no question shared between
+ * the sets while the bank is big enough (k × count). When it isn't, each set
+ * still has `count` distinct questions and only the shortfall is borrowed.
+ */
+function sampleQuestionSets(element, difficulty, k = 2) {
+  const cfg  = DIFFICULTY_CONFIG[difficulty] || DIFFICULTY_CONFIG.medium;
+  const pool = getPlayableQuestions(element);
+  if (pool.length === 0 || k < 1) return [];
+  const per    = Math.min(cfg.count, pool.length);
+  const picked = _pickDistinct(_shuffle(pool), Math.min(per * k, pool.length));
+  const share  = Math.min(per, Math.floor(picked.length / k));
+  const sets = [];
+  for (let i = 0; i < k; i++) {
+    const own = picked.slice(i * share, (i + 1) * share);
+    if (own.length < per) {
+      const taken = new Set(own);
+      // borrow first from questions no set uses, then from the other sets
+      const unused = _shuffle(pool.filter(q => !picked.includes(q)));
+      const others = _shuffle(picked.filter(q => !taken.has(q)));
+      for (const q of [...unused, ...others]) {
+        if (own.length >= per) break;
+        if (!taken.has(q)) { own.push(q); taken.add(q); }
+      }
+    }
+    sets.push(_shuffle(own).map(_formatSample));
+  }
+  return sets;
+}
+
 function sampleQuestions(element, difficulty) {
   const cfg  = DIFFICULTY_CONFIG[difficulty] || DIFFICULTY_CONFIG.medium;
   const pool = getPlayableQuestions(element);
@@ -591,6 +636,7 @@ async function hydrateExam(store) {
 
 module.exports = {
   sampleQuestions,
+  sampleQuestionSets,
   getBankSize,
   getBatches,
   getOverview,
