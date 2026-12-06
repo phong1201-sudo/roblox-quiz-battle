@@ -1,7 +1,46 @@
 {
  "name": "fire",
- "note": "v3 (2026-12-06): one-hand hammer held upright in armL (viewer's right). Model space after node rotation (Y up, facing +Z). First matching part wins; leftovers -> torso.",
+ "note": "v3 (2026-12-06): one-hand hammer held upright in armL (viewer's right). Model space after node rotation (Y up, facing +Z). First matching part wins; leftovers -> torso. Hammer head ('hammerhead') is replaced by a solid block with the flame drawing baked on (rig 'solid').",
  "parts": [
+  {
+   "name": "hammerhead",
+   "parent": "weapon",
+   "pivot": [
+    0.275,
+    0.445,
+    0.0
+   ],
+   "boxes": [
+    [
+     [
+      0.103,
+      0.755,
+      -0.3
+     ],
+     [
+      0.44,
+      0.95,
+      0.3
+     ]
+    ]
+   ],
+   "solid": {
+    "center": [
+     0.2756,
+     0.84,
+     0.082
+    ],
+    "size": [
+     0.17,
+     0.17,
+     0.36
+    ],
+    "image": "/assets/characters3d/fire_hammer.webp?v=1",
+    "endColor": "#3b2f2f",
+    "band": 0.03,
+    "capColor": "#b91c1c"
+   }
+  },
   {
    "name": "weapon",
    "parent": "armL",
@@ -32,18 +71,6 @@
      [
       0.3,
       0.765,
-      0.3
-     ]
-    ],
-    [
-     [
-      0.103,
-      0.755,
-      -0.3
-     ],
-     [
-      0.44,
-      0.95,
       0.3
      ]
     ]

@@ -550,7 +550,7 @@ function loadRiggedSource(outfit) {
   // No Draco on these GLBs (doc section 0), so no DRACOLoader needed here.
   p = Promise.all([
     loader.loadAsync(`/assets/characters3d/${outfit}.glb?v=4`),
-    fetch(`/assets/characters3d/${outfit}.rig.json?v=4`).then(r => r.json()),
+    fetch(`/assets/characters3d/${outfit}.rig.json?v=6`).then(r => r.json()),
   ]).then(([gltf, rigJson]) => ({ scene: gltf.scene, rigJson }));
   riggedSourceCache.set(outfit, p);
   return p;
@@ -690,6 +690,7 @@ async function createRiggedPlayerInstance(scene, outfit, homePos = { x: -4.5, y:
   const hasOutfit = !inv || inv.includes('outfit');
   const hasWeapon = !inv || inv.includes('weapon');
   if (r.parts.weapon) r.parts.weapon.visible = hasWeapon;
+  if (r.joints.hammerhead) r.joints.hammerhead.visible = hasWeapon;   // solid hammer head (fire)
 
   const P = getPoseDefs()[outfit];
   let fromName = 'idle', toName = 'idle', blendT = 1, blendDur = 0.15;
