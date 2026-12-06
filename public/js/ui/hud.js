@@ -276,7 +276,33 @@ function _bindExamImageZoom() {
   if (_examImgZoomBound) return;
   _examImgZoomBound = true;
   const frame = document.getElementById('exam-image-frame');
-  if (frame) frame.addEventListener('click', () => frame.classList.toggle('examimg-full'));
+  if (frame) frame.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const img = document.getElementById('exam-image-el');
+    if (img && img.src) openExamImageViewer(img.src);
+  });
+}
+
+/**
+ * Full-screen viewer for a question figure: its own layer on top of everything,
+ * with a big "✕ Đóng" button; tapping anywhere (or Esc / Back) closes it.
+ * (The old version enlarged the arena frame itself and could get stuck there.)
+ */
+function openExamImageViewer(src) {
+  closeExamImageViewer();
+  const v = document.createElement('div');
+  v.id = 'exam-image-viewer';
+  v.innerHTML = `<img alt="Hình câu hỏi" src="${src}"><button type="button" class="eiv-close">✕ Đóng</button>`;
+  const close = (e) => { if (e) { e.preventDefault(); e.stopPropagation(); } closeExamImageViewer(); };
+  v.addEventListener('click', close);
+  v.querySelector('.eiv-close').addEventListener('click', close);
+  document.body.appendChild(v);
+  document.addEventListener('keydown', _eivKey);
+}
+function _eivKey(e) { if (e.key === 'Escape') closeExamImageViewer(); }
+function closeExamImageViewer() {
+  document.getElementById('exam-image-viewer')?.remove();
+  document.removeEventListener('keydown', _eivKey);
 }
 
 function showExamImage(src, index) {
@@ -285,6 +311,7 @@ function showExamImage(src, index) {
   const label = document.getElementById('exam-image-label');
   if (!frame || !img) return;
   frame.classList.remove('examimg-fading', 'examimg-full');
+  closeExamImageViewer();
   if (!src) { frame.style.display = 'none'; img.removeAttribute('src'); return; }
   _bindExamImageZoom();
   img.src = src;
@@ -295,6 +322,7 @@ function showExamImage(src, index) {
 /** Fades the figure out over 0.2s, then hides it; resolves once done (doc §3). */
 function hideExamImageForAttack() {
   const frame = document.getElementById('exam-image-frame');
+  closeExamImageViewer();
   if (!frame || frame.style.display === 'none') return Promise.resolve();
   frame.classList.remove('examimg-full');
   frame.classList.add('examimg-fading');
