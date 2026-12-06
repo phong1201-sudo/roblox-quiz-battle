@@ -1564,6 +1564,7 @@ const sendQuestion = (code) => {
       total:    room.questions.length,
       question: q.question,
       options:  q.options,
+      image:    q.image || '',
       timeLimit,
     });
   }
@@ -1665,7 +1666,25 @@ const resolveQuestion = (code) => {
       // ── PERFECT loot grants ────────────────────────────────────────────────
       const lootGrants = [];
       const cardGrants = [];
-      if (verdict === 'PERFECT' && room.bossElement === 'mutant') {
+      const examGrants = [];
+      if (room.isExam) {
+        // Luyện thi: no outfit pieces / boss cards — each player's result goes to
+        // their exam wallet (plays/wins/perfects per boss, +10 minutes per PERFECT),
+        // exactly like the single-player exam.
+        const nQ = room.questions.length;
+        for (const p of room.players.values()) {
+          if (!p.userId) continue;
+          let v = verdicts[p.id];
+          if (!v) {   // 1 vs 1: PERFECT by the same 1-miss rule, otherwise win/lose
+            if ((p.correctAnswerCount || 0) >= nQ - 1) v = 'PERFECT';
+            else v = (winner && (winner.id === p.id || winner === p.id)) ? 'VICTORY' : 'DEFEAT';
+          }
+          const boss = room.bossElement || room.stage;
+          examGrants.push(examWallet.earn(p.userId, boss, v)
+            .then(r => (r && r.ok ? { playerId: p.id, verdict: v, gained: r.gained || 0, newTier: r.newTier || null } : null))
+            .catch(() => null));
+        }
+      } else if (verdict === 'PERFECT' && room.bossElement === 'mutant') {
         // The special boss gives phone-time cards instead of outfit pieces
         for (const p of room.players.values()) {
           if (!p.userId) continue;
@@ -1715,14 +1734,17 @@ const resolveQuestion = (code) => {
         element: room.bossElement || room.stage || 'thunder',
         lootGrants,
         cardGrants: [],
+        isExam: !!room.isExam,
+        examGrants: [],
       };
       room.phase = 'GAME_OVER';
-      if (cardGrants.length === 0) {
+      if (cardGrants.length === 0 && examGrants.length === 0) {
         io.to(code).emit('game_over', gameOver);
       } else {
-        // Card saves are async (MongoDB); wait for them so every winner sees their card
-        Promise.all(cardGrants).then(granted => {
-          gameOver.cardGrants = granted.filter(Boolean);
+        // Card / wallet saves are async (MongoDB); wait so every player sees their reward
+        Promise.all([Promise.all(cardGrants), Promise.all(examGrants)]).then(([cg, eg]) => {
+          gameOver.cardGrants = cg.filter(Boolean);
+          gameOver.examGrants = eg.filter(Boolean);
           io.to(code).emit('game_over', gameOver);
         });
       }
@@ -1744,6 +1766,9 @@ function startMatchForRoom(code, options = {}) {
 
   roomManager.startGame(code, room.hostId);
   room.matchDifficulty = options.difficulty || 'hard';
+  // Luyện thi in multiplayer: the room's "difficulty" is 'exam' -> the boss's
+  // fixed exam set (all its questions, with figures), shuffled per player.
+  room.isExam = room.matchDifficulty === 'exam';
 
   const BOSS_ELEMENTS = ['thunder', 'fire', 'frost', 'mutant'];
   const stage = options.element || room.stage || room.bossElement || 'thunder';
@@ -1758,11 +1783,19 @@ function startMatchForRoom(code, options = {}) {
     bankQuestions = questionParser.getDemoQuestions();
   }
 
+  if (room.isExam) {
+    const examQs = questionBank.getExamQuestions(stage);
+    if (examQs.length) bankQuestions = examQs;
+  }
   roomManager.setQuestions(code, bankQuestions);
   // Each player gets their own set from this boss's bank (no shared questions,
   // so teammates/opponents can't prompt each other).
   const playerIds = Array.from(room.players.keys());
-  const sets = questionBank.sampleQuestionSets(stage, options.difficulty || 'hard', playerIds.length);
+  // Exam: the set is fixed, so everyone gets the same questions but in their own
+  // order with their own option order (still no prompting each other).
+  const sets = room.isExam
+    ? playerIds.map(() => questionBank.getExamQuestions(stage))
+    : questionBank.sampleQuestionSets(stage, options.difficulty || 'hard', playerIds.length);
   if (sets.length === playerIds.length && sets.every(s => s.length === room.questions.length)) {
     room.playerQuestions = {};
     playerIds.forEach((id, i) => { room.playerQuestions[id] = sets[i]; });
@@ -1781,6 +1814,7 @@ function startMatchForRoom(code, options = {}) {
     stage: room.stage,
     bossElement: room.stage,
     element: room.stage,
+    isExam: !!room.isExam,
     totalHp: room.totalHp,
     bossHp: room.bossHp,
     bossMaxHp: room.bossMaxHp || room.totalHp,

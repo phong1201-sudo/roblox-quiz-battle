@@ -501,7 +501,7 @@ function explainAndRecord(data) {
   const isCorrect  = myAnswer != null && myAnswer === data.correctAnswer;
   const q = shownQuestion || { question: '', options: [] };
   const element = window.gameState?.bossElement || window.gameState?.stage || '';
-  const isExam = window.gameState?.mode === 'exam';
+  const isExam = window.gameState?.mode === 'exam' || window.gameState?.difficulty === 'exam';
   // A fallen teammate only watches: show the explanation, but don't log a "wrong" answer
   const reported = _knockedOut ? false : Notebook.recordAnswer({
     game: isExam ? 'exam' : 'battle', element, question: q.question, options: q.options,
