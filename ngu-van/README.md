@@ -15,8 +15,8 @@ Một phần của sảnh **Vương Quốc Ngôn Từ**. Dùng chung tài khoả
 
 ```bash
 npm install          # ở gốc repo (một lần)
-npm run nv:kiem-tra  # kiểm tra mọi file nội dung
-npm run nv:test      # test lõi chấm điểm và kiểm tra nội dung
+npm run kiem-tra  # kiểm tra mọi file nội dung
+npm test      # test lõi chấm điểm và kiểm tra nội dung
 npm start            # chạy sảnh; sau khi G01 xong: http://localhost:3000/ngu-van/
 ```
 

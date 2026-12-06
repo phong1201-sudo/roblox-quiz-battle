@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Kiểm tra toàn bộ ngu-van/content/**/*.json. Thoát mã 1 nếu có lỗi.
-// Chạy: npm run nv:kiem-tra
+// Chạy: npm run kiem-tra
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';

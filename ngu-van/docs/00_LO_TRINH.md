@@ -109,7 +109,7 @@ Một game chỉ được đánh dấu hoàn thành khi:
 - [ ] Dữ liệu học tập tách khỏi code.
 - [ ] Thay asset không làm hỏng gameplay.
 - [ ] Có hướng dẫn chạy và ghi chú lỗi còn tồn tại.
-- [ ] **[Mới 1.1]** `npm run nv:kiem-tra` và `npm run nv:test` đều qua.
+- [ ] **[Mới 1.1]** `npm run kiem-tra` và `npm test` đều qua.
 - [ ] **[Mới 1.1]** Chơi thử trên điện thoại thật; một lượt nằm trong 5–10 phút.
 - [ ] **[Mới 1.1]** Con chơi thử ít nhất một lượt; ghi lại chỗ con vướng vào `docs/Gxx_*.md` mục "Sau chơi thử".
 - [ ] **[Mới 1.1]** Nhiệm vụ chưa đạt được đưa vào Sổ ghi nhớ.

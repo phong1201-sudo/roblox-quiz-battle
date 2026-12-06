@@ -2,7 +2,11 @@
 
 Tài liệu cho Claude và Ái phi AG. Giữ ngắn; chỉ ghi những gì đã chốt.
 
-## 1. Vị trí trong sảnh
+## 0. Giai đoạn thử: chạy độc lập
+
+Đến khi bộ game chạy ổn, Ngữ Văn **không đụng vào Quiz Battle**: mọi thứ nằm trong `ngu-van/`, sống trên nhánh nền `ngu-van` (tạo từ `main`). Chạy thử bằng một server tĩnh nhỏ của riêng `ngu-van/`. Tài khoản, Sổ ghi nhớ và Admin của sảnh (mục 2) chỉ nối ở **đợt ghép**: khi đó nhánh `ngu-van` được merge vào `main` và thêm vài dòng route vào `server/index.js`.
+
+## 1. Vị trí trong sảnh (sau khi ghép)
 
 ```
 roblox-quiz-battle/

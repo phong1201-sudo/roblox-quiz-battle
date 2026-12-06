@@ -1,6 +1,8 @@
 # Lệnh giao việc cho Ái phi AG — Khung Ngữ Văn + G01 Truy Tìm Bằng Chứng
 
-**Nhánh:** tạo `feat/ngu-van-g01` từ `main` (sau khi khung `feat/ngu-van-khung` đã merge).
+**Nhánh:** tạo `feat/ngu-van-g01` từ nhánh nền `ngu-van`, PR vào `ngu-van`.
+
+> **Tạm dừng — chưa giao.** Lệnh này viết trước khi chốt chạy độc lập và dùng tối đa tài nguyên có sẵn. Sẽ viết lại sau khi chốt plan G01 và thử nghiệm H5P. Các bước nối server/Admin/Sổ ghi nhớ của sảnh dời sang đợt ghép.
 **Đọc trước:** `ngu-van/AGENTS.md`, `ngu-van/docs/01_KIEN_TRUC.md`, `ngu-van/docs/G01_TRUY_TIM_BANG_CHUNG.md`.
 **Không được sửa:** `ngu-van/core/`, các test có sẵn trong `ngu-van/tests/`, `ngu-van/content/_mau/`.
 **Không thêm thư viện npm.** `mammoth` (đọc Word) đã có sẵn trong repo.
@@ -56,7 +58,7 @@ Thêm API danh sách bộ: `GET /api/ngu-van/bo?game=G01&nhap=0|1` → `[{ id, t
 
 ## Nghiệm thu (tự kiểm trước khi báo)
 
-- [ ] `npm run nv:kiem-tra`, `npm run nv:test` qua.
+- [ ] `npm run kiem-tra`, `npm test` qua.
 - [ ] `/` (Quiz Battle) vẫn chạy bình thường.
 - [ ] `/ngu-van/?nhap=1`: chơi hết bộ mẫu; thử đủ 5 trường hợp đúng / sai / thiếu / thừa / bỏ qua và thấy phản hồi đúng.
 - [ ] `/ngu-van/` (không `nhap`) không hiện bộ mẫu.

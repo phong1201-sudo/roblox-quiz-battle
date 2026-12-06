@@ -73,7 +73,7 @@ Cập nhật lần cuối: 01/12/2026.
 
 ## 4. Game sắp làm
 
-- **Series Ngữ Văn (06/12/2026):** thay cho hai game Văn lớn trước đây (Thám Tử, Thợ Rèn), làm 8 mini-game rèn kỹ năng G01–G08 (có thể thêm G09+). Toàn bộ nằm ở `ngu-van/`; bắt đầu từ `ngu-van/README.md` và `ngu-van/docs/00_LO_TRINH.md`. Mỗi game được bàn trong một đoạn chat riêng của project này.
+- **Hai game hỗ trợ con học Văn học.** Mỗi game được bàn trong một đoạn chat riêng của project này.
 - **Ý tưởng cũ đã bàn:** leo tháp, phòng thoát hiểm. Đại vương có app tạo 3D từ ảnh 2D.
 - **Quy trình cho mỗi game:**
   1. Bàn trong chat riêng.

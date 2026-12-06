@@ -9,6 +9,6 @@
 5. **Không thêm framework, build step hay thư viện npm** nếu lệnh giao việc không cho phép. HTML + JS module thuần.
 6. **Điện thoại trước:** chữ ≥ 17px, vùng chạm ≥ 44px, không bắt buộc kéo-thả.
 7. **Asset** chỉ ở `web/assets/<game>/`, tham chiếu qua `web/<game>/theme.js`.
-8. Trước khi báo xong: `npm run nv:kiem-tra` và `npm run nv:test` phải qua; không làm hỏng Quiz Battle (mở `/` vẫn chạy).
-9. Làm trên nhánh được giao, commit nhỏ, tiếng Việt có dấu. Không merge vào `main` — Claude review rồi merge.
+8. Trước khi báo xong: trong `ngu-van/`, `npm run kiem-tra` và `npm test` phải qua.
+9. **Giai đoạn thử, Ngữ Văn tách khỏi Quiz Battle:** không sửa file nào ngoài `ngu-van/`. Nhánh nền là `ngu-van`; mỗi việc một nhánh `feat/ngu-van-...` tạo từ `ngu-van`, PR vào `ngu-van`, không bao giờ vào `main`. Commit nhỏ, tiếng Việt có dấu.
 10. Báo cáo cuối: đã làm gì, chưa làm gì, lỗi còn tồn tại, cách chạy thử.

@@ -2,5 +2,9 @@
   "name": "ngu-van",
   "private": true,
   "type": "module",
-  "description": "Series mini-game rèn kỹ năng Ngữ văn trong sảnh Vương Quốc Ngôn Từ. Chỉ khai báo ES module cho thư mục này; không có dependency riêng."
+  "description": "Series mini-game rèn kỹ năng Ngữ văn. Chạy độc lập với Quiz Battle trong giai đoạn thử; chỉ ghép vào sảnh khi đã ổn.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "kiem-tra": "node tools/kiem-tra-noi-dung.js"
+  }
 }
