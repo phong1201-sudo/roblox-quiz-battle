@@ -407,6 +407,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     on('game_over', (data) => {
         Audio.setInBattle(false);
+        // Team vs Boss is judged per player (a fallen teammate keeps their own result)
+        if (data.verdicts && data.verdicts[socket.id]) {
+            data.verdict  = data.verdicts[socket.id];
+            data.nearMiss = !!data.nearMisses?.[socket.id];
+        }
         // ── Server already handled loot persistence — just sync client state ──
         const user = Auth.getCurrentUser();
         const myGrant = data.lootGrants?.find(g => g.playerId === socket.id);

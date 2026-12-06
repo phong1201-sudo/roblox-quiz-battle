@@ -1640,6 +1640,18 @@ const resolveQuestion = (code) => {
       const verdict = (room.mode === 'team_vs_boss' || room.mode === 'pve')
         ? roomManager.getPveVerdict(code)
         : null;
+      // Team vs Boss is judged per player: one knocked-out teammate must not
+      // cost the other their PERFECT / reward.
+      const verdicts = {};
+      const nearMisses = {};
+      if (verdict) {
+        const nQ = room.questions.length;
+        for (const p of room.players.values()) {
+          verdicts[p.id] = roomManager.getPlayerVerdict(code, p.id);
+          nearMisses[p.id] = verdicts[p.id] === 'PERFECT' && (p.correctAnswerCount || 0) < nQ;
+        }
+      }
+      const isPerfectFor = (p) => verdicts[p.id] === 'PERFECT' && !p.knockedOut;
 
       // ── PERFECT loot grants ────────────────────────────────────────────────
       const lootGrants = [];
@@ -1648,7 +1660,7 @@ const resolveQuestion = (code) => {
         // The special boss gives phone-time cards instead of outfit pieces
         for (const p of room.players.values()) {
           if (!p.userId) continue;
-          if ((p.correctAnswerCount || 0) < room.questions.length - 1) continue;   // 1 miss allowed
+          if (!isPerfectFor(p)) continue;   // per player: 1 miss allowed, not knocked out
           cardGrants.push(cards.grant(p.userId, room.matchDifficulty || 'hard', {
             questions: room.questions.length, mode: room.mode,
           }).then(r => (r.ok ? { playerId: p.id, card: r.card } : null)).catch(() => null));
@@ -1657,8 +1669,8 @@ const resolveQuestion = (code) => {
         const elem = room.bossElement;
         for (const p of room.players.values()) {
           if (!p.userId) continue;
-          // A player keeps the reward with at most one wrong answer
-          if ((p.correctAnswerCount || 0) < room.questions.length - 1) continue;
+          // A player keeps the reward with at most one wrong answer (and still standing)
+          if (!isPerfectFor(p)) continue;
           // Same rule as single player: easy -> weapon, medium -> outfit, hard -> full set
           const piecesToGrant = PERFECT_REWARD_PIECES[room.matchDifficulty] || [];
           if (piecesToGrant.length === 0) continue;
@@ -1686,6 +1698,9 @@ const resolveQuestion = (code) => {
         scores,
         verdict,
         nearMiss: verdict === 'PERFECT' && !!room.perfectNearMiss,
+        verdicts,
+        nearMisses,
+        knockedOut: Array.from(room.players.values()).filter(p => p.knockedOut).map(p => p.id),
         mode: room.mode,
         stage: room.stage || room.bossElement || 'thunder',
         element: room.bossElement || room.stage || 'thunder',

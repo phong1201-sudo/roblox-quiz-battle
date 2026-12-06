@@ -27,11 +27,48 @@ function restoreQuizCard() {
 
 // ── Module-level answer lock: prevents double submission within one question cycle ──
 let _answerLock = false;
+// Team vs Boss: this player is at 0 HP ("gục") — still sees the questions to
+// study, but can't answer any more (the server no longer counts them).
+let _knockedOut = false;
+
+export function isKnockedOut() { return _knockedOut; }
+export function getMyId() { return socket.id || window.myId || currentState?.myId || null; }
+
+export function setKnockedOut(on) {
+  _knockedOut = !!on;
+  let banner = document.getElementById('ko-banner');
+  if (_knockedOut && !banner) {
+    banner = document.createElement('div');
+    banner.id = 'ko-banner';
+    banner.textContent = '💤 Đã gục – xem đồng đội chiến đấu';
+    banner.style.cssText = [
+      'position:fixed', 'left:50%', 'top:calc(env(safe-area-inset-top,0px) + 64px)',
+      'transform:translateX(-50%)', 'z-index:60', 'pointer-events:none',
+      'padding:8px 16px', 'border-radius:999px', 'background:rgba(15,23,42,.82)',
+      'color:#e2e8f0', 'font:700 clamp(14px,2.2vw,20px) "Be Vietnam Pro",system-ui,sans-serif',
+      'border:1px solid rgba(148,163,184,.5)', 'box-shadow:0 4px 18px rgba(0,0,0,.35)',
+      'white-space:nowrap',
+    ].join(';');
+    document.body.appendChild(banner);
+  }
+  if (banner) banner.style.display = _knockedOut ? 'block' : 'none';
+  if (_knockedOut) lockForKnockout();
+}
+
+function lockForKnockout() {
+  _answerLock = true;
+  shownAnswered = true;
+  ['a','b','c','d'].forEach(l => {
+    const b = document.getElementById(`btn-answer-${l}`);
+    if (b) { b.disabled = true; b.style.pointerEvents = 'none'; b.style.opacity = '0.6'; }
+  });
+}
 
 export function init(gameState) {
   currentState = gameState;
   myAnswer = null;
   _answerLock = false;
+  setKnockedOut(false);
   shownIndex = -1;
   shownAnswered = false;
   shownQuestion = null;
@@ -342,8 +379,9 @@ export function showQuestion(data) {
     });
 
     clearFeedback();
+    if (_knockedOut) lockForKnockout();
     startTimer(data.timeLimit || 30, () => {
-      if (!myAnswer) {
+      if (!myAnswer && !_knockedOut) {
         if (currentState && currentState.isSinglePlayer) {
           disableButtons();
           evaluateSinglePlayerAnswer(null);
@@ -389,7 +427,7 @@ export function showResult(data) {
     } else {
       showCombatText(`⚔ HIT! -${dmg}`, '#06d6a0');
     }
-  } else {
+  } else if (!_knockedOut) {
     showFeedback(false);
     try { Audio.playWrong(); } catch(e) {}
     showCombatText('💥 MISS', '#ef233c');
@@ -436,12 +474,13 @@ function explainAndRecord(data) {
   const q = shownQuestion || { question: '', options: [] };
   const element = window.gameState?.bossElement || window.gameState?.stage || '';
   const isExam = window.gameState?.mode === 'exam';
-  const reported = Notebook.recordAnswer({
+  // A fallen teammate only watches: show the explanation, but don't log a "wrong" answer
+  const reported = _knockedOut ? false : Notebook.recordAnswer({
     game: isExam ? 'exam' : 'battle', element, question: q.question, options: q.options,
     correctIndex: correctIdx, chosenIndex: chosenIdx, correct: isCorrect, image: q.image,
   });
   const saved = reported && !isCorrect;
-  try { window.__arenaReact?.(isCorrect ? 'correct' : 'wrong'); } catch (e) { /* no crowd here */ }
+  if (!_knockedOut) { try { window.__arenaReact?.(isCorrect ? 'correct' : 'wrong'); } catch (e) { /* no crowd here */ } }
   const isSingle = Boolean(currentState && currentState.isSinglePlayer);
   explanationGate = Notebook.showExplanation({
     isCorrect,

@@ -627,6 +627,48 @@ export function handleCorrectAnswer(selectedElement, isFullSet, onTurnFinished, 
  * @param {Object} ev - Combat event payload
  * @param {Function} onDone - Callback to release combat turn lock
  */
+/**
+ * Team vs Boss: a player at 0 HP "gục" — kneels (sinks and leans forward),
+ * stays in the hurt pose and greys out for the rest of the match.
+ */
+export function knockOutFighter(inst) {
+  if (!inst || !inst.group || inst.downed) return;
+  inst.downed = true;
+  const origSetPose = inst.setPose;
+  if (typeof origSetPose === 'function') {
+    origSetPose('hit');
+    inst.setPose = () => origSetPose('hit');   // nothing brings a fallen fighter back up
+  }
+  inst.playHurt = ({ onDone } = {}) => { if (onDone) onDone(); };
+  inst.playDodge = ({ onDone } = {}) => { if (onDone) onDone(); };
+  // Grey, half-faded look (materials are shared between instances: clone first)
+  inst.group.traverse((c) => {
+    if (!c.isMesh || !c.material) return;
+    const fade = (m) => {
+      const mm = m.clone();
+      if (mm.color) mm.color.lerp(new THREE.Color(0x6b7280), 0.65);
+      if (mm.emissive) mm.emissive.setHex(0x000000);
+      mm.transparent = true;
+      mm.opacity = 0.6;
+      return mm;
+    };
+    c.material = Array.isArray(c.material) ? c.material.map(fade) : fade(c.material);
+  });
+  const g = inst.group;
+  g.rotation.order = 'YXZ';
+  const home = inst.homePos || { x: g.position.x, y: g.position.y, z: g.position.z };
+  const y0 = g.position.y, y1 = (home.y || 0) - 0.55;
+  const t0 = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - t0) / 650);
+    const e = 1 - Math.pow(1 - t, 3);
+    g.position.set(home.x, y0 + (y1 - y0) * e, home.z);
+    g.rotation.x = 0.38 * e;
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 export function executeCombatTurn(ev, onDone) {
   let doneHandled = false;
   const safeOnDone = () => {
@@ -645,6 +687,28 @@ export function executeCombatTurn(ev, onDone) {
     clearTimeout(turnSafetyTimer);
     safeOnDone();
   };
+
+  // Each event carries the boss maximum at that moment (it drops when a teammate falls)
+  if (ev.bossMaxHp && window.gameState) window.gameState.bossMaxHp = ev.bossMaxHp;
+
+  if (ev.type === 'knockout') {
+    const fallen = getFighterInstance(ev.playerId);
+    knockOutFighter(fallen);
+    const isMe = !!ev.playerId && ev.playerId === hud.getMyId?.();
+    if (isMe) hud.setKnockedOut?.(true);
+    VFX.showCombatFloatingBanner(isMe ? 'BẠN ĐÃ GỤC!' : (`${fallen?.name || 'ĐỒNG ĐỘI'} ĐÃ GỤC!`), '#94a3b8');
+    if (ev.bossHalved && Effects.spawnDamageNumber) {
+      const bossObj = Boss.getBossObject?.();
+      if (bossObj?.position) {
+        const p = bossObj.position;
+        Effects.spawnDamageNumber(new THREE.Vector3(p.x, p.y + 3.2, p.z), 'BOSS YẾU ĐI!', '#fbbf24', 34);
+      }
+    }
+    if (window.gameState && ev.bossMaxHp) window.gameState.bossMaxHp = ev.bossMaxHp;
+    try { hud.updateHpBars?.(null, ev.currentBossHp); } catch (e) {}
+    setTimeout(doneWrapper, 1300);
+    return;
+  }
 
   const mode = window.gameState?.mode || 'team_vs_boss';
   const isPvP = (mode === 'pvp_1v1' || mode === 'pvp' || (ev.victimId && ev.victimId !== 'boss' && ev.attackerId !== 'boss'));
