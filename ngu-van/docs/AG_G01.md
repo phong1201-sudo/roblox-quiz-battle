@@ -42,3 +42,18 @@ Làm lần lượt, mỗi bước một commit, chạy `npm test` trong `ngu-van
 - Viết `ngu-van/docs/TEST_REPORT.md`: bảng ca kiểm thử, kết quả, đã test / chưa test, lỗi còn tồn tại, kèm 3 ảnh chụp màn hình điện thoại (`docs/img/`).
 - Cập nhật `ngu-van/README.md` mục Chạy.
 - Đẩy nhánh, mở PR vào `ngu-van`, báo cáo theo `AGENTS.md` mục 10. **Không báo PASS cho điều chưa chạy.**
+
+## Bước 5 — Chạy không cần mạng (PWA) và Nạp bài trên máy (bổ sung 07/12)
+
+Lý do: nội dung thật (thơ, SGK) **không bao giờ** lên mạng. App công khai chỉ có code; nội dung phụ huynh nạp trên điện thoại, lưu tại máy.
+
+- **Đường dẫn tương đối** trong mọi import và tài nguyên (`AGENTS.md` mục 4).
+- **PWA:** `web/manifest.webmanifest` (tên "Vương Quốc Ngôn Từ – Ngữ Văn", icon từ ảnh thám tử, `display: standalone`) + `web/sw.js` cache toàn bộ vỏ app (`web/`, `core/`, asset, thư viện). Mở lần đầu có mạng, sau đó chơi hoàn toàn offline. Có nút "Cập nhật" khi có bản mới.
+- **Nạp bài:** nút ở màn chính, nhận `.docx` và `.json`.
+  - `.docx`: đọc trong trình duyệt bằng `mammoth.browser.min.js` (lấy từ `node_modules/mammoth/mammoth.browser.min.js`, chép vào `web/vendor/`, giữ file LICENSE) → `extractRawText`.
+  - Hàm chuyển phải dùng chung cho CLI và trình duyệt: đặt ở `core/word-sang-bo.js` (**được phép** tạo file này trong `core/`), `tools/word-sang-json.js` chỉ là vỏ CLI gọi nó.
+  - Bỏ qua mọi dòng trước dòng `Bộ:`. Kiểm bằng `kiemTraBo`; lỗi → hiện danh sách lỗi tiếng Việt (kèm số nhiệm vụ), không lưu.
+  - Lưu vào IndexedDB (kho `bo`, khóa = `Mã bộ`); nạp lại cùng mã → hỏi ghi đè. Có nút xóa bộ.
+- **Danh sách bộ:** bộ đã nạp trên máy luôn hiện (gắn nhãn "Nháp" nếu `trang_thai` là `nhap`); bộ `_mau/` chỉ hiện với `?nhap=1`. API `/ngu-van/api/bo` ở bước 1 chỉ còn dùng cho bộ mẫu khi chạy thử.
+- **Đưa lên GitHub Pages:** workflow `.github/workflows/ngu-van-pages.yml` (**ngoại lệ được phép** sửa ngoài `ngu-van/`) chạy khi push nhánh `ngu-van`: dựng thư mục `site/ngu-van/` = nội dung `web/` + `core/` (thành `site/ngu-van/core/`) + `content/_mau/` (thành `site/ngu-van/content/_mau/`), rồi deploy bằng `actions/deploy-pages`. **Không** đưa thư mục `content/` nào khác. Địa chỉ dự kiến: `https://phong1201-sudo.github.io/roblox-quiz-battle/ngu-van/`.
+- Test: nạp `docs/MAU_NHAP_LIEU.md` (bản .docx tự tạo khi test) trên điện thoại, tắt wifi, chơi được; xóa bộ; nạp file lỗi thấy lỗi rõ ràng.

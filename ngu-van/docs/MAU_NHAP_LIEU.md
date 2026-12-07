@@ -1,6 +1,8 @@
 # Mẫu nhập liệu Word — Ngữ Văn
 
-Phụ huynh soạn trong Word, tải lên Admin (mục Ngữ Văn). Bộ mới luôn vào trạng thái **nháp**; chỉ khi bấm "Đã đối chiếu" và điền đủ nguồn mới hiện cho con chơi.
+Phụ huynh soạn trong Word, chép file vào điện thoại, mở game → **Nạp bài** → chọn file. Game đọc file **ngay trên máy**, lưu vào bộ nhớ của game rồi thôi; không tải lên đâu, không cần giữ file. Muốn sửa bài: sửa Word rồi nạp lại (cùng `Mã bộ` thì ghi đè).
+
+**Quy tắc chung:** mỗi file `.docx` là **một bộ**. Mọi dòng **trước dòng `Bộ:`** bị bỏ qua (dùng để ghi chú cho mình). File mẫu để điền: `MAU_G01.docx`.
 
 ## G01 — Truy Tìm Bằng Chứng
 
