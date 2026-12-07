@@ -1611,7 +1611,10 @@ const resolveQuestion = (code) => {
   // Time left for the clients to play the combat animations before the next
   // question: a turn has at most two of them (one per player).
   // A wrong answer with an explanation gets 4 more seconds so it can be read.
-  const reviewMs = (combatEvents.length > 2 ? 9000 : 5000) + (anyWrong && explanation ? 4000 : 0);
+  // The 2 vs Boss "both wrong" round (swing, boss dodges, double counter) is one
+  // event but as long as two.
+  const longRound = combatEvents.some(e => e.type === 'team_round' && e.outcome !== 'both_correct');
+  const reviewMs = (combatEvents.length > 2 || longRound ? 9000 : 5000) + (anyWrong && explanation ? 4000 : 0);
 
   setTimeout(() => {
     // The match ends early when a side is out of HP:

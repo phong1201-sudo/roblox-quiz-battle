@@ -332,6 +332,9 @@ function hideExamImageForAttack() {
   }, 200));
 }
 
+/** For scene.js: every mode hides the question figure before any combat plays. */
+export function hideQuestionImage() { return hideExamImageForAttack(); }
+
 function preloadNextExamImage() {
   const qs = window.gameState?.questions;
   const i = (window.gameState?.currentQuestionIndex ?? -1) + 1;
