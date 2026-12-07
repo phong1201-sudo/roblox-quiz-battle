@@ -418,8 +418,17 @@ export function onQuestion(data) {
   }
   queuedQuestion = null;
   isMatchInitiated = true;
-  if (hud.showQuestion) hud.showQuestion(data);
-  internalOnQuestion(data);
+  // Multiplayer: the next question (and its figure) only appears once the last
+  // turn's animations have finished; the timer shows what is left of the
+  // server's countdown, which started when the question was sent.
+  const receivedAt = Date.now();
+  const show = () => {
+    const waited = (Date.now() - receivedAt) / 1000;
+    if (waited > 0.3 && data && data.timeLimit) data.timeLimit = Math.max(5, Math.round(data.timeLimit - waited));
+    if (hud.showQuestion) hud.showQuestion(data);
+    internalOnQuestion(data);
+  };
+  whenCombatIdle(show, 12000);
 }
 
 function internalOnQuestion(data) {
@@ -441,9 +450,15 @@ export function onPlayerMoved(data) {}
 // ─────────────────────────────────────────────────────────────────────────────
 // COMBAT ORCHESTRATION
 // ─────────────────────────────────────────────────────────────────────────────
+// Every mode (solo, 1 vs 1, 2 vs Boss, exam): the question's figure covers the
+// arena, so it fades out FIRST and only then does the attack / hit play.
+let _imageGate = Promise.resolve();
 export function onCombatEvent({ events }) {
-  pendingEvents.push(...events);
-  if (!combatBusy) processNextEvent();
+  _imageGate = _imageGate.then(() => (hud.hideQuestionImage ? hud.hideQuestionImage() : null)).catch(() => {});
+  _imageGate.then(() => {
+    pendingEvents.push(...events);
+    if (!combatBusy) processNextEvent();
+  });
 }
 
 // Callbacks waiting for the current combat animations (and HP changes) to finish
