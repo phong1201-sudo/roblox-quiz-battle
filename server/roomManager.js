@@ -238,6 +238,29 @@ class RoomManager {
     player.hasElemental = hasElemental;
   }
 
+  /**
+   * A phone that lost its connection comes back with a NEW socket id: move the
+   * player (same seat, order, HP, answers, own question set) to the new id.
+   */
+  renamePlayer(code, oldId, newId) {
+    const room = this.rooms.get(code);
+    if (!room || !room.players.has(oldId) || oldId === newId) return null;
+    const entries = Array.from(room.players.entries()).map(([id, p]) => {
+      if (id !== oldId) return [id, p];
+      p.id = newId; p.socketId = newId; p.disconnected = false;
+      return [newId, p];
+    });
+    room.players = new Map(entries);
+    if (room.playerQuestions && room.playerQuestions[oldId]) {
+      room.playerQuestions[newId] = room.playerQuestions[oldId];
+      delete room.playerQuestions[oldId];
+    }
+    if (room.hostId === oldId) room.hostId = newId;
+    if (room.host && room.host.socketId === oldId) room.host.socketId = newId;
+    if (room.guest && room.guest.socketId === oldId) room.guest.socketId = newId;
+    return room;
+  }
+
   removePlayer(socketId) {
     for (const [code, room] of this.rooms.entries()) {
       if (room.players.has(socketId)) {
@@ -413,9 +436,10 @@ class RoomManager {
       player.answerTime   = (answer !== null) ? Date.now() : null;
       player.hasSubmitted = true;
     }
-    // A knocked-out teammate ("gục") no longer answers, so don't wait for them
+    // A knocked-out teammate ("gục") no longer answers, nor does one whose phone
+    // lost the connection (they get 60 s to come back), so don't wait for them
     const allAnswered = Array.from(room.players.values())
-      .every(p => p.hasSubmitted || p.knockedOut);
+      .every(p => p.hasSubmitted || p.knockedOut || p.disconnected);
     return { allAnswered };
   }
 

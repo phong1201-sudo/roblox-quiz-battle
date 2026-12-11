@@ -54,6 +54,13 @@ export function getFighterInstance(playerId) {
   return player1Instance;
 }
 
+// After a reconnect the server gives the player a new id (socket.js)
+export function remapFighterId(oldId, newId) {
+  if (player1Instance && player1Instance.id === oldId) player1Instance.id = newId;
+  if (player2Instance && player2Instance.id === oldId) player2Instance.id = newId;
+}
+if (typeof window !== 'undefined') window.__remapFighterId = remapFighterId;
+
 export function getFighters() {
   return { p1: player1Instance, p2: player2Instance };
 }

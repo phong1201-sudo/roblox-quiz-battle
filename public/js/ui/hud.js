@@ -103,7 +103,7 @@ export function init(gameState) {
         if (currentState && currentState.isSinglePlayer) {
           evaluateSinglePlayerAnswer(opt);
         } else {
-          socket.emit('submit_answer', { code: currentState.code, answer: opt });
+          socket.emit('submit_answer', { code: currentState.code, answer: opt, index: shownIndex + 1 });
           shownAnswered = true;
         }
       };
@@ -417,7 +417,7 @@ export function showQuestion(data) {
           disableButtons();
           evaluateSinglePlayerAnswer(null);
         } else {
-          socket.emit('submit_answer', { code: currentState.code, answer: null });
+          socket.emit('submit_answer', { code: currentState.code, answer: null, index: shownIndex + 1 });
           shownAnswered = true;
           disableButtons();
         }
