@@ -417,8 +417,12 @@ class RoomManager {
     room.bossHalved = false;
     room.bossHp    = room.bossMaxHp;
 
+    // 1 vs 1: each player has 2 HP per question, so two players who both answer
+    // everything still get through the whole set (default outfit -2 per hit ends
+    // at exactly 0 on the last question; a full set, -1 per hit, keeps half).
+    room.playerMaxHp = isTeam ? total : total * 2;
     for (const p of room.players.values()) {
-      p.hp = total;
+      p.hp = room.playerMaxHp;
       p.knockedOut = false;
       p.correctAnswerCount = 0;
       p.hasSubmitted = false;

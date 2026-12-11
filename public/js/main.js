@@ -488,6 +488,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window.gameState) {
             window.gameState.mode      = data.mode;
             window.gameState.totalHp   = data.totalHp;
+            window.gameState.playerMaxHp = data.playerMaxHp || data.totalHp;
             window.gameState.bossMaxHp = data.bossMaxHp || data.totalHp;
             window.gameState.bossIndex = data.bossIndex ?? 0;
             // Derive bossElement from bossIndex so BGM can pick the right track

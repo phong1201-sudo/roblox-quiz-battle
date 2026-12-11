@@ -123,7 +123,7 @@ function initHpBars(gameState) {
   const p1 = players[0] || { name: gameState.myName, id: gameState.myId };
   const p2 = players[1] || null;
 
-  const totalHp = gameState.totalHp || 50;
+  const totalHp = gameState.playerMaxHp || gameState.totalHp || 50;   // players' max HP (1 vs 1: 2 per question)
 
   // Setup Player 1
   const labelP1 = document.getElementById('hp-label-player');
@@ -211,7 +211,7 @@ export function deductBossHpPercent(amount) {
 
 export function updateHpBars(hp, bossHp) {
   const gs = window.gameState;
-  const totalHp = gs?.totalHp || 50;
+  const totalHp = gs?.playerMaxHp || gs?.totalHp || 50;   // players' max HP (1 vs 1: 2 per question)
   const players = gs?.players || [];
   const p1 = players[0] || { id: gs?.myId };
   const p2 = players[1] || null;
@@ -262,7 +262,7 @@ export function updateHpBars(hp, bossHp) {
   // Update Boss HP in Team vs Boss mode
   if (!isPvP && bossHp !== undefined && bossHp !== null) {
     // The boss has its own maximum (2 HP per question when two players attack)
-    const bossMax = gs?.bossMaxHp || totalHp;
+    const bossMax = gs?.bossMaxHp || gs?.totalHp || totalHp;
     const pct = Math.max(0, Math.min(100, (bossHp / bossMax) * 100));
     setBossVisualHpPercent(pct);
   }
