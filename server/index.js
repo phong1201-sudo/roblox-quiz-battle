@@ -1570,6 +1570,7 @@ const sendQuestion = (code) => {
   }
 
   if (room.timer) clearTimeout(room.timer);
+  room.questionDeadline = Date.now() + timeLimit * 1000;
   room.timer = setTimeout(() => resolveQuestion(code), timeLimit * 1000);
 };
 
@@ -2136,8 +2137,12 @@ io.on('connection', (socket) => {
   });
 
 
-  socket.on('submit_answer', ({ code, answer }) => {
+  socket.on('submit_answer', ({ code, answer, index }) => {
     try {
+      // An answer meant for another question (a late tap on the previous one)
+      // must not be scored against the current question.
+      const r0 = roomManager.getRoom(code);
+      if (r0 && Number.isInteger(index) && index !== r0.currentIndex + 1) return;
       const { allAnswered } = roomManager.submitAnswer(code, socket.id, answer);
       if (allAnswered) resolveQuestion(code);
     } catch (e) { console.error('[submit_answer]', e.message); }
@@ -2149,8 +2154,56 @@ io.on('connection', (socket) => {
     } catch (e) { console.error('[player_move]', e.message); }
   });
 
+  // A phone that dropped its connection mid-match reconnects with a new socket id
+  socket.on('rejoin_room', ({ code, oldId }) => {
+    try {
+      const room = roomManager.getRoom(code);
+      const p = room && room.players.get(oldId);
+      if (!room || !p) { socket.emit('rejoin_failed', { code }); return; }
+      if (p.dropTimer) { clearTimeout(p.dropTimer); p.dropTimer = null; }
+      roomManager.renamePlayer(code, oldId, socket.id);
+      socket.join(code);
+      io.to(code).emit('player_id_changed', { oldId, newId: socket.id });
+      const hp = {};
+      for (const q of room.players.values()) hp[q.id] = q.hp;
+      socket.emit('hp_update', { hp, bossHp: room.bossHp, bossMaxHp: room.bossMaxHp, questionIndex: room.currentIndex, totalQuestions: room.totalHp });
+      // Still answering the current question: send it again with the time left
+      if (room.phase === 'QUESTION' && !p.hasSubmitted) {
+        const q = roomManager.questionFor(room, socket.id);
+        const left = Math.max(5, Math.round(((room.questionDeadline || Date.now()) - Date.now()) / 1000));
+        if (q) socket.emit('question', {
+          index: room.currentIndex + 1, total: room.questions.length,
+          question: q.question, options: q.options, image: q.image || '', timeLimit: left,
+        });
+      }
+      console.log(`[rejoin] ${oldId} -> ${socket.id} in ${code}`);
+    } catch (e) { console.error('[rejoin_room]', e.message); }
+  });
+
   socket.on('disconnect', () => {
     try {
+      // Mid-match: keep the seat for 60 s so the phone can reconnect (screen off,
+      // app switch, flaky Wi-Fi) instead of throwing the player out at once.
+      const roomMid = roomManager.findRoomBySocket(socket.id);
+      const inMatch = roomMid && roomMid.phase && !['LOBBY', 'WAITING', 'GAME_OVER'].includes(roomMid.phase) && roomMid.questions && roomMid.questions.length;
+      if (inMatch) {
+        const p = roomMid.players.get(socket.id);
+        if (p) {
+          p.disconnected = true;
+          const code = roomMid.code, sid = socket.id;
+          p.dropTimer = setTimeout(() => {
+            const r = roomManager.getRoom(code);
+            const still = r && r.players.get(sid);
+            if (!still || !still.disconnected) return;
+            const result = roomManager.removePlayer(sid);
+            if (result) io.to(result.code).emit('player_left', { playerId: sid, players: result.players, newHostId: result.newHostId });
+          }, 60000);
+          // don't make the teammate wait for an answer that can't come
+          const { allAnswered } = roomManager.submitAnswer(code, '__none__', null);
+          if (roomMid.phase === 'QUESTION' && allAnswered) resolveQuestion(code);
+          return;
+        }
+      }
       const room = roomManager.findRoomBySocket(socket.id);
       if (room && room.countdownTimer) {
         clearTimeout(room.countdownTimer);
