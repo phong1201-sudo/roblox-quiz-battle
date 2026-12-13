@@ -294,6 +294,11 @@ export function addUnlockedSet(setName) {
     if (!window.gameState.unlockedSets.includes(setName))
       window.gameState.unlockedSets.push(setName);
   }
+  // Guests stay in page memory only — do not write to localStorage
+  if (Auth.isGuest && Auth.isGuest()) {
+    Auth.addGuestSet(setName);
+    return;
+  }
   // Also persist locally as fallback (server-side persisted via main.js persistUnlockSet)
   const sets = _readPlayerSets();
   if (!sets.includes(setName)) { sets.push(setName); localStorage.setItem(LS_KEY, JSON.stringify(sets)); }
@@ -737,7 +742,7 @@ export async function startSinglePlayerMatch({ bossElement = 'thunder', difficul
       questions: questions,
       playerHp: questions.length,
       bossHp: questions.length,
-      userId: user?.id || null,
+      userId: (!user?.guest && user?.id) ? user.id : null,
       unlockedSets: user?.unlockedSets || [],
       inventory: user?.inventory || { thunder: [], fire: [], frost: [] },
       equipped: { outfit: myOutfit, weapon: myOutfit },
@@ -826,7 +831,7 @@ export async function startExamMatch(bossElement) {
       questions,
       playerHp: questions.length,
       bossHp: questions.length,
-      userId: user?.id || null,
+      userId: (!user?.guest && user?.id) ? user.id : null,
       unlockedSets: user?.unlockedSets || [],
       inventory: user?.inventory || { thunder: [], fire: [], frost: [] },
       equipped: { outfit: myOutfit, weapon: myOutfit },
@@ -900,6 +905,7 @@ export function presentSinglePlayerQuestion(qIndex) {
 
 export function finishSinglePlayerMatch() {
   if (!window.gameState || !window.gameState.isSinglePlayer) return;
+  Auth.resetGuestPromptForMatch();
   // The boss loses 1 HP per correct answer, so what is left = answers missed.
   // PERFECT allows one miss ("May nhé... Bạn suýt mất perfect đấy!!!").
   const missed = Math.max(0, window.gameState.bossHp || 0);
@@ -917,6 +923,7 @@ export function finishSinglePlayerMatch() {
   const resultsData = {
     verdict,
     mode: 'pve',
+    isExam: window.gameState.mode === 'exam',
     element: window.gameState.bossElement,
     difficulty: window.gameState.difficulty,
     scores: { single_player: window.gameState.playerHp * 100 },
@@ -935,27 +942,22 @@ export function finishSinglePlayerMatch() {
     try { window.__arenaReact?.('perfect'); } catch (e) {}
   }
 
+  let examPromise = null;
+  let cardPromise = null;
   if (window.gameState.mode === 'exam') {
     // Luyện thi: no gear rewards, just the boss's plays/wins/perfects stats and,
     // on a PERFECT run, +10 minutes in the phone-time wallet (doc §4).
     const gs = window.gameState;
-    if (gs.userId) {
-      ExamWallet.reportExamResult(gs.userId, gs.bossElement, verdict).then((data) => {
-        if (data && data.gained) {
-          EndScreen.afterIntro(() => ExamWallet.showWalletReveal(data.gained, data.newTier), 1600);
-        }
-      });
+    if (gs.userId || Auth.isGuest()) {
+      examPromise = ExamWallet.reportExamResult(gs.userId || null, gs.bossElement, verdict);
     }
   } else if (verdict === 'PERFECT') {
     if (window.gameState.bossElement === 'mutant') {
       // The special boss gives a phone-time card instead of outfit pieces
-      const gs = window.gameState;
-      const cardPromise = Cards.grantSoloCard(gs);
-      setTimeout(() => {
-        cardPromise.then(card => { if (card) EndScreen.afterIntro(() => Cards.showCardReveal(card), 1600); });
-      }, 1600);
+      cardPromise = Cards.grantSoloCard(window.gameState);
     } else {
-      savePerfectReward(window.gameState);
+      const grantedGuest = savePerfectReward(window.gameState);
+      if (grantedGuest) resultsData.guestRewarded = true;
     }
   }
 
@@ -964,6 +966,28 @@ export function finishSinglePlayerMatch() {
       showScreen('results');
       if (results.init) results.init(resultsData, window.gameState);
     });
+    if (examPromise) {
+      examPromise.then((data) => {
+        if (data && data.gained) {
+          EndScreen.afterIntro(() => {
+            ExamWallet.showWalletReveal(data.gained, data.newTier).then(() => {
+              if (Auth.isGuest()) Auth.showGuestSavePrompt();
+            });
+          }, 1600);
+        }
+      });
+    }
+    if (cardPromise) {
+      cardPromise.then((card) => {
+        if (card) {
+          EndScreen.afterIntro(() => {
+            Cards.showCardReveal(card).then(() => {
+              if (Auth.isGuest()) Auth.showGuestSavePrompt();
+            });
+          }, 1600);
+        }
+      });
+    }
   }, 1200);
 }
 
@@ -982,7 +1006,17 @@ function savePerfectReward(gs) {
   const user = Auth.getCurrentUser ? Auth.getCurrentUser() : null;
   const reward = PERFECT_REWARDS[gs?.difficulty];
   // The match must have had the full number of questions for its difficulty
-  if (!user?.id || !reward || !gs.bossElement || gs.totalQuestions < reward.questions) return;
+  if (!user || !reward || !gs.bossElement || gs.totalQuestions < reward.questions) return false;
+  // Guest: keep pieces/unlockedSets in page memory only (never sent to server)
+  if (user.guest) {
+    const res = Auth.addGuestPieces(gs.bossElement, reward.pieces);
+    if (res.ok && window.gameState) {
+      window.gameState.unlockedSets = user.unlockedSets || [];
+      window.gameState.inventory    = user.inventory || window.gameState.inventory;
+    }
+    return Boolean(res.ok);
+  }
+  if (!user.id) return false;
   fetch('/api/unlock-piece', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -1001,6 +1035,7 @@ function savePerfectReward(gs) {
       window.gameState.inventory    = user.inventory || window.gameState.inventory;
     }
   }).catch(err => console.warn('[SinglePlayer] Could not save perfect reward:', err));
+  return false;
 }
 
 if (typeof window !== 'undefined') {

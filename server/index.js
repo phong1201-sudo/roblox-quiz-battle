@@ -4,6 +4,7 @@ const { Server } = require('socket.io');
 const path    = require('path');
 const multer  = require('multer');
 const fs      = require('fs');
+const crypto  = require('crypto');
 
 const roomManager    = require('./roomManager');
 const questionParser = require('./questionParser');
@@ -709,13 +710,38 @@ const skinUpload = multer({
 // NOTE: Persistent User Database with MongoDB Atlas & Local JSON Fallback.
 // When MONGODB_URI is provided in Render Environment, users & passwords persist across spin-downs.
 
-/** POST /api/register  { username, password } → { ok, user } */
+// Lightweight in-memory session tokens for authenticated endpoints (e.g. /api/guest/claim).
+const _sessionTokens = new Map(); // token -> { userId, createdAt }
+const MAX_SESSION_TOKENS = 5000;
+
+function issueAuthToken(userId) {
+  const token = crypto.randomBytes(24).toString('hex');
+  _sessionTokens.set(token, { userId: Number(userId), createdAt: Date.now() });
+  if (_sessionTokens.size > MAX_SESSION_TOKENS) {
+    const oldestKey = _sessionTokens.keys().next().value;
+    if (oldestKey) _sessionTokens.delete(oldestKey);
+  }
+  return token;
+}
+
+function getAuthenticatedUserId(req) {
+  const header = String(req.headers.authorization || '');
+  let token = '';
+  if (header.startsWith('Bearer ')) token = header.slice(7).trim();
+  else if (req.body && typeof req.body.authToken === 'string') token = req.body.authToken.trim();
+  if (!token) return null;
+  const entry = _sessionTokens.get(token);
+  if (!entry || !knownUser(entry.userId)) return null;
+  return entry.userId;
+}
+
+/** POST /api/register  { username, password } → { ok, user, token } */
 app.post('/api/register', async (req, res) => {
   try {
     const { username, password } = req.body || {};
     const result = await db.register(username, password);
     if (!result.ok) return res.status(400).json(result);
-    res.json(result);
+    res.json({ ...result, token: issueAuthToken(result.user.id) });
   } catch (err) {
     res.status(500).json({ ok: false, error: err.message });
   }
@@ -725,19 +751,19 @@ app.post('/api/auth/register', async (req, res) => {   // alias
     const { username, password } = req.body || {};
     const result = await db.register(username, password);
     if (!result.ok) return res.status(400).json(result);
-    res.json(result);
+    res.json({ ...result, token: issueAuthToken(result.user.id) });
   } catch (err) {
     res.status(500).json({ ok: false, error: err.message });
   }
 });
 
-/** POST /api/login  { username, password } → { ok, user } */
+/** POST /api/login  { username, password } → { ok, user, token } */
 app.post('/api/login', async (req, res) => {
   try {
     const { username, password } = req.body || {};
     const result = await db.login(username, password);
     if (!result.ok) return res.status(401).json(result);
-    res.json(result);
+    res.json({ ...result, token: issueAuthToken(result.user.id) });
   } catch (err) {
     res.status(500).json({ ok: false, error: err.message });
   }
@@ -747,19 +773,115 @@ app.post('/api/auth/login', async (req, res) => {      // alias
     const { username, password } = req.body || {};
     const result = await db.login(username, password);
     if (!result.ok) return res.status(401).json(result);
-    res.json(result);
+    res.json({ ...result, token: issueAuthToken(result.user.id) });
   } catch (err) {
     res.status(500).json({ ok: false, error: err.message });
   }
 });
 
-/** POST /api/auth/check  { userId } → { ok, user } — validate a cached session */
+/** POST /api/auth/check  { userId } → { ok, user, token } — validate a cached session */
 app.post('/api/auth/check', async (req, res) => {
   const { userId } = req.body || {};
   if (!userId) return res.status(400).json({ ok: false, error: 'userId required' });
   const result = await db.getUserAsync(Number(userId));
   if (!result) return res.status(404).json({ ok: false, error: 'Session expired — please log in again.' });
-  res.json({ ok: true, user: result });
+  res.json({ ok: true, user: result, token: issueAuthToken(result.id) });
+});
+
+/**
+ * POST /api/guest/claim
+ * Authenticated transfer of guest-session rewards into the logged-in account.
+ * Requires Authorization: Bearer <token> issued by /api/login or /api/register.
+ * Caps: max 4 outfit sets, max 4 boss cards, max 200 exam minutes.
+ */
+const GUEST_VALID_SETS = ['thunder', 'fire', 'frost'];
+const GUEST_VALID_PIECES = ['weapon', 'outfit'];
+const GUEST_VALID_CARD_DIFFS = ['easy', 'medium', 'hard'];
+const MAX_GUEST_SETS = 4;
+const MAX_GUEST_CARDS = 4;
+const MAX_GUEST_MINUTES = 200;
+
+app.post('/api/guest/claim', async (req, res) => {
+  try {
+    const userId = getAuthenticatedUserId(req);
+    if (!userId) {
+      return res.status(401).json({ ok: false, error: 'Cần đăng nhập để lưu phần thưởng.' });
+    }
+    const body = req.body || {};
+
+    // 1. Unlocked sets (valid sets only, max 4)
+    const claimedSets = [];
+    const rawSets = Array.isArray(body.unlockedSets) ? body.unlockedSets : [];
+    const seenSets = new Set();
+    for (const s of rawSets) {
+      const id = String(s || '').toLowerCase();
+      if (!GUEST_VALID_SETS.includes(id) || seenSets.has(id)) continue;
+      if (seenSets.size >= MAX_GUEST_SETS) break;
+      seenSets.add(id);
+      const r = db.unlockSet(userId, id);
+      if (r.ok) claimedSets.push(id);
+    }
+
+    // 2. Individual pieces (valid element + valid pieces, capped by MAX_GUEST_SETS elements)
+    const claimedPieces = {};
+    if (body.pieces && typeof body.pieces === 'object') {
+      let elemCount = 0;
+      for (const [elRaw, list] of Object.entries(body.pieces)) {
+        const el = String(elRaw || '').toLowerCase();
+        if (!GUEST_VALID_SETS.includes(el)) continue;
+        if (elemCount >= MAX_GUEST_SETS) break;
+        const valid = (Array.isArray(list) ? list : [])
+          .map(p => String(p || '').toLowerCase())
+          .filter(p => GUEST_VALID_PIECES.includes(p));
+        const uniq = [...new Set(valid)];
+        if (uniq.length === 0) continue;
+        elemCount++;
+        const r = db.unlockPiece(userId, el, uniq);
+        if (r.ok) claimedPieces[el] = uniq;
+      }
+    }
+
+    // 3. Boss cards (valid difficulties only, max 4)
+    let claimedCards = 0;
+    const rawCards = Array.isArray(body.cards) ? body.cards : [];
+    for (const c of rawCards) {
+      if (claimedCards >= MAX_GUEST_CARDS) break;
+      const diff = String((c && c.difficulty) || '').toLowerCase();
+      if (!GUEST_VALID_CARD_DIFFS.includes(diff)) continue;
+      const r = await cards.grant(userId, diff, {
+        questions: Number(c.questions) || 0,
+        mode: 'guest',
+      });
+      if (r.ok) claimedCards++;
+    }
+
+    // 4. Exam wallet (minutes clamped 0..200 + per-boss stats)
+    let claimedMinutes = 0;
+    if (body.exam && typeof body.exam === 'object') {
+      const rawMin = Math.max(0, Math.min(MAX_GUEST_MINUTES, Math.trunc(Number(body.exam.minutes) || 0)));
+      const rawStats = (body.exam.stats && typeof body.exam.stats === 'object') ? body.exam.stats : {};
+      const hasStats = Object.values(rawStats).some(s => s && Number(s.plays) > 0);
+      if (rawMin > 0 || hasStats) {
+        const r = await examWallet.mergeGuest(userId, { minutes: rawMin, stats: rawStats });
+        if (r.ok) claimedMinutes = r.addedMinutes || 0;
+      }
+    }
+
+    const updatedUser = await db.getUserAsync(userId);
+    res.json({
+      ok: true,
+      user: updatedUser,
+      claimed: {
+        sets: claimedSets,
+        pieces: claimedPieces,
+        cardsCount: claimedCards,
+        examMinutes: claimedMinutes,
+      },
+    });
+  } catch (err) {
+    console.error('[guest/claim]', err.message);
+    res.status(500).json({ ok: false, error: err.message });
+  }
 });
 
 /** POST /api/auth/change-password  { username, oldPassword, newPassword } */
@@ -1671,18 +1793,20 @@ const resolveQuestion = (code) => {
       const lootGrants = [];
       const cardGrants = [];
       const examGrants = [];
+      const examVerdicts = {};
       if (room.isExam) {
         // Luyện thi: no outfit pieces / boss cards — each player's result goes to
         // their exam wallet (plays/wins/perfects per boss, +10 minutes per PERFECT),
         // exactly like the single-player exam.
         const nQ = room.questions.length;
         for (const p of room.players.values()) {
-          if (!p.userId) continue;
           let v = verdicts[p.id];
           if (!v) {   // 1 vs 1: PERFECT by the same 1-miss rule, otherwise win/lose
             if ((p.correctAnswerCount || 0) >= nQ - 1) v = 'PERFECT';
             else v = (winner && (winner.id === p.id || winner === p.id)) ? 'VICTORY' : 'DEFEAT';
           }
+          examVerdicts[p.id] = v;
+          if (!p.userId) continue;
           const boss = room.bossElement || room.stage;
           examGrants.push(examWallet.earn(p.userId, boss, v)
             .then(r => (r && r.ok ? { playerId: p.id, verdict: v, gained: r.gained || 0, newTier: r.newTier || null } : null))
@@ -1737,9 +1861,12 @@ const resolveQuestion = (code) => {
         mode: room.mode,
         stage: room.stage || room.bossElement || 'thunder',
         element: room.bossElement || room.stage || 'thunder',
+        difficulty: room.matchDifficulty || room.difficulty || 'hard',
+        totalQuestions: room.questions?.length || room.totalHp || 0,
         lootGrants,
         cardGrants: [],
         isExam: !!room.isExam,
+        examVerdicts,
         examGrants: [],
       };
       room.phase = 'GAME_OVER';

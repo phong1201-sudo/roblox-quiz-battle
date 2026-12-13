@@ -31,7 +31,7 @@ const el = (tag, cls, text) => {
 
 function currentUserId() {
   const u = Auth.getCurrentUser ? Auth.getCurrentUser() : null;
-  return u && u.id ? u.id : null;
+  return u && !u.guest && u.id ? u.id : null;
 }
 
 const fmtDate = (iso) => {
@@ -67,11 +67,15 @@ function renderCardCaption(card) {
 // ─────────────────────────────────────────────────────────────────────────────
 // Winning a card
 // ─────────────────────────────────────────────────────────────────────────────
-/** Single player: ask the server for the card of a PERFECT run, then reveal it. */
+/** Single player: ask the server for the card of a PERFECT run (or store in memory for guest). */
 export async function grantSoloCard(gs) {
   const userId = currentUserId();
   const need = QUESTIONS_FOR[gs?.difficulty];
-  if (!userId || !need || (gs.totalQuestions || 0) < need) return null;
+  if (!need || (gs.totalQuestions || 0) < need) return null;
+  if (!userId && Auth.isGuest && Auth.isGuest()) {
+    return Auth.addGuestCard(gs.difficulty, { questions: gs.totalQuestions, mode: 'solo' });
+  }
+  if (!userId) return null;
   try {
     const res = await fetch('/api/cards/grant', {
       method: 'POST',
@@ -143,7 +147,12 @@ function modal(title) {
 /** Fill any container with the player's Lá bài Trùm collection (used by the Túi đồ bag). */
 export async function renderCollectionInto(body) {
   const userId = currentUserId();
+  const isGuest = !userId && Auth.isGuest && Auth.isGuest();
   body.innerHTML = '';
+  if (isGuest) {
+    renderCollection(body, Auth.getGuestCards(), null);
+    return;
+  }
   if (!userId) { body.appendChild(el('p', 'notebook-empty', 'Hãy đăng nhập để giữ lá bài của em.')); return; }
   body.appendChild(el('p', 'notebook-empty', 'Đang mở bộ sưu tập…'));
   try {
@@ -163,16 +172,21 @@ export async function renderCollectionInto(body) {
  */
 export async function renderTrumRow(container) {
   const userId = currentUserId();
+  const isGuest = !userId && Auth.isGuest && Auth.isGuest();
   container.innerHTML = '';
-  if (!userId) { container.appendChild(el('p', 'notebook-empty', 'Hãy đăng nhập để giữ lá bài của em.')); return; }
+  if (!userId && !isGuest) { container.appendChild(el('p', 'notebook-empty', 'Hãy đăng nhập để giữ lá bài của em.')); return; }
   let cards = [];
-  try {
-    const data = await (await fetch(`/api/cards/${userId}`)).json();
-    if (!data.ok) throw new Error(data.error);
-    cards = data.cards || [];
-  } catch (e) {
-    container.appendChild(el('p', 'notebook-empty', 'Không tải được lá bài, em thử lại sau nhé.'));
-    return;
+  if (isGuest) {
+    cards = Auth.getGuestCards();
+  } else {
+    try {
+      const data = await (await fetch(`/api/cards/${userId}`)).json();
+      if (!data.ok) throw new Error(data.error);
+      cards = data.cards || [];
+    } catch (e) {
+      container.appendChild(el('p', 'notebook-empty', 'Không tải được lá bài, em thử lại sau nhé.'));
+      return;
+    }
   }
   const unused = cards.filter(c => !c.usedAt).sort((a, b) => String(a.wonAt).localeCompare(String(b.wonAt)));
   const minutes = unused.reduce((m, c) => m + (c.minutes || 0), 0);
@@ -202,12 +216,16 @@ export async function renderTrumRow(container) {
         return;
       }
       btn.disabled = true;
-      try {
-        await fetch('/api/cards/use', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ userId, cardId: mine[0].id }),
-        });
-      } catch (e) { /* keep it */ }
+      if (isGuest) {
+        Auth.useGuestCard(mine[0].id);
+      } else {
+        try {
+          await fetch('/api/cards/use', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId, cardId: mine[0].id }),
+          });
+        } catch (e) { /* keep it */ }
+      }
       renderTrumRow(container);
     };
     cell.appendChild(btn);
@@ -219,6 +237,11 @@ export async function renderTrumRow(container) {
 export async function openCardCollection() {
   const body = modal('🃏 Bộ sưu tập lá bài');
   const userId = currentUserId();
+  const isGuest = !userId && Auth.isGuest && Auth.isGuest();
+  if (isGuest) {
+    renderCollection(body, Auth.getGuestCards(), null);
+    return;
+  }
   if (!userId) {
     body.appendChild(el('p', 'notebook-empty', 'Hãy đăng nhập để giữ lá bài của em.'));
     return;
@@ -275,14 +298,19 @@ function renderCollection(body, cards, userId) {
           return;
         }
         btn.disabled = true;
-        try {
-          const data = await (await fetch('/api/cards/use', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ userId, cardId: card.id }),
-          })).json();
+        if (!userId && Auth.isGuest && Auth.isGuest()) {
+          const data = Auth.useGuestCard(card.id);
           if (data.ok) Object.assign(card, data.card);
-        } catch (e) { /* keep the card unused */ }
+        } else {
+          try {
+            const data = await (await fetch('/api/cards/use', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ userId, cardId: card.id }),
+            })).json();
+            if (data.ok) Object.assign(card, data.card);
+          } catch (e) { /* keep the card unused */ }
+        }
         renderCollection(body, cards.sort(byUnusedFirst), userId);
       };
       cell.appendChild(btn);

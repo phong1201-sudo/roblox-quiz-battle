@@ -1,47 +1,91 @@
 // public/js/ui/endScreen.js
 // What happens between the last answer and the results table:
-//   PERFECT  -> the boss's Perfect clip (/assets/clips/perfect_<boss>.mp4, if it
-//               exists) plays full screen with a Skip button, then the results.
+//   Solo PERFECT -> /assets/clips/perfect_<boss>.mp4
+//   2 vs Boss (PERFECT or VICTORY, practice or exam) -> /assets/clips/team_<boss>.mp4
+//   1 vs 1 PvP (winner only, practice or exam)       -> /assets/clips/pvp_win.mp4
+//   Missing clip (404) -> skipped silently, straight to the results screen.
 //   VICTORY / PERFECT -> the results sit over the arena (semi-transparent) while
 //               the player's character hops with its weapon raised, with confetti.
 //   DEFEAT   -> no "Game Over": a friendly "Suýt nữa rồi! Cố lên nhé" screen.
 import * as Scene from '../game/scene.js';
 import * as effects from '../game/effects.js';
+import { socket } from '../socket.js';
 
 const BOSSES = ['frost', 'fire', 'thunder', 'mutant'];
 let intro = Promise.resolve();
 let celebrating = null;
 
-/** Run fn once the Perfect clip (if any) is over — card reveals etc. wait for it. */
+/** Run fn once the end-of-match clip (if any) is over — card reveals etc. wait for it. */
 export function afterIntro(fn, delayMs = 600) {
   intro.then(() => setTimeout(fn, delayMs));
 }
 
-/** Show the end of a PvE match. showResults() switches to and fills the results screen. */
-export function present(data, gameState, showResults) {
+/** Decide which end-of-match clip (if any) should play for this player. */
+export function resolveClip(data, gameState) {
+  if (!data) return null;
   const boss = String(data.element || data.stage || gameState?.bossElement || '').toLowerCase();
-  const perfect = data.mode === 'pve' && data.verdict === 'PERFECT';
-  intro = perfect && BOSSES.includes(boss) ? playClip(`/assets/clips/perfect_${boss}.mp4`, !!data.nearMiss) : Promise.resolve();
+  const mode = String(data.mode || '').toLowerCase();
+  const isPvP = (mode === 'pvp_1v1' || mode === 'pvp');
+  const isMultiTeam = !gameState?.isSinglePlayer && (mode === 'team_vs_boss' || (mode === 'pve' && Boolean(gameState?.code)));
+  const isSoloPve = !isPvP && !isMultiTeam && (mode === 'pve' || Boolean(gameState?.isSinglePlayer));
+
+  if (isPvP) {
+    if (data.isDraw || !data.winner) return null;
+    const myId = socket?.id || gameState?.myId || window.myId;
+    const winnerId = (typeof data.winner === 'object') ? data.winner.id : data.winner;
+    if (!myId || winnerId !== myId) return null;
+    return { url: '/assets/clips/pvp_win.mp4', word: 'CHIẾN THẮNG!', nearMiss: false };
+  }
+
+  if (isMultiTeam) {
+    const won = data.verdict === 'PERFECT' || data.verdict === 'VICTORY';
+    if (!won || !BOSSES.includes(boss)) return null;
+    return {
+      url: `/assets/clips/team_${boss}.mp4`,
+      word: data.verdict === 'PERFECT' ? 'PERFECT!' : 'CHIẾN THẮNG!',
+      nearMiss: data.verdict === 'PERFECT' && !!data.nearMiss,
+    };
+  }
+
+  if (isSoloPve && data.verdict === 'PERFECT' && BOSSES.includes(boss)) {
+    return {
+      url: `/assets/clips/perfect_${boss}.mp4`,
+      word: 'PERFECT!',
+      nearMiss: !!data.nearMiss,
+    };
+  }
+
+  return null;
+}
+
+/** Show the end of a match. showResults() switches to and fills the results screen. */
+export function present(data, gameState, showResults) {
+  const clip = resolveClip(data, gameState);
+  intro = clip ? playClip(clip.url, { word: clip.word, nearMiss: clip.nearMiss }) : Promise.resolve();
   intro.then(() => {
     showResults();
-    if (data.mode === 'pve' && (data.verdict === 'PERFECT' || data.verdict === 'VICTORY')) startCelebration();
+    const isBossMode = data.mode === 'pve' || data.mode === 'team_vs_boss';
+    if (isBossMode && (data.verdict === 'PERFECT' || data.verdict === 'VICTORY')) startCelebration();
   });
 }
 
-function playClip(url, nearMiss) {
-  return fetch(url, { method: 'HEAD' }).then(r => (r.ok ? showVideo(url, nearMiss) : null)).catch(() => null);
+function playClip(url, opts = {}) {
+  const normalized = (typeof opts === 'boolean')
+    ? { word: 'PERFECT!', nearMiss: opts }
+    : { word: opts?.word || 'PERFECT!', nearMiss: !!opts?.nearMiss };
+  return fetch(url, { method: 'HEAD' }).then(r => (r.ok ? showVideo(url, normalized) : null)).catch(() => null);
 }
 
 // The clip plays to its last frame (the boss blowing up), FREEZES there, and
-// only then the PERFECT title (or the "May nhé..." line) pops up over it.
+// only then the result title (or the "May nhé..." line) pops up over it.
 // Skip jumps straight to that frozen frame + title. Tap or ~3 s -> results.
-function showVideo(url, nearMiss) {
+function showVideo(url, { word = 'PERFECT!', nearMiss = false } = {}) {
   return new Promise(resolve => {
     const wrap = document.createElement('div');
     wrap.id = 'perfect-clip';
     wrap.innerHTML = `<video playsinline preload="auto" src="${url}"></video>
       <div class="perfect-clip-title">
-        <div class="perfect-clip-word">PERFECT!</div>
+        <div class="perfect-clip-word">${word}</div>
         ${nearMiss ? '<div class="perfect-clip-near"><span>May nhé...Bạn suýt mất perfect đấy!!!</span></div>' : ''}
       </div>
       <button type="button" class="perfect-clip-skip">Bỏ qua ⏭</button>`;

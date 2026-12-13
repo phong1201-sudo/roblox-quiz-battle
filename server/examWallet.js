@@ -166,6 +166,46 @@ async function adminAdjust(userId, deltaMinutes, reason = '') {
   return { ok: true, wallet: _publicWallet(wallet) };
 }
 
+/**
+ * Merge guest-session exam rewards into a logged-in user's wallet.
+ * Clamps minutes to [0, 200] and merges valid per-boss stats.
+ */
+async function mergeGuest(userId, { minutes = 0, stats = {} } = {}) {
+  if (!userId) return { ok: false, error: 'userId là bắt buộc' };
+  const wallet = await _load(userId);
+  const addMin = Math.max(0, Math.min(200, Math.trunc(Number(minutes) || 0)));
+  let statsChanged = false;
+  if (stats && typeof stats === 'object') {
+    for (const b of BOSSES) {
+      const s = stats[b];
+      if (!s || typeof s !== 'object') continue;
+      const plays = Math.max(0, Math.min(50, Math.trunc(Number(s.plays) || 0)));
+      const wins = Math.max(0, Math.min(plays, Math.trunc(Number(s.wins) || 0)));
+      const perfects = Math.max(0, Math.min(wins, Math.trunc(Number(s.perfects) || 0)));
+      if (plays > 0 || wins > 0 || perfects > 0) {
+        wallet.stats[b] = wallet.stats[b] || { plays: 0, wins: 0, perfects: 0 };
+        wallet.stats[b].plays += plays;
+        wallet.stats[b].wins += wins;
+        wallet.stats[b].perfects += perfects;
+        statsChanged = true;
+      }
+    }
+  }
+  if (addMin > 0) {
+    wallet.minutes += addMin;
+    _pushHistory(wallet, {
+      type: 'earn',
+      minutes: addMin,
+      reason: 'Chuyển từ phiên Khách',
+      balance: wallet.minutes,
+    });
+  }
+  if (addMin > 0 || statsChanged) {
+    await _save(userId, wallet);
+  }
+  return { ok: true, wallet: _publicWallet(wallet), addedMinutes: addMin };
+}
+
 /** Every player's wallet, for the admin page. */
 async function allWallets() {
   const out = new Map();
@@ -181,4 +221,4 @@ async function allWallets() {
   return out;
 }
 
-module.exports = { init, getWallet, earn, use, adminAdjust, allWallets, breakdown, TIERS, BOSSES };
+module.exports = { init, getWallet, earn, use, adminAdjust, mergeGuest, allWallets, breakdown, TIERS, BOSSES };

@@ -32,7 +32,7 @@ const el = (tag, cls, text) => {
 
 function currentUserId() {
   const u = Auth.getCurrentUser ? Auth.getCurrentUser() : null;
-  return u && u.id ? u.id : null;
+  return u && !u.guest && u.id ? u.id : null;
 }
 
 function escapeHtml(s) {
@@ -60,9 +60,12 @@ function renderWalletCard(tier, opts = {}) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// API
+// API (or guest in-memory fallback)
 // ─────────────────────────────────────────────────────────────────────────────
 export async function fetchWallet(userId) {
+  if (!userId && Auth.isGuest && Auth.isGuest()) {
+    return Auth.getGuestExamWallet();
+  }
   try {
     const data = await (await fetch(`/api/exam/wallet/${userId}`)).json();
     return data.ok ? data.wallet : null;
@@ -71,6 +74,9 @@ export async function fetchWallet(userId) {
 
 /** Report one finished exam match; returns { wallet, gained, newTier } or null. */
 export async function reportExamResult(userId, boss, verdict) {
+  if (!userId && Auth.isGuest && Auth.isGuest()) {
+    return Auth.recordGuestExamResult(boss, verdict);
+  }
   try {
     const data = await (await fetch('/api/exam/result', {
       method: 'POST',
@@ -82,6 +88,9 @@ export async function reportExamResult(userId, boss, verdict) {
 }
 
 async function useTier(userId, tier) {
+  if (!userId && Auth.isGuest && Auth.isGuest()) {
+    return Auth.useGuestExamTier(tier);
+  }
   try {
     const data = await (await fetch('/api/exam/wallet/use', {
       method: 'POST',

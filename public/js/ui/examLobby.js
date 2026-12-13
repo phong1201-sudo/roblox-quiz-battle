@@ -23,7 +23,7 @@ const el = (tag, cls, text) => {
 
 function currentUserId() {
   const u = Auth.getCurrentUser ? Auth.getCurrentUser() : null;
-  return u && u.id ? u.id : null;
+  return u && !u.guest && u.id ? u.id : null;
 }
 
 function renderBossCard(set, onEnter) {
@@ -70,7 +70,11 @@ export async function openExamLobby(onEnter) {
 
   if (titleEl) titleEl.textContent = payload.title || 'Luyện thi';
   grid.innerHTML = '';
+  const guestStats = (!userId && Auth.isGuest && Auth.isGuest()) ? (Auth.getGuestExamWallet()?.stats || {}) : null;
   (payload.sets || []).forEach((set) => {
-    grid.appendChild(renderBossCard(set, onEnter));
+    const merged = guestStats && guestStats[set.boss]
+      ? { ...set, stats: guestStats[set.boss] }
+      : set;
+    grid.appendChild(renderBossCard(merged, onEnter));
   });
 }

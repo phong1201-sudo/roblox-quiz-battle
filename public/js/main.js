@@ -79,7 +79,7 @@ function makeGameState(base) {
 
     return {
         ...base,
-        userId:       user?.id       || null,
+        userId:       (!user?.guest && user?.id) ? user.id : null,
         username:     user?.username || base.myName,
         role:         user?.role     || 'player',
         unlockedSets: user?.unlockedSets || [],
@@ -157,20 +157,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ── Epic Splash Intro Screen (Roblox vs Monster) with Tap-to-Start ───────
     initSplashScreen(() => {
-        const user = Auth.getCurrentUser();
+        const user = Auth.ensureGuest();
         try {
             sessionStorage.removeItem('hostedRoomCode');
             localStorage.removeItem('hostedRoomCode');
         } catch(e) {}
         Multiplayer.cancelHosting();
 
-        if (!user) {
-            Auth.showAuthModal();
-        } else {
-            showScreen('mode-choice');
-            highlightLastMode();
-            try { Audio.playBGM('lobby'); } catch(e) {}
+        const nameInput = document.getElementById('player-name');
+        if (nameInput && user?.username) nameInput.value = user.username;
+        showScreen('mode-choice');
+        highlightLastMode();
+        try { Audio.playBGM('lobby'); } catch(e) {}
+    });
+
+    // When logging out back to a fresh guest session, reset room state & return to mode-choice
+    window.addEventListener('auth:guest', (e) => {
+        const guest = e.detail;
+        const nameInput = document.getElementById('player-name');
+        if (nameInput && guest?.username) nameInput.value = guest.username;
+        window._godFather = false;
+        try {
+            sessionStorage.removeItem('hostedRoomCode');
+            localStorage.removeItem('hostedRoomCode');
+        } catch(err) {}
+        Multiplayer.cancelHosting();
+        if (window.gameState) {
+            window.gameState.code = null;
+            window.gameState.isHost = false;
         }
+        showScreen('mode-choice');
+        highlightLastMode();
     });
 
     // When the user logs in (including auto-restore), ensure menu is visible
@@ -234,7 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showScreen('menu');
     });
     document.getElementById('mode-card-exam')?.addEventListener('click', () => {
-        if (!Auth.getCurrentUser()) { Auth.showAuthModal(); return; }
+        Auth.ensureGuest();
         try { localStorage.setItem(LAST_MODE_KEY, 'exam'); } catch(e) {}
         setPlayMode('exam');
         showScreen('menu');
@@ -246,8 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnModeSingle = document.getElementById('btn-mode-single');
     if (btnModeSingle) {
         btnModeSingle.addEventListener('click', () => {
-            const user = Auth.getCurrentUser();
-            if (!user) { Auth.showAuthModal(); return; }
+            const user = Auth.ensureGuest();
             if (window.__playMode === 'exam') { openExamSingle(); return; }
 
             const myColor = document.getElementById('player-color')?.value || '#ff6b35';
@@ -285,7 +301,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnModeMulti = document.getElementById('btn-mode-multi');
     if (btnModeMulti) {
         btnModeMulti.addEventListener('click', () => {
-            if (!Auth.getCurrentUser()) { Auth.showAuthModal(); return; }
+            Auth.ensureGuest();
             showScreen('multi-hub');
         });
     }
@@ -294,7 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ['btn-cards', 'btn-cards-results'].forEach((id) => {
         const btn = document.getElementById(id);
         if (btn) btn.addEventListener('click', () => {
-            if (!Auth.getCurrentUser()) { Auth.showAuthModal(); return; }
+            Auth.ensureGuest();
             // Menu: the whole bag; results of the special boss: straight to its cards
             import('./ui/bag.js').then(m => m.openBag());
         });
@@ -304,7 +320,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ['btn-notebook', 'btn-notebook-results'].forEach((id) => {
         const btn = document.getElementById(id);
         if (btn) btn.addEventListener('click', () => {
-            if (!Auth.getCurrentUser()) { Auth.showAuthModal(); return; }
+            Auth.ensureGuest();
             Notebook.openNotebook();
         });
     });
@@ -338,7 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const btnJoinScreen = document.getElementById('btn-join-screen');
     btnJoinScreen?.addEventListener('click', () => {
-        if (!Auth.getCurrentUser()) { Auth.showAuthModal(); return; }
+        Auth.ensureGuest();
         showScreen('join');
     });
 
@@ -426,19 +442,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     on('game_over', (data) => {
         Audio.setInBattle(false);
+        Auth.resetGuestPromptForMatch();
         // Team vs Boss is judged per player (a fallen teammate keeps their own result)
         if (data.verdicts && data.verdicts[socket.id]) {
             data.verdict  = data.verdicts[socket.id];
             data.nearMiss = !!data.nearMisses?.[socket.id];
         }
-        // ── Server already handled loot persistence — just sync client state ──
+        // ── Server already handled loot persistence for logged-in users ──
         const user = Auth.getCurrentUser();
         const myGrant = data.lootGrants?.find(g => g.playerId === socket.id);
-        if (myGrant && user) {
+        if (myGrant && user && !user.guest) {
             // Update local session inventory
             user.unlockedSets = myGrant.updatedUser?.unlockedSets || user.unlockedSets;
             user.inventory    = myGrant.updatedUser?.inventory    || user.inventory;
-            try { sessionStorage.setItem('qb3d_user', JSON.stringify(user)); } catch(e) {}
+            try {
+                sessionStorage.setItem('qb3d_user', JSON.stringify(user));
+                localStorage.setItem('qb3d_user', JSON.stringify(user));
+            } catch(e) {}
             if (window.gameState) {
                 window.gameState.unlockedSets = user.unlockedSets;
                 window.gameState.inventory    = user.inventory;
@@ -447,10 +467,50 @@ document.addEventListener('DOMContentLoaded', () => {
         // Store element/difficulty in gameState for results screen
         if (window.gameState) {
             window.gameState.bossElement = data.element;
-            window.gameState.difficulty  = data.difficulty;
+            window.gameState.difficulty  = data.difficulty || window.gameState.difficulty;
         }
 
-        const isVictory = (data.verdict !== 'DEFEAT' || data.mode === 'pvp');
+        // ── Guest multiplayer rewards (stored in page memory only) ──
+        let guestCard = null;
+        let guestExam = null;
+        if (user?.guest) {
+            const wasKnockedOut = Array.isArray(data.knockedOut) && data.knockedOut.includes(socket.id);
+            const elem = String(data.element || data.stage || window.gameState?.bossElement || '').toLowerCase();
+            const diff = String(data.difficulty || window.gameState?.difficulty || 'hard').toLowerCase();
+            const totalQ = Number(data.totalQuestions || data.totalHp || 0);
+
+            if (data.isExam) {
+                const examVerdict = data.examVerdicts?.[socket.id]
+                    || data.verdict
+                    || ((data.winner && (data.winner.id === socket.id || data.winner === socket.id)) ? 'VICTORY' : 'DEFEAT');
+                const res = Auth.recordGuestExamResult(elem, examVerdict);
+                if (res && res.gained > 0) {
+                    guestExam = { gained: res.gained, newTier: res.newTier };
+                }
+            } else if (data.verdict === 'PERFECT' && !wasKnockedOut && elem === 'mutant') {
+                const needMap = { easy: 20, medium: 30, hard: 50 };
+                if (needMap[diff] && totalQ >= needMap[diff]) {
+                    guestCard = Auth.addGuestCard(diff, { questions: totalQ, mode: data.mode });
+                }
+            } else if (data.verdict === 'PERFECT' && !wasKnockedOut && ['thunder', 'fire', 'frost'].includes(elem)) {
+                const rewardMap = {
+                    easy:   { questions: 20, pieces: ['weapon'] },
+                    medium: { questions: 30, pieces: ['outfit'] },
+                    hard:   { questions: 50, pieces: ['weapon', 'outfit'] },
+                };
+                const r = rewardMap[diff];
+                if (r && totalQ >= r.questions) {
+                    Auth.addGuestPieces(elem, r.pieces);
+                    if (window.gameState) {
+                        window.gameState.unlockedSets = user.unlockedSets || [];
+                        window.gameState.inventory    = user.inventory || window.gameState.inventory;
+                    }
+                    data.guestRewarded = true;
+                }
+            }
+        }
+
+        const isVictory = (data.verdict !== 'DEFEAT' || data.mode === 'pvp' || data.mode === 'pvp_1v1');
         if (data.verdict === 'PERFECT') { try { window.__arenaReact?.('perfect'); } catch (e) {} }
         if (data.verdict === 'PERFECT' && data.nearMiss) { try { window.__nearMissBossDefeat?.(); } catch (e) {} }
         const showVictoryScreen = () => {
@@ -466,12 +526,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 showScreen('results');
                 if (results.init) results.init(data, window.gameState);
             });
-            // Special boss: reveal the phone-time card this player won (after the Perfect clip)
-            const myCard = data.cardGrants?.find(g => g.playerId === socket.id);
-            if (myCard?.card) EndScreen.afterIntro(() => Cards.showCardReveal(myCard.card), 1600);
+            // Special boss: reveal the phone-time card this player won (after the clip)
+            const myCard = data.cardGrants?.find(g => g.playerId === socket.id)?.card || guestCard;
+            if (myCard) {
+                EndScreen.afterIntro(() => {
+                    Cards.showCardReveal(myCard).then(() => {
+                        if (Auth.isGuest()) Auth.showGuestSavePrompt();
+                    });
+                }, 1600);
+            }
             // Luyện thi multi: the exam wallet's "+10 phút" reveal, like single-player exam
-            const myExam = data.examGrants?.find(g => g.playerId === socket.id);
-            if (myExam?.gained > 0) EndScreen.afterIntro(() => ExamWallet.showWalletReveal(myExam.gained, myExam.newTier), 1600);
+            const myExam = data.examGrants?.find(g => g.playerId === socket.id) || guestExam;
+            if (myExam?.gained > 0) {
+                EndScreen.afterIntro(() => {
+                    ExamWallet.showWalletReveal(myExam.gained, myExam.newTier).then(() => {
+                        if (Auth.isGuest()) Auth.showGuestSavePrompt();
+                    });
+                }, 1600);
+            }
         };
 
         // Show results / rewards only after the last combat animation has finished
