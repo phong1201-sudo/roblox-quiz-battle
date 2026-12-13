@@ -44,11 +44,7 @@ export function getOtherPlayer() {
  * Host creates a room with chosen mode and stage
  */
 export function createMultiplayerRoom({ mode = 'team_vs_boss', stage = 'thunder' } = {}) {
-  const user = Auth.getCurrentUser();
-  if (!user) {
-    Auth.showAuthModal();
-    return;
-  }
+  const user = Auth.ensureGuest();
 
   const color = document.getElementById('player-color')?.value || '#ff6b35';
   let equipped = { outfit: 'default', weapon: 'default' };
@@ -70,27 +66,25 @@ export function createMultiplayerRoom({ mode = 'team_vs_boss', stage = 'thunder'
   roomState.stage = stage;
   roomState.isHostingActive = true;
 
-  emit('create_room', {
+  const payload = {
     playerName: user.username,
     color,
-    userId: user.id,
     equippedSet,
     equipped,
     inventory: user.inventory || { thunder: [], fire: [], frost: [] },
     mode,
     stage,
-  });
+  };
+  // Guest does not send userId to server
+  if (!user.guest && user.id) payload.userId = user.id;
+  emit('create_room', payload);
 }
 
 /**
  * Guest joins room with 4-character code
  */
 export function joinMultiplayerRoom(code) {
-  const user = Auth.getCurrentUser();
-  if (!user) {
-    Auth.showAuthModal();
-    return;
-  }
+  const user = Auth.ensureGuest();
 
   const cleanCode = (code || '').trim().toUpperCase();
   if (cleanCode.length !== 4) {
@@ -121,15 +115,17 @@ export function joinMultiplayerRoom(code) {
   const isFullSet = (equipped.outfit !== 'default');
   const equippedSet = isFullSet ? equipped.outfit : null;
 
-  emit('join_room', {
+  const payload = {
     code: cleanCode,
     playerName: user.username,
     color,
-    userId: user.id,
     equippedSet,
     equipped,
     inventory: user.inventory || { thunder: [], fire: [], frost: [] },
-  });
+  };
+  // Guest does not send userId to server
+  if (!user.guest && user.id) payload.userId = user.id;
+  emit('join_room', payload);
 }
 
 /**

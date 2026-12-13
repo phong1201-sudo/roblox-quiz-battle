@@ -77,7 +77,7 @@ export function openBag(onClose = null) {
     try { window.updateLobbyReadyUI?.(window.gameState?.players); } catch (e) {}
   });
   Cards.renderTrumRow(trumBox);
-  if (user?.id) ExamWallet.renderWalletStrip(examBox, user.id);
+  if (user?.id || user?.guest) ExamWallet.renderWalletStrip(examBox, user?.guest ? null : user.id);
 
   let closed = false;
   const close = () => {

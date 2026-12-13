@@ -4,6 +4,8 @@ import * as hud from './hud.js';
 import * as scene from '../game/scene.js';
 import * as Audio from '../audio.js';
 import * as EndScreen from './endScreen.js';
+import * as Auth from '../auth.js';
+import * as Multiplayer from '../multiplayer.js';
 
 export function resetGameMatch() {
     const modal = document.getElementById('reward-modal');
@@ -40,7 +42,8 @@ export function init(data, gameState) {
     const cardsBtn = document.getElementById('btn-cards-results');
     if (cardsBtn) cardsBtn.style.display = isMutant ? '' : 'none';
 
-    if (data.verdict === 'PERFECT' && isMutant) {
+    const isExam = Boolean(data.isExam || gameState?.mode === 'exam');
+    if (data.verdict === 'PERFECT' && (isMutant || isExam)) {
         for (let i = 0; i < 5; i++) {
             setTimeout(() => effects.celebrateCorrect && effects.celebrateCorrect(), i * 300);
         }
@@ -55,6 +58,9 @@ export function init(data, gameState) {
                     Audio.stopBGM();
                     Audio.playVictory();
                 } catch (e) {}
+                if (data.guestRewarded && Auth.isGuest()) {
+                    Auth.showGuestSavePrompt();
+                }
             };
         }
         // Extra confetti
@@ -208,6 +214,17 @@ export function init(data, gameState) {
     const btnBackMenu = document.getElementById('btn-back-menu-results');
     if (btnBackMenu) {
         btnBackMenu.onclick = () => {
+            // Guests keep rewards only in page memory: return to menu without reloading
+            if (Auth.isGuest()) {
+                resetGameMatch();
+                EndScreen.stopCelebration();
+                if (window.gameState?.code) {
+                    try { Multiplayer.leaveRoom(window.gameState.code); } catch (e) {}
+                }
+                window.showScreen?.('menu');
+                try { Audio.playBGM('lobby'); } catch (e) {}
+                return;
+            }
             window.location.reload();
         };
     }

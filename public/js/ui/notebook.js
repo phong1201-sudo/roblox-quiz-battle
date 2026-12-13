@@ -21,7 +21,7 @@ const el = (tag, cls, text) => {
 
 function currentUserId() {
   const u = Auth.getCurrentUser ? Auth.getCurrentUser() : null;
-  return u && u.id ? u.id : null;
+  return u && !u.guest && u.id ? u.id : null;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -34,7 +34,11 @@ function currentUserId() {
  */
 export function recordAnswer(a) {
   const userId = currentUserId();
-  if (!userId || !a || !a.question) return false;
+  if (!a || !a.question) return false;
+  if (!userId && Auth.isGuest && Auth.isGuest()) {
+    return Auth.recordGuestNotebookAnswer(a);
+  }
+  if (!userId) return false;
   const options = Array.isArray(a.options) ? a.options : [];
   const body = {
     userId,
@@ -145,6 +149,12 @@ export async function openNotebook() {
   document.body.appendChild(overlay);
 
   const userId = currentUserId();
+  if (!userId && Auth.isGuest && Auth.isGuest()) {
+    state.entries = Auth.getGuestNotebook();
+    state.streakToMaster = 2;
+    renderList(body);
+    return;
+  }
   if (!userId) {
     body.appendChild(el('p', 'notebook-empty', 'Hãy đăng nhập để dùng Sổ ghi nhớ: những câu em trả lời sai sẽ được ghi lại ở đây để ôn tập.'));
     return;
