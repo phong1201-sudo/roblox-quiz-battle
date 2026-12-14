@@ -6,6 +6,16 @@ const multer  = require('multer');
 const fs      = require('fs');
 const crypto  = require('crypto');
 
+// Last line of defence: one bad timer callback or a failed MongoDB write must not
+// take the whole server (every room) down — Render reported "Exited with status 1"
+// in the middle of matches. Log it and keep serving.
+process.on('uncaughtException', (err) => {
+  console.error('[FATAL-CAUGHT] uncaughtException:', err && err.stack || err);
+});
+process.on('unhandledRejection', (reason) => {
+  console.error('[FATAL-CAUGHT] unhandledRejection:', reason && reason.stack || reason);
+});
+
 const roomManager    = require('./roomManager');
 const questionParser = require('./questionParser');
 const db             = require('./db');
@@ -1693,7 +1703,9 @@ const sendQuestion = (code) => {
 
   if (room.timer) clearTimeout(room.timer);
   room.questionDeadline = Date.now() + timeLimit * 1000;
-  room.timer = setTimeout(() => resolveQuestion(code), timeLimit * 1000);
+  room.timer = setTimeout(() => {
+    try { resolveQuestion(code); } catch (e) { console.error('[resolveQuestion timer]', e && e.stack || e); }
+  }, timeLimit * 1000);
 };
 
 /** Evaluate answers, emit combat events, then advance or end the game. */
@@ -1739,7 +1751,7 @@ const resolveQuestion = (code) => {
   const longRound = combatEvents.some(e => e.type === 'team_round' && e.outcome !== 'both_correct');
   const reviewMs = (combatEvents.length > 2 || longRound ? 9000 : 5000) + (anyWrong && explanation ? 4000 : 0);
 
-  setTimeout(() => {
+  setTimeout(() => { try {
     // The match ends early when a side is out of HP:
     //  - 1v1: as soon as one player reaches 0 HP
     //  - Team vs Boss: when every player is at 0 HP, or the boss is
@@ -1878,10 +1890,16 @@ const resolveQuestion = (code) => {
           gameOver.cardGrants = cg.filter(Boolean);
           gameOver.examGrants = eg.filter(Boolean);
           io.to(code).emit('game_over', gameOver);
+        }).catch((e) => {
+          // a reward save failed (e.g. MongoDB hiccup): still end the match for everyone
+          console.error('[game_over rewards]', e && e.stack || e);
+          io.to(code).emit('game_over', gameOver);
         });
       }
     }
-  }, reviewMs);
+  } catch (e) {
+    console.error('[review timeout]', e && e.stack || e);
+  } }, reviewMs);
 };
 
 // Pieces remembered for a PERFECT match, by difficulty (dev runs grant nothing)
