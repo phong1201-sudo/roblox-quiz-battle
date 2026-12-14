@@ -1,3 +1,22 @@
+/**
+ * A copy of a player that is safe to send to clients: plain data only. Timers
+ * (Node Timeout objects are circular) or any other non-plain value on a player
+ * made socket.io's hasBinary() recurse forever and crashed the whole server.
+ */
+function publicPlayer(p) {
+  const seen = new WeakSet();
+  return JSON.parse(JSON.stringify(p, (key, value) => {
+    if (typeof value === 'function') return undefined;
+    if (value && typeof value === 'object') {
+      const ctor = value.constructor && value.constructor.name;
+      if (ctor === 'Timeout' || ctor === 'Immediate') return undefined;
+      if (seen.has(value)) return undefined;
+      seen.add(value);
+    }
+    return value;
+  }));
+}
+
 class RoomManager {
   constructor() {
     this.rooms = new Map();
@@ -94,7 +113,7 @@ class RoomManager {
     this.rooms.set(code, room);
     return {
       code,
-      players: Array.from(room.players.values()),
+      players: Array.from(room.players.values()).map(publicPlayer),
       hostId: socketId,
       mode: room.mode,
       stage: room.stage
@@ -186,7 +205,7 @@ class RoomManager {
     const isFull = room.players.size === 2;
     return {
       code,
-      players: Array.from(room.players.values()),
+      players: Array.from(room.players.values()).map(publicPlayer),
       hostId: room.hostId,
       isFull,
       mode: room.mode,
@@ -289,7 +308,7 @@ class RoomManager {
         } else if (room.guest && room.guest.socketId === socketId) {
           room.guest = null;
         }
-        return { code, players: Array.from(room.players.values()), newHostId };
+        return { code, players: Array.from(room.players.values()).map(publicPlayer), newHostId };
       }
     }
     return null;
@@ -910,7 +929,7 @@ class RoomManager {
 
   getPlayers(code) {
     const room = this.rooms.get(code);
-    return room ? Array.from(room.players.values()) : [];
+    return room ? Array.from(room.players.values()).map(publicPlayer) : [];
   }
 
   getRoom(code) { return this.rooms.get(code) || null; }

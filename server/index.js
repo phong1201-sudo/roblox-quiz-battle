@@ -9,6 +9,11 @@ const crypto  = require('crypto');
 // Last line of defence: one bad timer callback or a failed MongoDB write must not
 // take the whole server (every room) down — Render reported "Exited with status 1"
 // in the middle of matches. Log it and keep serving.
+// Reconnect grace timers live HERE, never on the player object: a Node Timeout
+// has circular references and player objects are sent to clients, which made
+// socket.io's hasBinary() recurse until "Maximum call stack size exceeded".
+const _dropTimers = new Map();   // socketId -> Timeout
+
 process.on('uncaughtException', (err) => {
   console.error('[FATAL-CAUGHT] uncaughtException:', err && err.stack || err);
 });
@@ -1969,7 +1974,7 @@ function startMatchForRoom(code, options = {}) {
     playerMaxHp: room.playerMaxHp || room.totalHp,
     bossHp: room.bossHp,
     bossMaxHp: room.bossMaxHp || room.totalHp,
-    players: Array.from(room.players.values()),
+    players: roomManager.getPlayers(code),
   });
 
   const nextQ = roomManager.nextQuestion(code);
@@ -2307,7 +2312,7 @@ io.on('connection', (socket) => {
       const room = roomManager.getRoom(code);
       const p = room && room.players.get(oldId);
       if (!room || !p) { socket.emit('rejoin_failed', { code }); return; }
-      if (p.dropTimer) { clearTimeout(p.dropTimer); p.dropTimer = null; }
+      if (_dropTimers.has(oldId)) { clearTimeout(_dropTimers.get(oldId)); _dropTimers.delete(oldId); }
       roomManager.renamePlayer(code, oldId, socket.id);
       socket.join(code);
       io.to(code).emit('player_id_changed', { oldId, newId: socket.id });
@@ -2338,13 +2343,15 @@ io.on('connection', (socket) => {
         if (p) {
           p.disconnected = true;
           const code = roomMid.code, sid = socket.id;
-          p.dropTimer = setTimeout(() => {
+          if (_dropTimers.has(sid)) clearTimeout(_dropTimers.get(sid));
+          _dropTimers.set(sid, setTimeout(() => {
+            _dropTimers.delete(sid);
             const r = roomManager.getRoom(code);
             const still = r && r.players.get(sid);
             if (!still || !still.disconnected) return;
             const result = roomManager.removePlayer(sid);
             if (result) io.to(result.code).emit('player_left', { playerId: sid, players: result.players, newHostId: result.newHostId });
-          }, 60000);
+          }, 60000));
           // don't make the teammate wait for an answer that can't come
           const { allAnswered } = roomManager.submitAnswer(code, '__none__', null);
           if (roomMid.phase === 'QUESTION' && allAnswered) resolveQuestion(code);
