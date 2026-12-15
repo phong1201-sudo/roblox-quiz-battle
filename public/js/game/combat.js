@@ -224,7 +224,7 @@ function generateBossAnimeEyeSVG(element) {
 export const CUTIN_LINES = {
   player: {
     default: 'Thiên Tường Long Thiểm!',   // leap + sword slash
-    thunder: 'Phích Lịch Nhất Thiểm!',    // leap slash + thunderbolt
+    thunder: 'Tích Lịch Nhất Thiểm!',    // leap slash + thunderbolt
     fire:    'Viêm Hổ Phá Địa!',          // hammer slam, fire runs along the ground
     frost:   'Băng Ngưng Chú Pháp!',      // staff, ice beam
   },
