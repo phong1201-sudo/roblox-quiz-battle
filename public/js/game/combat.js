@@ -225,16 +225,26 @@ export const CUTIN_LINES = {
   player: {
     default: 'Thiên Tường Long Thiểm!',   // leap + sword slash
     thunder: 'Phích Lịch Nhất Thiểm!',    // leap slash + thunderbolt
-    fire:    'Viêm Hổ!',                  // hammer slam, fire runs along the ground
+    fire:    'Viêm Hổ Phá Địa!',          // hammer slam, fire runs along the ground
     frost:   'Băng Ngưng Chú Pháp!',      // staff, ice beam
   },
   boss: {
     thunder: 'Phong Lôi Trảm!',           // sword slash + lightning
     fire:    'Liệt Hỏa Thần Chùy!',       // hammer slam + fire wave
     frost:   'Tuyệt Đối Linh Độ!',        // ice beams (absolute zero)
-    mutant:  'Thế Giới Ma Băng!',
+    mutant:  'Gen Ma Biến Thân!',         // the biology boss
+  },
+  // Short call-out above the move's name (small line); rotates so it never gets stale
+  leadIn: {
+    player: ['Hãy xem!', 'Nhận lấy!', 'Tuyệt chiêu!'],
+    boss:   ['Hãy đỡ!', 'Nếm thử đi!', 'Chịu chết đi!'],
   },
 };
+let _leadInTurn = { player: 0, boss: 0 };
+function nextLeadIn(side) {
+  const list = CUTIN_LINES.leadIn[side];
+  return list[(_leadInTurn[side]++) % list.length];
+}
 
 export function playCutInBanner({ type = 'player', element = 'fire', onDone }) {
   const banner = document.getElementById('cinematic-cutin-banner');
@@ -291,7 +301,7 @@ export function playCutInBanner({ type = 'player', element = 'fire', onDone }) {
     // Signature move called out during the cut-in — chosen by the SAME outfit
     // as the eye picture (it used to follow the attack element and could differ)
     const titleText = CUTIN_LINES.player[outfit] || CUTIN_LINES.player.default;
-    if (faction) faction.textContent = 'TUYỆT CHIÊU';
+    if (faction) faction.textContent = nextLeadIn('player');
     if (title) title.textContent = titleText;
     // Apply cyan/gold elemental glow border
     banner.classList.add('cutin-player-milestone');
@@ -309,7 +319,7 @@ export function playCutInBanner({ type = 'player', element = 'fire', onDone }) {
     if (slashBar) slashBar.style.backgroundImage = `url('${bossAsset}')`;
     if (eyeArt) eyeArt.style.backgroundImage = `url('${bossAsset}')`;
 
-    if (faction) faction.textContent = 'BOSS NỔI GIẬN';
+    if (faction) faction.textContent = nextLeadIn('boss');
     if (title) title.textContent = CUTIN_LINES.boss[bossId] || CUTIN_LINES.boss.frost;
     // Apply glowing crimson/purple ominous aura
     banner.classList.add('cutin-boss-milestone');
