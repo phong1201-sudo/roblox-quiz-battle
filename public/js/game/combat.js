@@ -220,6 +220,22 @@ function generateBossAnimeEyeSVG(element) {
  * @param {string} options.element
  * @param {Function} options.onDone
  */
+// Đại vương's signature moves, one per character and per boss (eye cut-in)
+export const CUTIN_LINES = {
+  player: {
+    default: 'Thiên Tường Long Thiểm!',   // leap + sword slash
+    thunder: 'Phích Lịch Nhất Thiểm!',    // leap slash + thunderbolt
+    fire:    'Viêm Hổ!',                  // hammer slam, fire runs along the ground
+    frost:   'Băng Ngưng Chú Pháp!',      // staff, ice beam
+  },
+  boss: {
+    thunder: 'Phong Lôi Trảm!',           // sword slash + lightning
+    fire:    'Liệt Hỏa Thần Chùy!',       // hammer slam + fire wave
+    frost:   'Tuyệt Đối Linh Độ!',        // ice beams (absolute zero)
+    mutant:  'Thế Giới Ma Băng!',
+  },
+};
+
 export function playCutInBanner({ type = 'player', element = 'fire', onDone }) {
   const banner = document.getElementById('cinematic-cutin-banner');
   if (!banner) {
@@ -272,16 +288,10 @@ export function playCutInBanner({ type = 'player', element = 'fire', onDone }) {
     if (slashBar) slashBar.style.backgroundImage = `url('${playerAsset}')`;
     if (eyeArt) eyeArt.style.backgroundImage = `url('${playerAsset}')`;
 
-    let titleText = 'DECISIVE HERO STRIKE';
-    if (normElem === 'fire') {
-      titleText = 'PURGATORY FIRE BLADE';
-    } else if (normElem === 'frost' || normElem === 'ice') {
-      titleText = 'GLACIAL ZERO SLASH';
-    } else if (normElem === 'thunder' || normElem === 'lightning') {
-      titleText = "THUNDER GOD'S JUDGMENT";
-    }
-
-    if (faction) faction.textContent = 'PLAYER AWAKENING';
+    // Signature move called out during the cut-in — chosen by the SAME outfit
+    // as the eye picture (it used to follow the attack element and could differ)
+    const titleText = CUTIN_LINES.player[outfit] || CUTIN_LINES.player.default;
+    if (faction) faction.textContent = 'TUYỆT CHIÊU';
     if (title) title.textContent = titleText;
     // Apply cyan/gold elemental glow border
     banner.classList.add('cutin-player-milestone');
@@ -299,8 +309,8 @@ export function playCutInBanner({ type = 'player', element = 'fire', onDone }) {
     if (slashBar) slashBar.style.backgroundImage = `url('${bossAsset}')`;
     if (eyeArt) eyeArt.style.backgroundImage = `url('${bossAsset}')`;
 
-    if (faction) faction.textContent = 'BOSS MENACE';
-    if (title) title.textContent = 'WRATH OF THE TITAN';
+    if (faction) faction.textContent = 'BOSS NỔI GIẬN';
+    if (title) title.textContent = CUTIN_LINES.boss[bossId] || CUTIN_LINES.boss.frost;
     // Apply glowing crimson/purple ominous aura
     banner.classList.add('cutin-boss-milestone');
   }
