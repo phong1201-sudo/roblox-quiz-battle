@@ -2516,7 +2516,7 @@ body:has(#screen-game.active) #user-badge { display: none !important; }
    punched in a beat after the eyes appear, held through the slow-motion. */
 #cinematic-cutin-banner .cutin-faction {
   font-family: 'Be Vietnam Pro', system-ui, sans-serif !important;
-  font-weight: 800; font-size: clamp(11px, 2.6vw, 15px); letter-spacing: 4px;
+  font-weight: 800; font-size: clamp(13px, 3.2vw, 19px); letter-spacing: 2px; text-transform: none !important; font-style: italic;
   text-shadow: 0 0 3px #000, 1px 1px 0 #000, 0 0 10px rgba(0,0,0,.8) !important;
 }
 #cinematic-cutin-banner .cutin-title {
