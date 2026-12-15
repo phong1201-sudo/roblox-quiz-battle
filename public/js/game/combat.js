@@ -232,7 +232,7 @@ export const CUTIN_LINES = {
     thunder: 'Phong Lôi Trảm!',           // sword slash + lightning
     fire:    'Liệt Hỏa Thần Chùy!',       // hammer slam + fire wave
     frost:   'Tuyệt Đối Linh Độ!',        // ice beams (absolute zero)
-    mutant:  'Gen Ma Biến Thân!',         // the biology boss
+    mutant:  'Thế Giới Ma Băng!',
   },
   // Short call-out above the move's name (small line); rotates so it never gets stale
   leadIn: {
